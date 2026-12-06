@@ -137,3 +137,21 @@ STUDIO-ENGINE — Codex. DURING: aligned existing lessons with the V1 #256 safet
 - [ ] Confirm Academy domain/DNS/HTTPS and V1 launch/exchange deployed endpoints and dedicated secrets; never post values in issues.
 - [ ] Complete Law 25 privacy and student/teacher/tenant isolation proof, paid-denial tests, `/api/ready` real HTTP 200. Use GitHub CI-gated Coolify deploy only after signed release readiness and check matching deployment UUID + SHA.
 - [ ] Later: approve V1-owned paid tuition product, taxes, refunds, seats/OBNL contracts, and separately permitted Runway/HeyGen production; don't preactivate.
+
+
+## 2026-12-06 — owner finalization order and verified live blockers
+- [x] Re-read current main, open PRs/issues, Actions, AGENTS, README, WORKLOG, handoff, project status, task queue, deployment runbook, V1 integration contract, Coolify bootstrap and Academy Drive folder.
+- [x] Record the current production truth and ordered owner dependencies in `docs/FINALIZATION_STATUS_2026-12-06.md`.
+- [x] Review one direct competitor, MasterClass Executive, against Academy source; record sourced parity and gaps in `docs/COMPETITIVE_GAP_REVIEW_MASTERCLASS_2026-12-06.md`.
+- [x] Translate the latest Drive Metricool parity note into `docs/SOCIAL_PLATFORM_OPERATIONS_CURRICULUM_2026-12-06.md`; V1 is read-only and its provider status is not proof of Academy/live provider functionality.
+- [ ] Owner/operator: configure the protected GitHub production Coolify origin, exact project/server/destination UUIDs and API token. Keep secrets in protected settings only.
+- [ ] Authorized operator: run manual bootstrap PLAN, inspect target, then APPLY with explicit resource-creation approval; capture application and private PostgreSQL UUIDs.
+- [ ] Configure persistent private PostgreSQL and backup/restore evidence; approve and apply migrations 001–007 in order. 008 remains separately optional.
+- [ ] Confirm Academy domain/TLS, real V1 launch/exchange endpoints, callback, dedicated service token and session secret; verify actual SSO and tenant isolation.
+- [ ] Deploy reviewed exact SHA; verify Coolify deployment UUID, served SHA, HTTPS, /api/ready=200 and authorized learner journeys.
+- [ ] Owner approves V1-owned CAD plans, tax/refund policy, payments and entitlement lifecycle; no Academy-local Stripe.
+- [ ] Complete full editorial/source/license review of all 29 course paths / 145 starter lessons; refresh FR-CA and EN. Use the social operations curriculum guide.
+- [ ] Implement Applied Learning Portfolio + AI Labs (briefs, rubric, versioned private submissions, human feedback, learner-controlled share/expiry/revocation); then Notes/Saves, opt-in learner memory, dictation, moderated cohorts/events and source-grounded tutor.
+- [ ] No feature is marked LIVE until exact production deployment and real authorized user/provider evidence are captured.
+
+Current verified baseline: main `666f1714b0e9d4b1501ca349110fec21f4e178e2` before this documentation batch; current code baseline `5d68ebadf68ffbf94716a357c565a7424669b810` had Academy CI 43804269936 SUCCESS. Coolify deploy 43804406776 was SKIPPED. Documentation-only commits are [skip ci] and do not change the application source or its prior CI evidence.
