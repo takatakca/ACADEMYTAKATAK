@@ -122,3 +122,21 @@ New branch `feat/university-role-org-foundation-20261115` adds student campus na
 
 ## 2026-11-15 — First-time Coolify provisioning controls
 Latest verified Academy main `2ef80385bceb224254ca00e7d5e902df26204880` has post-merge CI success (43781806034); production Coolify deploy 43781939618 was skipped by explicit opt-in. Owner-supplied authorized full Coolify resource inventory found NO Academy application and NO dedicated Academy database. New source branch `feat/coolify-academy-bootstrap-20261115` adds `scripts/coolify-provision-academy.mjs`, guarded manual `.github/workflows/academy-coolify-bootstrap.yml`, independent dry-run/duplicate/security tests, and `docs/COOLIFY_FIRST_DEPLOYMENT.md`. No runtime credentials, app, DB, domain, migration, invoice or deployment were created by this source work. Exact feature CI pending. Live target must be independently provided and verified by an authorized Coolify operator before activation.
+
+
+## 2026-12-06 — finalization checkpoint
+Current main has documentation-only finalization records. Open PRs: 0. Open issues: 0. The latest verified application-source CI remains run 43804269936 SUCCESS on SHA 5d68ebadf68ffbf94716a357c565a7424669b810. The latest Coolify production job remains 43804406776 SKIPPED. Current main documentation commits are not a new application-source CI run.
+
+No verified Academy Coolify application/database UUID, deployment UUID, served production SHA, public domain, HTTPS readiness response, real TAKATAK-V1 SSO exchange, or production migration/backup evidence is available in this checkpoint. Therefore Academy is NOT VERIFIED LIVE. This is a statement about missing proof, not an assertion that a production service is down.
+
+New dated records:
+- `docs/FINALIZATION_STATUS_2026-12-06.md` — current source/production truth and ordered owner-dependent release gates.
+- `docs/COMPETITIVE_GAP_REVIEW_MASTERCLASS_2026-12-06.md` — one direct competitor, MasterClass Executive, public feature comparison and selected Applied Learning Portfolio + AI Labs enhancement.
+- `docs/SOCIAL_PLATFORM_OPERATIONS_CURRICULUM_2026-12-06.md` — maps the latest Academy Drive Metricool parity note into course content while keeping takatak-v1 read-only.
+- `docs/TASK_QUEUE.md` and `WORKLOG.md` — updated with the same checkpoint.
+
+The selected competitor enhancement is specified, not implemented/live: project briefs, explicit rubrics, private versioned learner submissions, instructor feedback/revisions, portfolio export and revocable expiring share links. No AI provider or new billing integration is required for the first version.
+
+The latest Drive Metricool note (modified 2026-12-05) is a cross-project curriculum input and references takatak-v1 issue #281. That issue is closed as “not planned”; V1 remains read-only from this Academy work. Provider registry entries are not evidence of OAuth approval, live data, publishing receipts or production operation.
+
+Signed — Taktak
