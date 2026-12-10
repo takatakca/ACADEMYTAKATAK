@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { createServer } from "node:net";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as wait } from "node:timers/promises";
@@ -32,15 +33,18 @@ try {
     await db.query(await readFile(new URL("../db/"+file+".sql",import.meta.url),"utf8"));
   }
   dbUrl.searchParams.set("options","-c search_path="+schema);
-  app = spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","0"],{
+  const reservation = createServer().listen(0, "127.0.0.1");
+  await once(reservation, "listening");
+  const port = reservation.address().port;
+  await new Promise(resolve => reservation.close(resolve));
+  origin = "http://localhost:" + port;
+  app = spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{
     env:{...process.env, DATABASE_URL:dbUrl.href, ACADEMY_SESSION_SECRET:key, ACADEMY_LABS_ENABLED:"true",
       ACADEMY_LAB_SHARING_ENABLED:"true", TAKATAK_ACADEMY_SERVICE_TOKEN:key,
       TAKATAK_ACADEMY_LAUNCH_URL:"https://example.invalid/launch", TAKATAK_ACADEMY_EXCHANGE_URL:"https://example.invalid/exchange"},
-    stdio:["ignore","pipe","inherit"],
+    stdio:["ignore","ignore","inherit"],
   });
   exit = once(app,"exit");
-  let output = "";
-  app.stdout.on("data",chunk => {output += chunk.toString(); origin = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];});
   let ready;
   for (let i=0; i<100; i++) {
     if (app.exitCode !== null) throw new Error("Candidate server exited");
@@ -56,7 +60,8 @@ try {
   const api = "/api/portfolio";
   assert.equal((await fetch(origin+api)).status,401);
   const submit = (previous,submission) => post(api,owner,{lab,previous,submission,reviewer:"teacher"});
-  assert.equal((await submit(0,"Fictional bakery field audit")).status,201);
+  const initial = await submit(0,"Fictional bakery field audit");
+  assert.equal(initial.status,201, await initial.text());
   const retries = await Promise.all([submit(1,"Revised bakery audit"),submit(1,"Revised bakery audit")]);
   assert.deepEqual(retries.map(r=>r.status).sort(),[201,409]);
   const read = async user => (await (await fetch(origin+api,{headers:{cookie:user}})).json()).revisions;
