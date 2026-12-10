@@ -140,3 +140,7 @@ The selected competitor enhancement is specified, not implemented/live: project 
 The latest Drive Metricool note (modified 2026-12-05) is a cross-project curriculum input and references takatak-v1 issue #281. That issue is closed as “not planned”; V1 remains read-only from this Academy work. Provider registry entries are not evidence of OAuth approval, live data, publishing receipts or production operation.
 
 Signed — Taktak
+
+## 10 décembre 2026 — Academy
+
+Production à vérifier. Le déploiement Coolify 43804406776 a été sauté. L’inventaire reproductible du catalogue figure dans CATALOGUE_2026-12-10.md. Le portfolio privé du candidat comprend deux exercices FR-CA/EN. La collecte des preuves LIVE dépend d’une cible Coolify confirmée, d’un PLAN révisé et du SSO V1.

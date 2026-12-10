@@ -155,3 +155,7 @@ STUDIO-ENGINE — Codex. DURING: aligned existing lessons with the V1 #256 safet
 - [ ] No feature is marked LIVE until exact production deployment and real authorized user/provider evidence are captured.
 
 Current verified baseline: main `666f1714b0e9d4b1501ca349110fec21f4e178e2` before this documentation batch; current code baseline `5d68ebadf68ffbf94716a357c565a7424669b810` had Academy CI 43804269936 SUCCESS. Coolify deploy 43804406776 was SKIPPED. Documentation-only commits are [skip ci] and do not change the application source or its prior CI evidence.
+
+## 10 décembre 2026 — Academy
+
+Vérifier la cible protégée et le domaine avec Matt. Après le PLAN et l’approbation APPLY, vérifier sauvegarde/restauration, migrations 001–007, SSO réel et le SHA public. Faire réviser les 30 parcours / 151 leçons. Évaluer séparément la migration facultative 009, les accès enseignants, la conservation et le partage. Poursuivre les autres fonctions du plan pédagogique et les approbations V1.

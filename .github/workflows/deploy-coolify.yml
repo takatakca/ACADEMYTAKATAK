@@ -81,13 +81,16 @@ jobs:
                 exit 1
               fi
               echo "Coolify reports finished with the expected commit ${VERIFIED_SHA}"
-              body="$(curl -fsS --retry 3 --retry-delay 3 --max-time 20 "${ACADEMY_HEALTHCHECK_URL}")"
-              if ! printf '%s' "${body}" | jq -e '.service == "takatak-academy" and .ready == true' >/dev/null; then
-                echo "::error::Academy health response is unexpected."
-                exit 1
-              fi
-              echo "Deployment verified: exact commit + public Academy health response."
-              exit 0
+              for probe in {1..10}; do
+                body="$(curl -fsS --max-time 8 "${ACADEMY_HEALTHCHECK_URL}" || true)"
+                if jq -se --arg sha "$VERIFIED_SHA" 'length == 1 and (.[0] | .service == "takatak-academy" and .ready == true and .commit == $sha)' <<<"$body" >/dev/null; then
+                  echo "Verified deployment ${uuid}: public Academy ready on ${VERIFIED_SHA}"
+                  exit 0
+                fi
+                sleep 3
+              done
+              echo "::error::Public Academy did not confirm readiness for the expected commit."
+              exit 1
             fi
             if [[ "${status}" == "failed" || "${status}" == "cancelled" || "${status}" == "cancelled-by-user" ]]; then
               echo "::error::Coolify deployment failed, status ${status}"

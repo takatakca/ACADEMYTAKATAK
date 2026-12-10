@@ -76,3 +76,7 @@ Keep the current independent Academy application and central TAKATAK-V1 identity
 - Owner authorized continued Academy deployment preparation. Authorized operator inventory reports no Academy app or dedicated DB; never repurpose unknown production databases. Only GROUPE TAKATAK/production and explicitly selected server are acceptable.
 - A reviewed Node22 Coolify bootstrap may create **undeployed** isolated Academy application and PostgreSQL 16 resource records after explicit operator API authorization. Default is read-only plan; only manual production GitHub Actions workflow with typed approval may apply. No domain until owner/DNS/TLS confirmation. No native automatic Git-push deploy bypass.
 - Source bootstrap cannot access Coolify secrets or user infrastructure by itself; a passing CI does not prove resources created. Separate backed-up migrations, SSO, tenant privacy, mobile QA, financial gate and exact deployed SHA plus `/api/ready` are mandatory release evidence.
+
+## 10 décembre 2026 — Academy
+
+Le SHA présenté au public provient du BUILD_ID incorporé lors de la construction. L’évaluation des projets est humaine. L’apprenant choisit l’identifiant du réviseur à chaque version. Le réviseur doit détenir le droit V1 academy_reviewer. Une révision enregistrée est immuable pour préserver l’historique.
