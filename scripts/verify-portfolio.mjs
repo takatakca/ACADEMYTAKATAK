@@ -1,0 +1,99 @@
+// Exercise a built Academy against an isolated schema on a disposable PostgreSQL server.
+import assert from "node:assert/strict";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { setTimeout as wait } from "node:timers/promises";
+import { Client } from "pg";
+
+const dbUrl = new URL(process.env.ACADEMY_TEST_DATABASE_URL);
+if (!["127.0.0.1", "localhost"].includes(dbUrl.hostname)) throw new Error("Use a local disposable test database");
+const schema = "academy_portfolio_" + randomUUID().replaceAll("-", "");
+const db = new Client({connectionString: dbUrl.href});
+const key = randomBytes(32).toString("hex");
+const lab = "local-profile-audit";
+let app;
+let exit;
+let origin;
+function cookie(sub, reviewer = false) {
+  const content = Buffer.from(JSON.stringify({sub, name:sub, exp:Math.floor(Date.now()/1000)+600, entitlements:reviewer ? ["academy_reviewer"] : []})).toString("base64url");
+  return "takatak_academy_session=" + content + "." + createHmac("sha256",key).update(content).digest("base64url");
+}
+async function post(path, user, body) {
+  return fetch(origin + path, {method:"POST",headers:{origin, cookie:user, "Content-Type":"application/json"},body:JSON.stringify(body)});
+}
+const owner = cookie("learner"), other = cookie("another-learner"), teacher = cookie("teacher",true);
+await db.connect();
+try {
+  await db.query("CREATE SCHEMA " + schema);
+  await db.query("SET search_path TO " + schema);
+  for (const file of ["001_academy","002_exam_attempt","003_lesson_workbook","004_private_exam_bank","005_program_awards","006_exam_ticket_once","007_lesson_revisions","009_lab_portfolio"]) {
+    await db.query(await readFile(new URL("../db/"+file+".sql",import.meta.url),"utf8"));
+  }
+  dbUrl.searchParams.set("options","-c search_path="+schema);
+  app = spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","0"],{
+    env:{...process.env, DATABASE_URL:dbUrl.href, ACADEMY_SESSION_SECRET:key, ACADEMY_LABS_ENABLED:"true",
+      ACADEMY_LAB_SHARING_ENABLED:"true", TAKATAK_ACADEMY_SERVICE_TOKEN:key,
+      TAKATAK_ACADEMY_LAUNCH_URL:"https://example.invalid/launch", TAKATAK_ACADEMY_EXCHANGE_URL:"https://example.invalid/exchange"},
+    stdio:["ignore","pipe","inherit"],
+  });
+  exit = once(app,"exit");
+  let output = "";
+  app.stdout.on("data",chunk => {output += chunk.toString(); origin = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];});
+  let ready;
+  for (let i=0; i<100; i++) {
+    if (app.exitCode !== null) throw new Error("Candidate server exited");
+    if (origin) {
+      try { ready = await (await fetch(origin+"/api/ready")).json(); } catch {}
+      if (ready?.ready) break;
+    }
+    await wait(200);
+  }
+  assert.equal(ready?.ready,true);
+  assert.equal(ready.commit, (await readFile(".next/BUILD_ID","utf8")).trim());
+  assert.match(ready.commit,/^[0-9a-f]{40}$/);
+  const api = "/api/portfolio";
+  assert.equal((await fetch(origin+api)).status,401);
+  const submit = (previous,submission) => post(api,owner,{lab,previous,submission,reviewer:"teacher"});
+  assert.equal((await submit(0,"Fictional bakery field audit")).status,201);
+  const retries = await Promise.all([submit(1,"Revised bakery audit"),submit(1,"Revised bakery audit")]);
+  assert.deepEqual(retries.map(r=>r.status).sort(),[201,409]);
+  const read = async user => (await (await fetch(origin+api,{headers:{cookie:user}})).json()).revisions;
+  assert.equal((await read(other)).length,0);
+  assert.equal((await read(owner)).length,2);
+  const html = await (await fetch(origin+"/portfolio?lang=fr",{headers:{cookie:owner}})).text();
+  assert.ok(html.includes("Mon portfolio de projets") && html.includes("Revised bakery audit"));
+  const {id} = (await db.query("SELECT id FROM academy_lab_revision WHERE revision=2")).rows[0];
+  const review = {id,decision:"accepted",feedback:"All three criteria are demonstrated.",scores:[2,2,2]};
+  assert.equal((await post(api+"/review",owner,review)).status,403);
+  assert.equal((await post(api+"/review",cookie("unassigned",true),review)).status,409);
+  assert.equal((await post(api+"/review",teacher,review)).status,200);
+  assert.equal((await post(api+"/review",teacher,review)).status,409);
+  assert.equal((await read(owner))[0].decision,"accepted");
+  const share = {lab,revision:2,action:"share",consent:true};
+  assert.equal((await post(api+"/share",other,share)).status,404);
+  assert.equal((await post(api+"/share",owner,{...share,consent:false})).status,400);
+  async function newLink() {
+    const response = await post(api+"/share",owner,share);
+    assert.equal(response.status,201);
+    return origin+(await response.json()).path;
+  }
+  const first = await newLink();
+  const second = await newLink();
+  assert.equal((await fetch(first)).status,404);
+  const shared = await fetch(second);
+  assert.equal(shared.status,200);
+  assert.match(shared.headers.get("cache-control"),/no-store/);
+  assert.equal((await shared.text()).split("\n\n")[1],"Revised bakery audit");
+  assert.equal((await post(api+"/share",owner,{...share,action:"revoke"})).status,200);
+  assert.equal((await fetch(second)).status,404);
+  const third = await newLink();
+  await db.query("UPDATE academy_lab_share SET expires_at=now()-interval '1 second'");
+  assert.equal((await fetch(third)).status,404);
+  console.log("Portfolio HTTP checks passed: private revisions, concurrent save, assigned review, export, consent, rotation, revocation, expiry and build identity.");
+} finally {
+  if (app && app.exitCode === null) { app.kill("SIGTERM"); await exit; }
+  await db.query("DROP SCHEMA " + schema + " CASCADE");
+  await db.end();
+}
