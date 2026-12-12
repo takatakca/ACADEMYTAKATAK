@@ -50,3 +50,7 @@ STUDIO-ENGINE — Codex. Source branch `feat/studio-client-training-20261105`, d
 ## 10 décembre 2026 — Academy
 
 Le catalogue contient 30 parcours, 151 leçons et 8 programmes (voir l’inventaire daté). Le candidat ajoute le SHA de build à /api/ready et le vérifie lors du déploiement. Il ajoute deux laboratoires bilingues avec dépôt privé versionné, export et évaluation manuelle par un enseignant désigné. Voir le ticket #7 pour les résultats des contrôles et les prérequis de production.
+
+## 12 décembre 2026 — Vérification avant PLAN
+
+Reprise de la PR nº 8 à 30eee7eb, initialement sans conflit avec a1c6193f. CI 48661931948 réussie, 59 tests et parcours HTTP. Les deux contrôles Studio s’ajoutent localement. Des inventaires fictifs ont reproduit des erreurs de rapprochement dans le bootstrap. Le correctif vérifie la cible et la reprise après création partielle. Suite locale étendue sur PostgreSQL 16.16, 63/63. Résultat CI du nouveau commit et décisions de production dans le ticket nº 7 et le journal Drive.

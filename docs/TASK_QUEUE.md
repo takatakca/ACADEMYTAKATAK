@@ -159,3 +159,7 @@ Current verified baseline: main `666f1714b0e9d4b1501ca349110fec21f4e178e2` befor
 ## 10 décembre 2026 — Academy
 
 Vérifier la cible protégée et le domaine avec Matt. Après le PLAN et l’approbation APPLY, vérifier sauvegarde/restauration, migrations 001–007, SSO réel et le SHA public. Faire réviser les 30 parcours / 151 leçons. Évaluer séparément la migration facultative 009, les accès enseignants, la conservation et le partage. Poursuivre les autres fonctions du plan pédagogique et les approbations V1.
+
+## 12 décembre 2026 — Vérification avant PLAN
+
+[ ] Matt vérifie le domaine et la cible, examine la PR nº 8 et statue sur la fusion. Après CI push réussie sur le dernier main, suivre la fiche de décision de COOLIFY_FIRST_DEPLOYMENT.md. Le PLAN réel, l’accord APPLY, les preuves PostgreSQL, SSO et de livraison restent à consigner.

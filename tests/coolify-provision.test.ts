@@ -15,7 +15,7 @@ const cfg=configFrom(env);
 const project=[{uuid:cfg.projectUuid,name:"GROUPE TAKATAK"}];
 const server=[{uuid:cfg.serverUuid,name:"TAKATAK VPS"}];
 const response=(v:unknown,status=200)=>new Response(JSON.stringify(v),{status,headers:{"Content-Type":"application/json"}});
-function mockApi(apps:unknown[]=[],dbs:unknown[]=[]){
+function mockApi(apps:unknown[]=[],dbs:unknown[]=[], overrides:Record<string, unknown>={}){
   const requests: {method:string;path:string;data:unknown;authorization:string}[]=[];
   const fake=async(input: string|URL|Request,init?: RequestInit)=>{
     const path=new URL(String(input)).pathname;
@@ -23,6 +23,11 @@ function mockApi(apps:unknown[]=[],dbs:unknown[]=[]){
     const data=init?.body?JSON.parse(String(init.body)):null;
     requests.push({method,path,data,authorization:String((init?.headers as Record<string,string>)?.Authorization || "")});
     if(method==="GET"){
+      if (Object.hasOwn(overrides,path)) return response(overrides[path]);
+      if (path === `/api/v1/projects/${cfg.projectUuid}/production`)
+        return response({name:"production",applications:apps,postgresqls:dbs});
+      if (path === `/api/v1/servers/${cfg.serverUuid}/resources`) return response([...apps,...dbs]);
+      if (path === `/api/v1/servers/${cfg.serverUuid}/destinations`) return response([{uuid:"example-target-1"}]);
       if(path.endsWith("/projects"))return response(project);
       if(path.endsWith("/servers"))return response(server);
       if(path.endsWith("/applications"))return response(apps);
@@ -66,9 +71,57 @@ test("plan reads scoped Coolify resources but never creates or exposes credentia
   assert.equal(result.application.action,"create");
   assert.equal(result.database.action,"create");
   assert.equal(result.deployment,"not_requested");
-  assert.equal(requests.length,4);
+  assert.equal(requests.length,5);
   assert.ok(requests.every(x=>x.method==="GET"));
   assert.ok(!JSON.stringify(result).includes(cfg.token));
+});
+
+test("PLAN and APPLY stop before creation on incomplete or conflicting inventories",async()=>{
+  const db = {name:DB_NAME,uuid:"existing-db-123",is_public:false};
+  const target = {...cfg,destinationUuid:"example-target-1"};
+  const cases = [
+    mockApi([], [{name:DB_NAME, is_public:false}]),
+    mockApi([], [{...db, is_public:undefined}]),
+    mockApi([], [{...db, project_uuid:"other-project"}]),
+    mockApi([], [db], {[`/api/v1/projects/${cfg.projectUuid}/production`]:{name:"production",applications:[],postgresqls:[]}}),
+    mockApi([], [db], {[`/api/v1/servers/${cfg.serverUuid}/resources`]:[]}),
+    mockApi([], [db]),
+    mockApi([], [{...db, destination_uuid:"different-destination"}]),
+    mockApi([], [], {[`/api/v1/servers/${cfg.serverUuid}/destinations`]:[]}),
+  ];
+  const previous=process.env.ACADEMY_CREATE_RESOURCES_APPROVED;
+  process.env.ACADEMY_CREATE_RESOURCES_APPROVED="yes";
+  try {
+    for (const {fake,requests} of cases) {
+      for (const mode of ["plan","apply"]) {
+        await assert.rejects(run(target,mode,fake),/UUID|private status|project|server|destination/);
+      }
+      assert.ok(requests.every(request => request.method==="GET"));
+    }
+  } finally {
+    if(previous===undefined)delete process.env.ACADEMY_CREATE_RESOURCES_APPROVED;
+    else process.env.ACADEMY_CREATE_RESOURCES_APPROVED=previous;
+  }
+});
+
+test("after a partial bootstrap, recheck PostgreSQL and create only the missing application",async()=>{
+  const db={name:DB_NAME,uuid:"existing-db-123",is_public:false,destination_uuid:"example-target-1"};
+  const {fake,requests}=mockApi([], [db]);
+  const target = {...cfg,destinationUuid:db.destination_uuid};
+  const previous=process.env.ACADEMY_CREATE_RESOURCES_APPROVED;
+  process.env.ACADEMY_CREATE_RESOURCES_APPROVED="yes";
+  try {
+    const plan=await run(target,"plan",fake);
+    assert.deepEqual(plan.database,{action:"existing",uuid:db.uuid});
+    assert.equal(plan.application.action,"create");
+    assert.ok(requests.every(request => request.method==="GET"));
+    const applied=await run(target,"apply",fake);
+    assert.equal(applied.database.uuid,db.uuid);
+    assert.deepEqual(requests.filter(r=>r.method==="POST").map(r=>r.path),["/api/v1/applications/public"]);
+  } finally {
+    if(previous===undefined)delete process.env.ACADEMY_CREATE_RESOURCES_APPROVED;
+    else process.env.ACADEMY_CREATE_RESOURCES_APPROVED=previous;
+  }
 });
 
 test("apply requires independent approval and creates DB first, app second",async()=>{

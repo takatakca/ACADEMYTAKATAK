@@ -80,3 +80,7 @@ Keep the current independent Academy application and central TAKATAK-V1 identity
 ## 10 décembre 2026 — Academy
 
 Le SHA présenté au public provient du BUILD_ID incorporé lors de la construction. L’évaluation des projets est humaine. L’apprenant choisit l’identifiant du réviseur à chaque version. Le réviseur doit détenir le droit V1 academy_reviewer. Une révision enregistrée est immuable pour préserver l’historique.
+
+## 12 décembre 2026 — Vérification avant PLAN
+
+Le nom d’une ressource sert à repérer un candidat. Avant de le réutiliser, le bootstrap rapproche son UUID avec les inventaires du projet en production et du serveur. Une destination explicitement fournie doit être vérifiable. Une base nécessite une confirmation explicite de visibilité privée. Toute divergence impose un nouvel inventaire avant la création.

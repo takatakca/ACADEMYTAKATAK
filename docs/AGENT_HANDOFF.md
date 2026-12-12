@@ -168,3 +168,7 @@ Read `docs/COOLIFY_FIRST_DEPLOYMENT.md` before continuing. `main` is 2ef80385 at
 ## 10 décembre 2026 — Academy
 
 Partir du ticket #7 et de la branche codex/academy-finalisation-20261210. L’inventaire du catalogue et les deux laboratoires sont documentés dans cette branche. Conserver les UUID, le SHA servi et le résultat du parcours apprenant lors de la première recette autorisée. Le courriel TERMINÉ reste conditionnel à la certification complète.
+
+## 12 décembre 2026 — Vérification avant PLAN
+
+Le ticket nº 7 contient le dernier SHA vérifié de la PR nº 8 et le résultat CI. Utiliser la fiche de décision dans COOLIFY_FIRST_DEPLOYMENT.md. Les vérifications d’inventaire emploient des réponses simulées. Le domaine approuvé, le PLAN réel et l’accord APPLY restent à obtenir.

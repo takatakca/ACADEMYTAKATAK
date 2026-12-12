@@ -123,3 +123,7 @@ The owner confirmed an authorized read-only Coolify inventory with **zero** Acad
 Le build Docker attend SOURCE_COMMIT, le SHA Git complet en minuscules du checkout construit. Configurer cette valeur dynamique comme argument de build et la vérifier sur une version candidate avant le premier déploiement. Le contrôle compare la valeur commit de /api/ready avec le SHA indiqué par Coolify et la CI. Le portfolio est facultatif. Faire approuver puis appliquer db/009_lab_portfolio.sql dans une transaction après sauvegarde, vérifier la restauration et les droits V1 puis activer ACADEMY_LABS_ENABLED=true. La migration 009 est indépendante de la migration 008.
 
 Le partage public exige en plus ACADEMY_LAB_SHARING_ENABLED=true après approbation. Chaque lien requiert le consentement de l’apprenant et une version acceptée. Le lien expire après sept jours et peut être révoqué. Masquer les jetons de partage dans les journaux du proxy et appliquer la politique de conservation avant activation.
+
+## 12 décembre 2026 — Vérification avant PLAN
+
+Utiliser la [fiche de décision PLAN/APPLY](COOLIFY_FIRST_DEPLOYMENT.md) pour les contrôles préalables et les reçus à conserver. Le rapprochement exige les inventaires du projet en production, des ressources du serveur en cas de réutilisation et des destinations si une destination a été choisie.
