@@ -6,7 +6,7 @@ import { courses } from "@/lib/catalog";
 import InstructorExamEditor from "@/components/instructor-exam-editor";
 
 export const dynamic="force-dynamic";
-export const metadata={title:"Instructor exam review | TAKATAK Academy",robots:{index:false,follow:false}};
+export const metadata={title:"Instructor exam review",robots:{index:false,follow:false}};
 export default async function InstructorExams(){
  const identity=await currentIdentity();
  const author=canAuthorExams(identity),reviewer=canReviewExams(identity);

@@ -86,6 +86,16 @@ try {
     assert.match(callback.headers.get("cache-control"),/no-store/);
   }
   assert.equal((await fetch(origin+"/api/account/export")).status,401);
+  // The root metadata template supplies the Academy suffix once.
+  for (const path of ["/programs", "/campus", "/organizations", "/universe", "/programs/marketing-ai"]) {
+    const response = await fetch(origin+path, {redirect:"manual"});
+    assert.equal(response.status,200,path);
+    const title = (await response.text()).match(/<title>([^<]+)<\/title>/i)?.[1];
+    assert.ok(title,path+" missing title");
+    assert.equal((title.match(/TAKATAK Academy/g)||[]).length,1,path+" duplicate brand");
+    assert.ok(title.endsWith(" | TAKATAK Academy"),path+" missing root template suffix");
+  }
+  console.log("Metadata HTTP checks passed: five public routes, exactly one brand suffix.");
   const api = "/api/portfolio";
   assert.equal((await fetch(origin+api)).status,401);
   const submit = (previous,submission) => post(api,owner,{lab,previous,submission,reviewer:"teacher"});

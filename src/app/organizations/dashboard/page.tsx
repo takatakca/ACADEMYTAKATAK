@@ -6,7 +6,7 @@ import { listAuthorizedOrganizations } from "@/lib/organizations";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Organization portal | TAKATAK Academy",
+  title: "Organization portal",
   robots: { index: false, follow: false }
 };
 export default async function OrganizationDashboard() {

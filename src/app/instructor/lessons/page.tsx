@@ -6,7 +6,7 @@ import {courses} from "@/lib/catalog";
 import InstructorLessonEditor from "@/components/instructor-lesson-editor";
 
 export const dynamic="force-dynamic";
-export const metadata={title:"Lesson editorial desk | TAKATAK Academy",robots:{index:false,follow:false}};
+export const metadata={title:"Lesson editorial desk",robots:{index:false,follow:false}};
 export default async function InstructorLessonsPage(){
  const identity=await currentIdentity();
  const author=canWriteLessons(identity),reviewer=canPublishLessons(identity);

@@ -12,7 +12,7 @@ type Props={params:Promise<{slug:string}>};
 export const dynamic="force-dynamic";
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug}=await params;const p=getProgram(slug);
- return {title:p?`${p.title} | TAKATAK Academy`:"Learning program",description:p?.description,robots:p?undefined:{index:false}};
+ return {title:p?`${p.title}`:"Learning program",description:p?.description,robots:p?undefined:{index:false}};
 }
 export default async function ProgramPage({params}:Props){
  const {slug}=await params;const program=getProgram(slug);if(!program)notFound();

@@ -5,7 +5,7 @@ import { canWriteLessons, canPublishLessons } from "@/lib/lesson-policy";
 import { hasSignedOrganizationManagerGrant } from "@/lib/organization-policy";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "University campus | TAKATAK Academy" };
+export const metadata = { title: "University campus" };
 
 export default async function UniversityCampus() {
   const identity = await currentIdentity();

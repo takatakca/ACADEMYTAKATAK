@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Business & OBNL learning partnerships | TAKATAK Academy",
+  title: "Business & OBNL learning partnerships",
   description: "Training partnership information for Québec OBNL, businesses and educational organizations."
 };
 export default function OrganizationLearningOptions() {
