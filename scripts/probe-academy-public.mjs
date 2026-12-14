@@ -243,9 +243,12 @@ async function main() {
     timestamp, host: "coolify.takatak.ca", dns: coolifyDns, panel,
     signInAttempted: false, inventoryVerified: false
   }));
-  const guestChecks = await mapWithConcurrency(guestRoutes, 6, probeGuest);
+  const coreEndpointsOk = endpoints.length === 3 && endpoints.every(item => item.http === 200);
+  const guestChecks = coreEndpointsOk ? await mapWithConcurrency(guestRoutes, 4, probeGuest) : [];
   console.log("ACADEMY_GUEST_EVIDENCE " + JSON.stringify({
-    timestamp: new Date().toISOString(), origin, checks: guestChecks, ...summarizeGuestChecks(guestChecks)
+    timestamp: new Date().toISOString(), origin, skipped: !coreEndpointsOk,
+    skipReason: coreEndpointsOk ? null : "core endpoint probe did not return HTTP 200 for all three routes",
+    checks: guestChecks, ...summarizeGuestChecks(guestChecks)
   }));
   console.log("Diagnostic completed; this is not a deployment or SSO/restore certification.");
 }
