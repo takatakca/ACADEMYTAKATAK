@@ -84,6 +84,82 @@ async function probe(path) {
   }
 }
 
+// Public, fixed guest routes. No auth start, cookies, writes or private response bodies.
+const guestRoutes = [
+  {path: "/programs", kind: "directory"},
+  {path: "/courses/seo-aeo/search-fundamentals", kind: "free"},
+  {path: "/courses/shopify/store-model", kind: "free"},
+  {path: "/courses/shopify/checkout", kind: "locked"},
+  {path: "/api/account/export", kind: "private-export", expected: 401},
+  {path: "/api/instructor/exams?course=seo-aeo", kind: "private-instructor", expected: 403}
+];
+
+export function inspectGuestResponse(route, http, body = "", contentType = "", cacheControl = "") {
+  const result = {path: route.path, kind: route.kind, http, pass: false};
+  if (route.kind.startsWith("private-")) {
+    result.noStore = /(?:^|,)\s*no-store\s*(?:,|$)/i.test(cacheControl);
+    result.pass = http === route.expected && /application\/json/i.test(contentType) && result.noStore;
+    return result;
+  }
+  const html = /text\/html/i.test(contentType);
+  if (!html || http !== 200) return result;
+  result.title = safeText(body.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]?.trim());
+  const academy = /academy/i.test(result.title || "");
+  if (route.kind === "directory") {
+    result.directory = /PROGRAM DIRECTORY/i.test(body) && /program-card/.test(body);
+    result.pass = academy && result.directory;
+  } else if (route.kind === "free") {
+    result.lessonCopy = /class=["']lesson-copy["']/.test(body);
+    result.practice = /PRACTICAL ACTIVITY/i.test(body);
+    result.pass = academy && result.lessonCopy && result.practice;
+  } else if (route.kind === "locked") {
+    result.locked = /class=["']locked-panel["']/.test(body) &&
+      /Content is protected until TAKATAK-V1 confirms your access/i.test(body);
+    result.lessonCopy = /class=["']lesson-copy["']/.test(body);
+    // One known protected passage and activity are checked without recording their contents.
+    const protectedSample = [
+      "Make taxes, shipping, return windows and contact options visible before payment",
+      "Map checkout steps and note one source of friction"
+    ];
+    result.protectedSampleVisible = protectedSample.some(text => body.includes(text));
+    result.pass = academy && result.locked && !result.lessonCopy && !result.protectedSampleVisible;
+  }
+  return result;
+}
+
+export function summarizeGuestChecks(checks) {
+  const passes = guestRoutes.filter(route =>
+    checks.some(check => check.path === route.path && check.kind === route.kind && check.pass === true)).length;
+  return {passed: passes, total: guestRoutes.length,
+    verdict: passes === guestRoutes.length ? "GUEST_SMOKE_PASS" : "GUEST_SMOKE_INCOMPLETE",
+    authenticatedFlowsVerified: false};
+}
+
+async function probeGuest(route) {
+  let http = null;
+  try {
+    const privateRoute = route.kind.startsWith("private-");
+    const response = await fetch(origin + route.path, {
+      method: "GET", redirect: "manual", credentials: "omit",
+      headers: {"Cache-Control": "no-cache", Accept: privateRoute ? "application/json" : "text/html"},
+      signal: AbortSignal.timeout(8000)
+    });
+    http = response.status;
+    const contentType = response.headers.get("content-type") || "";
+    const cacheControl = response.headers.get("cache-control") || "";
+    // Do not read protected API bodies at all, even on an unexpected 200.
+    if (privateRoute) {
+      await response.body?.cancel().catch(() => {});
+      return inspectGuestResponse(route, http, "", contentType, cacheControl);
+    }
+    return inspectGuestResponse(route, http, await limitedBody(response, 1024 * 1024),
+      contentType, cacheControl);
+  } catch (err) {
+    return {path: route.path, kind: route.kind, http, pass: false,
+      error: safeText(err?.cause?.code || err?.code || err?.name) || "REQUEST_FAILED"};
+  }
+}
+
 async function dnsEvidence(name) {
   const resolver = new Resolver({timeout: 2000, tries: 2});
   const results = await Promise.allSettled([resolver.resolve4(name), resolver.resolve6(name)]);
@@ -103,6 +179,9 @@ async function main() {
     ...summarizeEndpoints(endpoints, process.env.CANDIDATE_SHA)};
   // One JSON record, allowlisted fields only; never log response bodies or redirect URLs.
   console.log("ACADEMY_PUBLIC_EVIDENCE " + JSON.stringify(evidence));
+  const guestChecks = await Promise.all(guestRoutes.map(probeGuest));
+  console.log("ACADEMY_GUEST_EVIDENCE " + JSON.stringify({timestamp: new Date().toISOString(), origin,
+    checks: guestChecks, ...summarizeGuestChecks(guestChecks)}));
   console.log("Diagnostic completed; this is not a deployment or SSO/restore certification.");
 }
 

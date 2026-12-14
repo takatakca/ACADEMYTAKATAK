@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { inspectResponse, summarizeEndpoints } from "../scripts/probe-academy-public.mjs";
+import { inspectResponse, summarizeEndpoints, inspectGuestResponse, summarizeGuestChecks } from "../scripts/probe-academy-public.mjs";
 
 const sha = "a".repeat(40);
 const ready = {service: "takatak-academy", commit: sha, ready: true,
@@ -38,4 +38,35 @@ test("redirects, HTML masquerading as JSON, invalid commit and missing title nev
   assert.equal(summarizeEndpoints([{...complete[0], title: "Unrelated site"}, ...complete.slice(1)]).verdict,
     "PUBLIC_ENDPOINTS_UNVERIFIED");
   assert.equal(summarizeEndpoints([]).productionCertified, false);
+});
+
+test("guest smoke requires six distinct expected routes and protected API no-store denial", () => {
+  const html = "text/html", jsonType = "application/json";
+  const base = "<title>TAKATAK Academy</title>";
+  const directory = {path:"/programs",kind:"directory"};
+  const free = {path:"/courses/seo-aeo/search-fundamentals",kind:"free"};
+  const free2 = {path:"/courses/shopify/store-model",kind:"free"};
+  const locked = {path:"/courses/shopify/checkout",kind:"locked"};
+  const exp = {path:"/api/account/export",kind:"private-export",expected:401};
+  const instructor = {path:"/api/instructor/exams?course=seo-aeo",kind:"private-instructor",expected:403};
+  const freeHtml = base+'<div class="lesson-copy">Free lesson</div>PRACTICAL ACTIVITY';
+  const lockHtml = base+'<section class="locked-panel">Content is protected until TAKATAK-V1 confirms your access.</section>';
+  const good = [
+    inspectGuestResponse(directory,200,base+"PROGRAM DIRECTORY <a class='program-card'>",html),
+    inspectGuestResponse(free,200,freeHtml,html),
+    inspectGuestResponse(free2,200,freeHtml,html),
+    inspectGuestResponse(locked,200,lockHtml,html),
+    inspectGuestResponse(exp,401,"",jsonType,"private, no-store, max-age=0"),
+    inspectGuestResponse(instructor,403,"",jsonType,"private, no-store")
+  ];
+  assert.deepEqual(summarizeGuestChecks(good),{passed:6,total:6,verdict:"GUEST_SMOKE_PASS",authenticatedFlowsVerified:false});
+  assert.equal(summarizeGuestChecks(good.slice(0,5)).verdict,"GUEST_SMOKE_INCOMPLETE");
+  assert.equal(summarizeGuestChecks(Array(6).fill(good[0])).passed,1);
+  assert.equal(inspectGuestResponse(exp,200,"",jsonType,"no-store").pass,false);
+  assert.equal(inspectGuestResponse(exp,401,"",jsonType,"private").pass,false);
+  assert.equal(inspectGuestResponse(instructor,403,"",html,"no-store").pass,false);
+  assert.equal(inspectGuestResponse(free,200,base,html).pass,false);
+  assert.equal(inspectGuestResponse(locked,200,lockHtml+freeHtml,html).pass,false);
+  assert.equal(inspectGuestResponse(locked,200,lockHtml+"Map checkout steps and note one source of friction",html).pass,false);
+  assert.equal(inspectGuestResponse(locked,302,lockHtml,html).pass,false);
 });
