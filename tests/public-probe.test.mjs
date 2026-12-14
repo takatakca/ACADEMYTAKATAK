@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { inspectResponse, summarizeEndpoints, guestRoutes, inspectGuestResponse, summarizeGuestChecks } from "../scripts/probe-academy-public.mjs";
+import { inspectResponse, summarizeEndpoints, guestRoutes, inspectGuestResponse, summarizeGuestChecks, shouldProbeGuestRoutes } from "../scripts/probe-academy-public.mjs";
 
 const sha = "a".repeat(40);
 const ready = {service: "takatak-academy", commit: sha, ready: true,
@@ -83,4 +83,17 @@ test("guest smoke detects the duplicated brand suffix and requires complete rout
   const exp = guestRoutes.find(r=>r.kind==="private-export");
   assert.equal(inspectGuestResponse(exp,200,"",jsonType,"no-store").pass,false);
   assert.equal(inspectGuestResponse(exp,401,"",jsonType,"private").pass,false);
+});
+
+test("guest route matrix is skipped when any core endpoint is unavailable", () => {
+  assert.equal(shouldProbeGuestRoutes([
+    {path:"/",http:200},{path:"/api/health",http:200},{path:"/api/ready",http:200}
+  ]),true);
+  assert.equal(shouldProbeGuestRoutes([
+    {path:"/",http:200},{path:"/api/health",http:null},{path:"/api/ready",http:200}
+  ]),false);
+  assert.equal(shouldProbeGuestRoutes([
+    {path:"/",http:200},{path:"/api/health",http:200},{path:"/api/ready",http:503}
+  ]),false);
+  assert.equal(shouldProbeGuestRoutes([{path:"/",http:200}]),false);
 });

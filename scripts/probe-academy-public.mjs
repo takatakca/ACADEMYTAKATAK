@@ -146,6 +146,10 @@ export function inspectGuestResponse(route, http, body = "", contentType = "", c
   return result;
 }
 
+export function shouldProbeGuestRoutes(endpoints) {
+  return endpoints.length === 3 && endpoints.every(item => item.http === 200);
+}
+
 export function summarizeGuestChecks(checks) {
   const passes = guestRoutes.filter(route =>
     checks.some(check => check.path === route.path && check.kind === route.kind && check.pass === true)).length;
