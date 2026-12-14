@@ -87,15 +87,31 @@ try {
   }
   assert.equal((await fetch(origin+"/api/account/export")).status,401);
   // The root metadata template supplies the Academy suffix once.
-  for (const path of ["/programs", "/campus", "/organizations", "/universe", "/programs/marketing-ai"]) {
-    const response = await fetch(origin+path, {redirect:"manual"});
-    assert.equal(response.status,200,path);
-    const title = (await response.text()).match(/<title>([^<]+)<\/title>/i)?.[1];
-    assert.ok(title,path+" missing title");
-    assert.equal((title.match(/TAKATAK Academy/g)||[]).length,1,path+" duplicate brand");
-    assert.ok(title.endsWith(" | TAKATAK Academy"),path+" missing root template suffix");
+  const routeManifest = JSON.parse(await readFile(new URL("./academy-public-routes.json", import.meta.url), "utf8"));
+  const publicMetadataRoutes = [
+    ...["/campus", "/organizations", "/universe"].map(path => ({path,kind:"static"})),
+    {path:"/programs",kind:"directory"},
+    ...routeManifest.programSlugs.map(slug => ({path:"/programs/"+slug,kind:"program"})),
+    ...routeManifest.courseSlugs.map(slug => ({path:"/courses/"+slug,kind:"course"}))
+  ];
+  for (const route of publicMetadataRoutes) {
+    const response = await fetch(origin+route.path, {redirect:"manual"});
+    assert.equal(response.status,200,route.path);
+    const html = await response.text();
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+    assert.ok(title,route.path+" missing title");
+    assert.equal((title.match(/TAKATAK Academy/g)||[]).length,1,route.path+" duplicate brand");
+    assert.ok(title.endsWith(" | TAKATAK Academy"),route.path+" missing root template suffix");
+    if (route.kind === "directory")
+      assert.ok((html.match(/class="program-card"/g)||[]).length >= 8,route.path+" missing program cards");
+    if (route.kind === "program")
+      assert.ok((html.match(/class="roadmap-item"/g)||[]).length >= 4,route.path+" incomplete program roadmap");
+    if (route.kind === "course") {
+      assert.ok(/class="lesson-list"/.test(html),route.path+" missing course outline");
+      assert.ok((html.match(/class="lesson-item"/g)||[]).length >= 4,route.path+" incomplete course outline");
+    }
   }
-  console.log("Metadata HTTP checks passed: five public routes, exactly one brand suffix.");
+  console.log("Metadata and catalog HTTP checks passed: "+publicMetadataRoutes.length+" public routes, exactly one brand suffix.");
   const api = "/api/portfolio";
   assert.equal((await fetch(origin+api)).status,401);
   const submit = (previous,submission) => post(api,owner,{lab,previous,submission,reviewer:"teacher"});
