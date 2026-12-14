@@ -1,18 +1,28 @@
 // Read-only production evidence. No credentials, redirects, writes or deployment calls.
 import { Resolver } from "node:dns/promises";
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const host = "academy.takatak.ca";
 const origin = "https://" + host;
 const paths = ["/", "/api/health", "/api/ready"];
+const routeManifest = JSON.parse(readFileSync(new URL("./academy-public-routes.json", import.meta.url), "utf8"));
+if (!Array.isArray(routeManifest.courseSlugs) || routeManifest.courseSlugs.length !== 30 ||
+    !Array.isArray(routeManifest.programSlugs) || routeManifest.programSlugs.length !== 8 ||
+    new Set(routeManifest.courseSlugs).size !== routeManifest.courseSlugs.length ||
+    new Set(routeManifest.programSlugs).size !== routeManifest.programSlugs.length) {
+  throw new Error("Invalid Academy public route manifest");
+}
 const validSha = (value) => typeof value === "string" && value.length === 40 && /^[0-9a-f]{40}$/.test(value);
 const safeText = (value) => typeof value === "string"
   ? value.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 150) : null;
+const titleFrom = (body) => safeText(body.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]?.trim());
+const brandCount = (title) => (title?.match(/TAKATAK Academy/g) || []).length;
 
 export function summarizeEndpoints(probes, candidateSha = null) {
   const [home, health, ready] = paths.map(path => probes.find(p => p.path === path));
   const commit = health?.commit;
-  const publicReady = home?.http === 200 && /academy/i.test(home.title || "") &&
+  const publicReady = home?.http === 200 && /academy/i.test(home.title || "") && home.titleBrandCount === 1 &&
     health?.http === 200 && health.service === "takatak-academy" && health.status === "running" &&
     ready?.http === 200 && ready.service === "takatak-academy" && ready.ready === true &&
     ready.identityBridge === "configured" && ready.learningStorage === "ready" &&
@@ -28,8 +38,8 @@ export function summarizeEndpoints(probes, candidateSha = null) {
 export function inspectResponse(path, http, body, contentType = "") {
   const result = { path, http };
   if (path === "/") {
-    result.title = /text\/html/i.test(contentType)
-      ? safeText(body.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]?.trim()) : null;
+    result.title = /text\/html/i.test(contentType) ? titleFrom(body) : null;
+    result.titleBrandCount = brandCount(result.title);
     return result;
   }
   try {
@@ -84,9 +94,11 @@ async function probe(path) {
   }
 }
 
-// Public, fixed guest routes. No auth start, cookies, writes or private response bodies.
-const guestRoutes = [
+// Fixed public routes derived from the source curriculum manifest. No auth start, cookies, or writes.
+export const guestRoutes = [
   {path: "/programs", kind: "directory"},
+  ...routeManifest.programSlugs.map(slug => ({path: "/programs/" + slug, kind: "program-detail"})),
+  ...routeManifest.courseSlugs.map(slug => ({path: "/courses/" + slug, kind: "course"})),
   {path: "/courses/seo-aeo/search-fundamentals", kind: "free"},
   {path: "/courses/shopify/store-model", kind: "free"},
   {path: "/courses/shopify/checkout", kind: "locked"},
@@ -101,28 +113,35 @@ export function inspectGuestResponse(route, http, body = "", contentType = "", c
     result.pass = http === route.expected && /application\/json/i.test(contentType) && result.noStore;
     return result;
   }
-  const html = /text\/html/i.test(contentType);
-  if (!html || http !== 200) return result;
-  result.title = safeText(body.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]?.trim());
+  if (!/text\/html/i.test(contentType) || http !== 200) return result;
+  result.title = titleFrom(body);
+  result.titleBrandCount = brandCount(result.title);
   const academy = /academy/i.test(result.title || "");
+  const singleBrandSuffix = result.titleBrandCount === 1 && result.title?.endsWith(" | TAKATAK Academy");
   if (route.kind === "directory") {
     result.directory = /PROGRAM DIRECTORY/i.test(body) && /program-card/.test(body);
-    result.pass = academy && result.directory;
+    result.pass = academy && singleBrandSuffix && result.directory;
+  } else if (route.kind === "program-detail") {
+    result.roadmapItems = (body.match(/class=["']roadmap-item["']/g) || []).length;
+    result.pass = academy && singleBrandSuffix && result.roadmapItems >= 4;
+  } else if (route.kind === "course") {
+    result.courseOutline = /class=["']lesson-list["']/.test(body);
+    result.lessonsListed = (body.match(/class=["']lesson-item["']/g) || []).length;
+    result.pass = academy && singleBrandSuffix && result.courseOutline && result.lessonsListed >= 4;
   } else if (route.kind === "free") {
     result.lessonCopy = /class=["']lesson-copy["']/.test(body);
     result.practice = /PRACTICAL ACTIVITY/i.test(body);
-    result.pass = academy && result.lessonCopy && result.practice;
+    result.pass = academy && singleBrandSuffix && result.lessonCopy && result.practice;
   } else if (route.kind === "locked") {
     result.locked = /class=["']locked-panel["']/.test(body) &&
       /Content is protected until TAKATAK-V1 confirms your access/i.test(body);
     result.lessonCopy = /class=["']lesson-copy["']/.test(body);
-    // One known protected passage and activity are checked without recording their contents.
     const protectedSample = [
       "Make taxes, shipping, return windows and contact options visible before payment",
       "Map checkout steps and note one source of friction"
     ];
     result.protectedSampleVisible = protectedSample.some(text => body.includes(text));
-    result.pass = academy && result.locked && !result.lessonCopy && !result.protectedSampleVisible;
+    result.pass = academy && singleBrandSuffix && result.locked && !result.lessonCopy && !result.protectedSampleVisible;
   }
   return result;
 }
@@ -130,9 +149,12 @@ export function inspectGuestResponse(route, http, body = "", contentType = "", c
 export function summarizeGuestChecks(checks) {
   const passes = guestRoutes.filter(route =>
     checks.some(check => check.path === route.path && check.kind === route.kind && check.pass === true)).length;
-  return {passed: passes, total: guestRoutes.length,
+  return {
+    passed: passes, total: guestRoutes.length,
+    routeCoverage: {programs: routeManifest.programSlugs.length, courses: routeManifest.courseSlugs.length},
     verdict: passes === guestRoutes.length ? "GUEST_SMOKE_PASS" : "GUEST_SMOKE_INCOMPLETE",
-    authenticatedFlowsVerified: false};
+    authenticatedFlowsVerified: false
+  };
 }
 
 async function probeGuest(route) {
@@ -170,18 +192,57 @@ async function dnsEvidence(name) {
   ]));
 }
 
+async function mapWithConcurrency(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({length: Math.min(limit, items.length)}, async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await fn(items[index]);
+    }
+  }));
+  return results;
+}
+
+// Public GET only. Never follows login redirects or sends cookies/credentials.
+async function probeCoolifyPanel() {
+  const panelOrigin = "https://coolify.takatak.ca";
+  try {
+    const response = await fetch(panelOrigin + "/", {
+      method: "GET", redirect: "manual", credentials: "omit",
+      headers: {"Cache-Control": "no-cache", Accept: "text/html"},
+      signal: AbortSignal.timeout(8000)
+    });
+    const result = {http: response.status, redirectPresent: response.status >= 300 && response.status < 400};
+    if (response.status === 200 && /text\/html/i.test(response.headers.get("content-type") || "")) {
+      const body = await limitedBody(response, 256 * 1024);
+      result.title = titleFrom(body);
+    } else {
+      await response.body?.cancel().catch(() => {});
+    }
+    return result;
+  } catch (err) {
+    return {http: null, error: safeText(err?.cause?.code || err?.code || err?.name) || "REQUEST_FAILED"};
+  }
+}
+
 async function main() {
   const timestamp = new Date().toISOString();
-  const [dns, controlDns, ...endpoints] = await Promise.all([
-    dnsEvidence(host), dnsEvidence("github.com"), ...paths.map(probe)
+  const [dns, controlDns, coolifyDns, panel, ...endpoints] = await Promise.all([
+    dnsEvidence(host), dnsEvidence("github.com"), dnsEvidence("coolify.takatak.ca"),
+    probeCoolifyPanel(), ...paths.map(probe)
   ]);
   const evidence = {timestamp, origin, dns, controlDns, endpoints,
     ...summarizeEndpoints(endpoints, process.env.CANDIDATE_SHA)};
-  // One JSON record, allowlisted fields only; never log response bodies or redirect URLs.
   console.log("ACADEMY_PUBLIC_EVIDENCE " + JSON.stringify(evidence));
-  const guestChecks = await Promise.all(guestRoutes.map(probeGuest));
-  console.log("ACADEMY_GUEST_EVIDENCE " + JSON.stringify({timestamp: new Date().toISOString(), origin,
-    checks: guestChecks, ...summarizeGuestChecks(guestChecks)}));
+  console.log("ACADEMY_COOLIFY_PANEL_EVIDENCE " + JSON.stringify({
+    timestamp, host: "coolify.takatak.ca", dns: coolifyDns, panel,
+    signInAttempted: false, inventoryVerified: false
+  }));
+  const guestChecks = await mapWithConcurrency(guestRoutes, 6, probeGuest);
+  console.log("ACADEMY_GUEST_EVIDENCE " + JSON.stringify({
+    timestamp: new Date().toISOString(), origin, checks: guestChecks, ...summarizeGuestChecks(guestChecks)
+  }));
   console.log("Diagnostic completed; this is not a deployment or SSO/restore certification.");
 }
 

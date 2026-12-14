@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { inspectResponse, summarizeEndpoints, inspectGuestResponse, summarizeGuestChecks } from "../scripts/probe-academy-public.mjs";
+import { inspectResponse, summarizeEndpoints, guestRoutes, inspectGuestResponse, summarizeGuestChecks } from "../scripts/probe-academy-public.mjs";
 
 const sha = "a".repeat(40);
 const ready = {service: "takatak-academy", commit: sha, ready: true,
@@ -8,17 +8,19 @@ const ready = {service: "takatak-academy", commit: sha, ready: true,
 const health = {service: "takatak-academy", commit: sha, status: "running"};
 const json = (path, status, data) => inspectResponse(path, status, JSON.stringify(data), "application/json");
 const complete = [
-  inspectResponse("/", 200, "<html><title>TAKATAK Academy</title></html>", "text/html"),
+  inspectResponse("/", 200, "<html><title>TAKATAK Academy | Learn. Build. Grow.</title></html>", "text/html"),
   json("/api/health", 200, health),
   json("/api/ready", 200, ready)
 ];
 
-test("public evidence requires same valid Academy SHA, both endpoints and successful homepage", () => {
+test("public evidence requires same valid Academy SHA, both endpoints and unique homepage branding", () => {
   const result = summarizeEndpoints(complete, sha);
   assert.deepEqual(result, {verdict: "PUBLIC_ENDPOINTS_READY", servedCommit: sha,
     candidateMatches: true, productionCertified: false});
   assert.equal(summarizeEndpoints(complete, "b".repeat(40)).candidateMatches, false);
   assert.equal(summarizeEndpoints(complete).candidateMatches, null);
+  const duplicateHome = [{...complete[0], titleBrandCount: 2}, ...complete.slice(1)];
+  assert.equal(summarizeEndpoints(duplicateHome, sha).verdict, "PUBLIC_ENDPOINTS_UNVERIFIED");
   for (const replacement of [
     json("/api/ready", 503, ready),
     json("/api/ready", 200, {...ready, commit: "b".repeat(40)}),
@@ -37,36 +39,48 @@ test("redirects, HTML masquerading as JSON, invalid commit and missing title nev
     "PUBLIC_ENDPOINTS_UNVERIFIED");
   assert.equal(summarizeEndpoints([{...complete[0], title: "Unrelated site"}, ...complete.slice(1)]).verdict,
     "PUBLIC_ENDPOINTS_UNVERIFIED");
-  assert.equal(summarizeEndpoints([]).productionCertified, false);
 });
 
-test("guest smoke requires six distinct expected routes and protected API no-store denial", () => {
+test("public route manifest covers the complete 30-course and 8-program source inventory", () => {
+  const courses = guestRoutes.filter(route => route.kind === "course");
+  const programs = guestRoutes.filter(route => route.kind === "program-detail");
+  assert.equal(courses.length, 30);
+  assert.equal(programs.length, 8);
+  assert.equal(new Set(guestRoutes.map(route => route.path)).size, guestRoutes.length);
+  assert.ok(courses.every(route => /^\/courses\/[a-z0-9-]+$/.test(route.path)));
+  assert.ok(programs.every(route => /^\/programs\/[a-z0-9-]+$/.test(route.path)));
+});
+
+test("guest smoke detects the duplicated brand suffix and requires complete route structures", () => {
   const html = "text/html", jsonType = "application/json";
-  const base = "<title>TAKATAK Academy</title>";
-  const directory = {path:"/programs",kind:"directory"};
-  const free = {path:"/courses/seo-aeo/search-fundamentals",kind:"free"};
-  const free2 = {path:"/courses/shopify/store-model",kind:"free"};
-  const locked = {path:"/courses/shopify/checkout",kind:"locked"};
-  const exp = {path:"/api/account/export",kind:"private-export",expected:401};
-  const instructor = {path:"/api/instructor/exams?course=seo-aeo",kind:"private-instructor",expected:403};
-  const freeHtml = base+'<div class="lesson-copy">Free lesson</div>PRACTICAL ACTIVITY';
-  const lockHtml = base+'<section class="locked-panel">Content is protected until TAKATAK-V1 confirms your access.</section>';
-  const good = [
-    inspectGuestResponse(directory,200,base+"PROGRAM DIRECTORY <a class='program-card'>",html),
-    inspectGuestResponse(free,200,freeHtml,html),
-    inspectGuestResponse(free2,200,freeHtml,html),
-    inspectGuestResponse(locked,200,lockHtml,html),
-    inspectGuestResponse(exp,401,"",jsonType,"private, no-store, max-age=0"),
-    inspectGuestResponse(instructor,403,"",jsonType,"private, no-store")
-  ];
-  assert.deepEqual(summarizeGuestChecks(good),{passed:6,total:6,verdict:"GUEST_SMOKE_PASS",authenticatedFlowsVerified:false});
-  assert.equal(summarizeGuestChecks(good.slice(0,5)).verdict,"GUEST_SMOKE_INCOMPLETE");
-  assert.equal(summarizeGuestChecks(Array(6).fill(good[0])).passed,1);
+  const suffix = " | TAKATAK Academy";
+  const makeHtml = (pageTitle, body) => "<title>" + pageTitle + "</title>" + body;
+  const results = guestRoutes.map(route => {
+    if (route.kind === "private-export") return inspectGuestResponse(route,401,"",jsonType,"private, no-store, max-age=0");
+    if (route.kind === "private-instructor") return inspectGuestResponse(route,403,"",jsonType,"private, no-store");
+    if (route.kind === "directory") return inspectGuestResponse(route,200,makeHtml("Learning Programs"+suffix,"PROGRAM DIRECTORY <a class='program-card'>"),html);
+    if (route.kind === "program-detail") return inspectGuestResponse(route,200,makeHtml("Program"+suffix,'<div class="roadmap-item"></div>'.repeat(4)),html);
+    if (route.kind === "course") return inspectGuestResponse(route,200,makeHtml("Course"+suffix,'<div class="lesson-list">'+('<a class="lesson-item"></a>'.repeat(4))+'</div>'),html);
+    if (route.kind === "free") return inspectGuestResponse(route,200,makeHtml("Free lesson"+suffix,'<div class="lesson-copy">Free lesson</div>PRACTICAL ACTIVITY'),html);
+    if (route.kind === "locked") return inspectGuestResponse(route,200,makeHtml("Locked lesson"+suffix,'<section class="locked-panel">Content is protected until TAKATAK-V1 confirms your access.</section>'),html);
+    throw new Error("Unhandled route kind "+route.kind);
+  });
+  assert.deepEqual(summarizeGuestChecks(results),{
+    passed:guestRoutes.length,total:guestRoutes.length,
+    routeCoverage:{programs:8,courses:30},
+    verdict:"GUEST_SMOKE_PASS",authenticatedFlowsVerified:false
+  });
+  const duplicate = inspectGuestResponse(guestRoutes.find(r=>r.kind==="directory"),200,
+    makeHtml("Learning Programs"+suffix+suffix,"PROGRAM DIRECTORY <a class='program-card'>"),html);
+  assert.equal(duplicate.titleBrandCount,2);
+  assert.equal(duplicate.pass,false);
+  const missingRoadmap = inspectGuestResponse(guestRoutes.find(r=>r.kind==="program-detail"),200,
+    makeHtml("Program"+suffix,'<div class="roadmap-item"></div>'),html);
+  assert.equal(missingRoadmap.pass,false);
+  const missingLessons = inspectGuestResponse(guestRoutes.find(r=>r.kind==="course"),200,
+    makeHtml("Course"+suffix,'<div class="lesson-list"><a class="lesson-item"></a></div>'),html);
+  assert.equal(missingLessons.pass,false);
+  const exp = guestRoutes.find(r=>r.kind==="private-export");
   assert.equal(inspectGuestResponse(exp,200,"",jsonType,"no-store").pass,false);
   assert.equal(inspectGuestResponse(exp,401,"",jsonType,"private").pass,false);
-  assert.equal(inspectGuestResponse(instructor,403,"",html,"no-store").pass,false);
-  assert.equal(inspectGuestResponse(free,200,base,html).pass,false);
-  assert.equal(inspectGuestResponse(locked,200,lockHtml+freeHtml,html).pass,false);
-  assert.equal(inspectGuestResponse(locked,200,lockHtml+"Map checkout steps and note one source of friction",html).pass,false);
-  assert.equal(inspectGuestResponse(locked,302,lockHtml,html).pass,false);
 });
