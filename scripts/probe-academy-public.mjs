@@ -222,7 +222,7 @@ async function probeCoolifyPanel() {
     }
     return result;
   } catch (err) {
-    return {http: null, error: safeText(err?.cause?.code || err?.code || err?.name) || "REQUEST_FAILED"};
+    return {http: null, error: safeText(err?.cause?.code || err?.code || err?.name) || "REQUEST_FAILED", detail: safeText(err?.message)};
   }
 }
 

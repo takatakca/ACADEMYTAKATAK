@@ -26,3 +26,14 @@ jobs:
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/probe-academy-public.mjs
+      - name: Confirm public TLS connectivity (GET only, no redirect or authentication)
+        shell: bash
+        run: |
+          set +e
+          for url in https://academy.takatak.ca/ https://coolify.takatak.ca/; do
+            echo "target=${url}"
+            curl --silent --show-error --connect-timeout 5 --max-time 10 --output /dev/null \
+              --write-out 'http=%{http_code} remote_ip=%{remote_ip} tls_verify=%{ssl_verify_result}\n' "${url}"
+            echo "curl_exit=$?"
+          done
+          exit 0
