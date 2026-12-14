@@ -1,3 +1,4 @@
+import { identityBridgeConfigured } from "@/lib/bridge-config";
 import { servedCommit } from "@/lib/release";
 import { NextResponse } from "next/server";
 import { learningDb } from "@/lib/progress";
@@ -9,12 +10,7 @@ export const dynamic="force-dynamic";
  * No secrets or private learner data are returned.
  */
 export async function GET(){
-  const authConfigured=Boolean(
-    process.env.TAKATAK_ACADEMY_LAUNCH_URL &&
-    process.env.TAKATAK_ACADEMY_EXCHANGE_URL &&
-    (process.env.TAKATAK_ACADEMY_SERVICE_TOKEN||"").length>=20 &&
-    (process.env.ACADEMY_SESSION_SECRET||"").length>=32
-  );
+  const authConfigured=identityBridgeConfigured(process.env);
   let dataReady=false;
   const db=learningDb();
   if(db){

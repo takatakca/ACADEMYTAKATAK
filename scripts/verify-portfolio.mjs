@@ -67,6 +67,25 @@ try {
   assert.equal(health.service,"takatak-academy");
   assert.equal(health.status,"running");
   assert.equal(health.commit,ready.commit);
+  // Never follow redirects to the placeholder V1 origin; these are local contract checks.
+  const launch = await fetch(origin+"/auth/start", {redirect:"manual"});
+  assert.equal(launch.status,303);
+  const launchTarget = new URL(launch.headers.get("location"));
+  assert.equal(launchTarget.origin,"https://example.invalid");
+  assert.match(launchTarget.searchParams.get("state"),/^[A-Za-z0-9_-]{43}$/);
+  assert.match(launch.headers.get("cache-control"),/no-store/);
+  const expectedState = "a".repeat(43);
+  for (const invalidState of ["b".repeat(43), "é".repeat(43), "a".repeat(42)]) {
+    const callback = await fetch(origin+"/auth/callback?state="+encodeURIComponent(invalidState),{
+      redirect:"manual",headers:{cookie:"takatak_academy_state="+expectedState}
+    });
+    assert.equal(callback.status,303);
+    const destination = new URL(callback.headers.get("location"));
+    assert.equal(destination.pathname,"/account");
+    assert.equal(destination.searchParams.get("auth"),"failed");
+    assert.match(callback.headers.get("cache-control"),/no-store/);
+  }
+  assert.equal((await fetch(origin+"/api/account/export")).status,401);
   const api = "/api/portfolio";
   assert.equal((await fetch(origin+api)).status,401);
   const submit = (previous,submission) => post(api,owner,{lab,previous,submission,reviewer:"teacher"});
