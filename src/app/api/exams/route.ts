@@ -1,3 +1,4 @@
+import { BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body } from "@/lib/request-body";
 import { isSameWriteOrigin } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { currentIdentity } from "@/lib/session";
@@ -14,14 +15,15 @@ export const dynamic="force-dynamic";
 const json=(data:object,status:number)=>NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(request:NextRequest){
   if(!isSameWriteOrigin(request.headers.get("origin"),request.nextUrl.origin))return json({ok:false,error:"origin_not_allowed"},403);
-  if(!(request.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return json({ok:false,error:"json_required"},415);
+  if(!isJsonMediaType(request.headers.get("content-type")))return json({ok:false,error:"json_required"},415);
   if(Number(request.headers.get("content-length")||0)>4096)return json({ok:false,error:"request_too_large"},413);
   const identity=await currentIdentity();
   if(!identity)return json({ok:false,error:"sign_in_required"},401);
   if(!progressConfigured())return json({ok:false,error:"progress_not_configured"},503);
   let input:unknown;
-  try { const raw=await request.text(); if(raw.length>4096)return json({ok:false,error:"request_too_large"},413);input=JSON.parse(raw); }
-  catch{return json({ok:false,error:"invalid_json"},400);}
+  try { const raw=await readBoundedUtf8Body(request,4096);
+    input=JSON.parse(raw);
+  }catch(error){if(error instanceof BodyTooLargeError)return json({ok:false,error:"request_too_large"},413);return json({ok:false,error:"invalid_json"},400);}
   if(!input||typeof input!=="object"||Array.isArray(input))return json({ok:false,error:"invalid_payload"},400);
   const {course:slug,answers,ticket:ticketToken}=input as Record<string,unknown>;
   if(typeof slug!=="string"||slug.length>100||typeof ticketToken!=="string"||!Array.isArray(answers)||answers.length!==5||

@@ -1,3 +1,4 @@
+import { BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body } from "@/lib/request-body";
 import { NextRequest, NextResponse } from "next/server";
 import { canReadLesson } from "@/lib/access";
 import { getCourse, getLesson } from "@/lib/catalog";
@@ -27,13 +28,12 @@ export async function POST(request: NextRequest) {
   if (!isSameWriteOrigin(request.headers.get("origin"), request.nextUrl.origin)) return error("origin_not_allowed", 403);
   const identity = await currentIdentity();
   if (!identity) return error("sign_in_required", 401);
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return error("json_required", 415);
+  if (!isJsonMediaType(request.headers.get("content-type"))) return error("json_required", 415);
   let input;
   try {
-    const raw = await request.text();
-    if (raw.length > 26000) return error("request_too_large", 413);
-    input = JSON.parse(raw);
-  } catch { return error("invalid_payload", 400); }
+    const raw=await readBoundedUtf8Body(request,26000);
+    input=JSON.parse(raw);
+  }catch(error){if(error instanceof BodyTooLargeError)return error("request_too_large", 413); return error("invalid_payload", 400); }
   if (!input || typeof input.lab !== "string" || !validWorkbookText(input.submission) ||
       !Number.isInteger(input.previous) || input.previous < 0 || input.previous >= 100) return error("invalid_revision", 400);
   const reviewer = input.reviewer ?? null;
