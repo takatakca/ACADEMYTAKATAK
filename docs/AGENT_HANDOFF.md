@@ -176,3 +176,6 @@ Le ticket nº 7 contient le dernier SHA vérifié de la PR nº 8 et le résultat
 
 ## 2026-12-15 — successor audit (Academy only)
 Prior evidence: PR #9 head 1e2d252f, CI 49304916205 succeeded; #8 base a8bbc2a8, main a1c6193f unchanged at start. Fresh public GET retry 00:05 EST: homepage, health and ready HTTP 200; commit absent, so exact source unknown. No resource inventory obtained. Candidate bridge now rejects redirects and bounds JSON/identity/session size; synthetic tests passed locally (Node 24), full repository CI pending. Keep existing application and database untouched; an operator must correlate deployment/restore/migration evidence before any release authorization. Recheck exact branch head and CI; no merge/deploy and no new accounts, payments or providers.
+
+## 2026-12-15 — recovery follow-up
+Next independent step after SSO hardening: CI-only synthetic recovery via existing disposable PostgreSQL 16 service container. No production credentials, archives, deployment or schema changes. Read docs/DB_RESTORE_REHEARSAL.md, then inspect exact PR #9 head and the separate recovery step logs. Preserve NO-GO until operator verifies actual restore, resource identity and real V1 exchange.

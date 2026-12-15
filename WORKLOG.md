@@ -83,3 +83,5 @@ Reprise de la PR nº 8 à 30eee7eb, initialement sans conflit avec a1c6193f. CI 
 
 
 - 2026-12-15 | successor Academy audit | Re-read #7/#8/#9 and Drive; 00:05 EST repeat GET returned 200 on homepage, health and ready, but production has no commit field. First homepage request and Coolify panel timed out; no access to resource inventory. Candidate-only identity exchange hardening: reject redirects; limit JSON response bytes and identity/cookie size; reject malformed claims; seven isolated synthetic tests pass under Node 24. Exact-head repository CI pending. No production writes, credentials, merges, deployments, migrations or billing. Maintain owner release gates.
+
+- 2026-12-15 | successor recovery phase | Add CI-only logical PostgreSQL dump/restore rehearsal for 001–007, +008, +009, both, synthetic fixtures, schema/data comparison and post-restore invariants. Shell syntax and two refusal checks validated locally; exact-head CI required. Production database remains untouched; real backup and restore evidence not implied. See docs/DB_RESTORE_REHEARSAL.md.

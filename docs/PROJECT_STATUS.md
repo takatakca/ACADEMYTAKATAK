@@ -152,3 +152,6 @@ Le contrôle du 12 décembre retrouve main à a1c6193f sans CI push associée. L
 
 ## 2026-12-15 — successor audit
 Public Academy returned HTTP 200 for homepage, health and ready on the 00:05 EST retry; neither API exposed a commit field. The first homepage request timed out. This is a point-in-time availability check, not verified release identity or uptime. Coolify inventory, actual V1 SSO, migration state, PostgreSQL backup/restore and paid-flow authorization remain open. PR #9 remains a candidate; #8 is its base. Do not interpret the historic first-provisioning notes as authorization to create duplicate resources. The exact candidate CI must pass before review.
+
+## 2026-12-15 — synthetic recovery step
+PR #9 candidate adds a separate PostgreSQL recovery drill (four feature profiles) to Academy CI. No production backup or migration attempted; public served SHA, Coolify inventory, live V1 SSO and production recovery still uncertified. See docs/DB_RESTORE_REHEARSAL.md. Require exact-head CI and explicit operator proof separately.

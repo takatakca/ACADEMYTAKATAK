@@ -172,3 +172,8 @@ Vérifier la cible protégée et le domaine avec Matt. Après le PLAN et l’app
 - [ ] Reconcile existing Academy resource and database with protected Coolify inventory; do not create duplicates.
 - [ ] Review curriculum distribution and assessment assurance, reproducible dependency installation, Docker runtime privileges and branch/release protection before commercialization.
 - [ ] Preserve separate explicit release approvals for restoration/migrations, V1 entitlement lifecycle, portfolio sharing and commercial activation.
+
+## 2026-12-15 — recovery follow-up
+- [x] Author synthetic four-profile recovery rehearsal wired to CI on the candidate; validate shell syntax and refusal paths locally.
+- [ ] Confirm exact-head CI including four profile receipts and full application tests.
+- [ ] Authorized operator: prove real private backup, restore on segregated instance, roles/grants, migration profile, RPO/RTO and cleanup; no production access implied by synthetic CI.
