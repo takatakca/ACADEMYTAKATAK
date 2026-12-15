@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   try {
     const raw=await readBoundedUtf8Body(request,26000);
     input=JSON.parse(raw);
-  }catch(error){if(error instanceof BodyTooLargeError)return error("request_too_large", 413); return error("invalid_payload", 400); }
+  }catch(parseError){if(parseError instanceof BodyTooLargeError)return error("request_too_large", 413); return error("invalid_payload", 400); }
   if (!input || typeof input.lab !== "string" || !validWorkbookText(input.submission) ||
       !Number.isInteger(input.previous) || input.previous < 0 || input.previous >= 100) return error("invalid_revision", 400);
   const reviewer = input.reviewer ?? null;
