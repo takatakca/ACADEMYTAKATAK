@@ -148,3 +148,7 @@ Production à vérifier. Le déploiement Coolify 43804406776 a été sauté. L�
 ## 12 décembre 2026 — Vérification avant PLAN
 
 Le contrôle du 12 décembre retrouve main à a1c6193f sans CI push associée. Le bootstrap attend cette preuve sur le dernier main. La PR nº 8 ajoute le rapprochement des ressources avec l’environnement et le serveur. Aucun reçu de production n’a été établi. Voir le ticket nº 7.
+
+
+## 2026-12-15 — successor audit
+Public Academy returned HTTP 200 for homepage, health and ready on the 00:05 EST retry; neither API exposed a commit field. The first homepage request timed out. This is a point-in-time availability check, not verified release identity or uptime. Coolify inventory, actual V1 SSO, migration state, PostgreSQL backup/restore and paid-flow authorization remain open. PR #9 remains a candidate; #8 is its base. Do not interpret the historic first-provisioning notes as authorization to create duplicate resources. The exact candidate CI must pass before review.

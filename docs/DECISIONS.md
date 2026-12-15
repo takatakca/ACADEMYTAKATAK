@@ -84,3 +84,7 @@ Le SHA présenté au public provient du BUILD_ID incorporé lors de la construct
 ## 12 décembre 2026 — Vérification avant PLAN
 
 Le nom d’une ressource sert à repérer un candidat. Avant de le réutiliser, le bootstrap rapproche son UUID avec les inventaires du projet en production et du serveur. Une destination explicitement fournie doit être vérifiable. Une base nécessite une confirmation explicite de visibilité privée. Toute divergence impose un nouvel inventaire avant la création.
+
+
+## 2026-12-15 — candidate exchange invariants
+Reject redirects in server-to-server identity exchange and accept only bounded JSON with the documented Academy product identity shape. A session must fit its explicit cookie budget; excess claims fail closed rather than being silently truncated. Use only synthetic test inputs; no real provider calls for candidate verification. Production integration compatibility remains a separate gate, not implied by unit or CI success.

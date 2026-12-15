@@ -127,3 +127,7 @@ Le partage public exige en plus ACADEMY_LAB_SHARING_ENABLED=true après approbat
 ## 12 décembre 2026 — Vérification avant PLAN
 
 Utiliser la [fiche de décision PLAN/APPLY](COOLIFY_FIRST_DEPLOYMENT.md) pour les contrôles préalables et les reçus à conserver. Le rapprochement exige les inventaires du projet en production, des ressources du serveur en cas de réutilisation et des destinations si une destination a été choisie.
+
+
+## 2026-12-15 — exchange contract and existing-resource reconciliation
+Candidate exchange requires a successful, non-redirected application/json response; it rejects bodies above 16 KiB (including streamed data), invalid identity fields and session tokens beyond the 3500-character budget. Validate the real V1 integration in a separately authorized environment with synthetic/approved learners. These limits guard a browser session; they do not prove that V1 is reachable or one-time codes are enforced. Never weaken the guard to force a successful exchange: reconcile the V1 contract first. Existing Academy public HTTP 200 prohibits assuming that provisioning is still from zero. Record actual application/database/deployment identity, image/commit, schema and isolated restore before any authorized change.
