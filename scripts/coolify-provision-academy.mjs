@@ -87,7 +87,14 @@ export function findResources(apps, dbs) {
       String(app.ports_exposes || "") !== "3000")) {
     throw Error("Conflicting Academy application settings; existing resource must not be overwritten");
   }
-  if (db && db.is_public === true) throw Error("Named Academy database is publicly exposed; inspect before proceeding");
+  if (db && db.is_public !== false) {
+    throw Error("Named Academy database is publicly exposed or its private status is unknown");
+  }
+  for (const resource of [app, db]) {
+    if (resource && (typeof resource.uuid !== "string" || !UUID.test(resource.uuid))) {
+      throw Error("Missing or invalid Academy resource UUID");
+    }
+  }
   return { app, db };
 }
 function uuidOf(body) {
@@ -95,6 +102,38 @@ function uuidOf(body) {
   if (typeof id!=="string" || !UUID.test(id)) throw Error("Coolify response missing valid resource UUID; inspect server before retry");
   return id;
 }
+
+// Team-wide lists identify name collisions, but cannot establish target membership.
+async function verifyTarget(config, api, matches) {
+  const env = await api("GET", `/projects/${config.projectUuid}/production`);
+  if (env?.name !== "production") throw Error("Cannot confirm production environment");
+  const scoped = findResources(env.applications, env.postgresqls);
+  if (scoped.app?.uuid !== matches.app?.uuid || scoped.db?.uuid !== matches.db?.uuid) {
+    throw Error("Academy inventory differs from the selected production project");
+  }
+  const existing = [matches.app, matches.db].filter(Boolean);
+  if (config.destinationUuid) {
+    const destinations = requireList(await api("GET", `/servers/${config.serverUuid}/destinations`), "destinations");
+    if (!destinations.some(item => item?.uuid === config.destinationUuid)) {
+      throw Error("Selected destination does not belong to the selected server");
+    }
+  }
+  if (!existing.length) return;
+  const resources = requireList(await api("GET", `/servers/${config.serverUuid}/resources`), "server resources");
+  for (const resource of existing) {
+    if (resource.project_uuid && resource.project_uuid !== config.projectUuid) {
+      throw Error("Existing Academy resource conflicts with the selected project");
+    }
+    if (!resources.some(item => item?.uuid === resource.uuid)) {
+      throw Error("Existing Academy resource is outside the selected server");
+    }
+    const destination = resource.destination_uuid ?? resource.destination?.uuid;
+    if (config.destinationUuid && destination !== config.destinationUuid) {
+      throw Error("Cannot confirm existing Academy resource on the selected destination");
+    }
+  }
+}
+
 export async function run(config, mode="plan", fetchImpl=fetch) {
   if (!["plan","apply"].includes(mode)) throw Error("Expected plan or apply");
   const api=async (method,path,payload) => {
@@ -121,6 +160,7 @@ export async function run(config, mode="plan", fetchImpl=fetch) {
     throw Error("Specified deployment server is not available to this API token");
   }
   const matches=findResources(apps,dbs);
+  await verifyTarget(config,api,matches);
   const result={
     mode, project:PROJECT, environment:"production", sha:config.sha,
     application:matches.app?{action:"existing",uuid:String(matches.app.uuid)}:{action:"create"},

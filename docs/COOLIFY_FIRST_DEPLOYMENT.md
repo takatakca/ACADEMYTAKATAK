@@ -1,8 +1,38 @@
 # TAKATAK Academy — Coolify first-time bootstrap and verified production runbook
 
-Updated: 2026-11-15. **Deployment status: NOT LIVE / no Coolify resource ID or public readiness evidence.**
+## Fiche de décision de Matt — 12 décembre 2026
 
-## Verified source and external infrastructure discovery
+**APPLY en attente.** Le domaine proposé `academy.takatak.ca` reste à approuver. Le reçu du PLAN réel manque. Au contrôle, `main` était à `a1c6193f` sans exécution CI associée. Le suivi courant se trouve dans [le ticket nº 7](https://github.com/takatakca/ACADEMYTAKATAK/issues/7). Les identifiants de ressources et les preuves opérationnelles détaillées vont dans le registre restreint. Garder les jetons et les URL de connexion dans les paramètres protégés.
+
+### 1. Avant PLAN
+
+- [ ] Matt confirme le serveur, la destination Docker et le domaine souhaité. Le domaine sert à la publication ultérieure. PLAN et APPLY ne lui attribuent aucune route.
+- [ ] Vérifier que le déploiement automatique natif Coolify est désactivé et que `ACADEMY_AUTODEPLOY_ENABLED` est désactivé pendant la préparation. Après revue et décision de Matt sur [la PR nº 8](https://github.com/takatakca/ACADEMYTAKATAK/pull/8), relever le SHA complet du dernier `main` et le lien du job **Academy CI** réussi pour ce SHA, événement **push**, branche **main**. Le bootstrap filtre explicitement sur ces trois valeurs. Une CI de PR ou une relance par `workflow_dispatch` seule ne suffit pas.
+- [ ] Dans GitHub, environnement protégé `production`, confirmer `COOLIFY_BASE_URL` (origine HTTPS seule), `COOLIFY_PROJECT_UUID` pour **GROUPE TAKATAK**, `COOLIFY_SERVER_UUID`, `COOLIFY_DESTINATION_UUID` si plusieurs destinations et le secret `COOLIFY_API_TOKEN`. Vérifier que la cible est unique, que les inventaires sont lisibles et que les droits de création sont réservés à l’opération approuvée.
+
+### 2. PLAN puis décision distincte pour APPLY
+
+- [ ] Dans [Actions → Academy Coolify infrastructure bootstrap (manual)](https://github.com/takatakca/ACADEMYTAKATAK/actions/workflows/academy-coolify-bootstrap.yml), choisir `main`, `mode=plan`, champ `approval` vide. Garder le lien du run et le JSON sans secrets. Vérifier `mode=plan`, le SHA, `GROUPE TAKATAK`, `production`, `deployment=not_requested`, `migrations=not_applied`, `payments=not_activated`.
+- [ ] Comparer séparément les deux actions `create` ou `existing` avec l’inventaire de la cible choisie. Vérifier `academy-takatak-db`, base privée `academy`, PostgreSQL 16, et `academy-takatak`, dépôt Academy, `main`, Dockerfile, port 3000. Vérifier manuellement le serveur et la destination dans Coolify. Pour une ressource existante, rapprocher son UUID du registre. En cas de doublon, d’inventaire incomplet, de divergence ou de cible incertaine, arrêter et réconcilier. Si les deux existent et sont conformes, passer à la base sans créer de ressource.
+- [ ] Matt approuve les créations manquantes pour ce PLAN, ce SHA et cette cible. Refaire PLAN si la cible, le SHA ou l’inventaire a changé. Le workflow ne lie pas automatiquement les deux exécutions.
+- [ ] Sur le même `main`, lancer le même workflow avec `mode=apply` et `approval=CREATE_ACADEMY_RESOURCES`. Valider la revue GitHub requise. Attendre le succès effectif et relever les deux UUID et les actions `created` ou `existing`. La base précède l’application. Contrôler que les nouvelles ressources sont à l’arrêt, la base privée et le domaine non assigné. Après une erreur ou une création partielle, refaire un PLAN et vérifier chaque ressource avant toute nouvelle autorisation. Ne supprimer aucune donnée.
+
+### 3. Préparer la première livraison
+
+- [ ] Après accord opérateur, valider volume persistant et réseau privé, démarrer uniquement PostgreSQL, sauvegarder et restaurer sur une cible isolée. Conserver les preuves de restauration et l’état du schéma. Obtenir l’accord de migration et appliquer **001 à 007 dans l’ordre**, dans la transaction du guide ci-dessous. Contrôler les six tables et l’index `academy_exam_attempt_ticket_once_idx`. Réconcilier l’état réel avant toute reprise.
+- [ ] Laisser `ACADEMY_LABS_ENABLED=false` et `ACADEMY_LAB_SHARING_ENABLED=false`. La migration 008 exige l’accord organisations/OBNL. La 009 est indépendante de 008 et demande une autorisation spécifique, une sauvegarde et une recette de confidentialité avant les laboratoires. Le partage exige un accord distinct, la protection des journaux, le consentement et les tests d’expiration et de révocation.
+- [ ] Configurer la base interne, les paramètres Academy et le pont V1 décrits dans Gate 3. Contrôler le tableau de bord public à la construction, le jeton de service concordant et la clé de session distincte. Vérifier l’origine HTTPS, le routage DNS, le certificat et le retour V1 sur `/auth/callback`. Préserver le schéma HTTPS et le nom d’hôte du client au proxy.
+- [ ] Pour la version de la PR nº 8, fournir au build Docker `SOURCE_COMMIT` avec les 40 caractères hexadécimaux minuscules du commit réellement construit. Prévoir un retour à la dernière version vérifiée ou le maintien hors publication s’il s’agit de la première livraison. Garder les sauvegardes intactes.
+
+### 4. Autorisation de déploiement et décision LIVE
+
+- [ ] Après accord de Matt, vérifier le webhook limité à l’application Academy, les secrets `COOLIFY_WEBHOOK` et `COOLIFY_TOKEN`, et `ACADEMY_HEALTHCHECK_URL=https://<domaine-approuvé>/api/ready`. Activer `ACADEMY_AUTODEPLOY_ENABLED=true` au niveau dépôt pour la livraison autorisée. Le workflow attend la fin d’Academy CI sur le dernier `main`. Si la CI push a déjà fini, déclencher une nouvelle Academy CI sur ce même `main` après l’autorisation de livraison et vérifier le job de déploiement. Un job ignoré laisse la livraison en attente.
+- [ ] Conserver le lien Actions, l’UUID de déploiement et le statut Coolify `finished`. Comparer le SHA de `main`, celui de la CI, le commit Coolify et `commit` renvoyé publiquement. Exiger HTTPS valide, `/api/health` 200 et `/api/ready` 200, `service=takatak-academy`, `ready=true`, `identityBridge=configured`, `learningStorage=ready`.
+- [ ] Avec les identités V1 autorisées, vérifier connexion, expiration, rejeu et état invalide, deux apprenants isolés, accès gratuit et refus du contenu payant, progression, cahiers, examen, export et séparation des rôles. Confirmer la confidentialité et la recette mobile. En cas d’échec, suspendre la publication et appliquer la procédure de retour autorisée. La validation des tarifs et droits payants appartient à V1.
+
+**Reçu à conserver** — date et opérateur, décision de Matt, domaine, SHA, liens CI push / PLAN / APPLY / déploiement, références privées des ressources, preuve de restauration, migrations, résultat HTTPS et parcours V1, décision de publication et solution de retour.
+
+## Historical source and infrastructure discovery — 2026-11-15
 - Source: `takatakca/ACADEMYTAKATAK`, `main` SHA `2ef80385bceb224254ca00e7d5e902df26204880`.
 - Full CI on that SHA: GitHub Actions 43781806034 **success** (unit/PG tests, types, lint, build).
 - Coolify production deploy job 43781939618 **skipped by its explicit `ACADEMY_AUTODEPLOY_ENABLED` condition**. Separately, an authorized operator's read-only inventory found **no Academy app or dedicated PostgreSQL resource** in GROUPE TAKATAK / production. These are distinct facts: absence of the app alone is **not** GitHub's skip condition.

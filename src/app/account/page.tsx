@@ -1,3 +1,4 @@
+import { labsEnabled } from "@/lib/portfolio";
 import Link from "next/link";
 import { currentIdentity } from "@/lib/session";
 import { courses } from "@/lib/catalog";
@@ -71,6 +72,7 @@ export default async function Account(){
       </div>)}</div>:<p>No issued completion records yet. Finish a program and use its official Academy completion-record action.</p>}
       <p className="fine-print">These are Academy education records, not government permits or external certifications. Public verification does not show your identity.</p>
     </section>
+    {labsEnabled() && <Link href="/portfolio" className="btn btn-outline">My project portfolio / Mon portfolio</Link>}
     <AccountDataControls/>
     <div className="notice account-note">Payments, specialist-course purchases and access rights are managed by TAKATAK-V1. <a href={process.env.NEXT_PUBLIC_TAKATAK_DASHBOARD_URL||"https://takatak.ca/dashboard"}>Open your main dashboard ↗</a></div>
   </div>;

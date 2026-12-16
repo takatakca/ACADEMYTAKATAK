@@ -1,3 +1,4 @@
+import { servedCommit } from "@/lib/release";
 import { NextResponse } from "next/server";
 import { learningDb } from "@/lib/progress";
 
@@ -28,13 +29,18 @@ export async function GET(){
         await db.query("SELECT 1 FROM academy_exam_version LIMIT 1");
         await db.query("SELECT 1 FROM academy_program_award LIMIT 1");
         await db.query("SELECT 1 FROM academy_lesson_revision LIMIT 1");
+        if (process.env.ACADEMY_LABS_ENABLED === "true") {
+          await db.query("SELECT revision, reviewer_id, decision, feedback, scores FROM academy_lab_revision LIMIT 0");
+          if (process.env.ACADEMY_LAB_SHARING_ENABLED === "true")
+            await db.query("SELECT token_hash, expires_at FROM academy_lab_share LIMIT 0");
+        }
         dataReady=true;
       }
     } catch { dataReady=false; }
   }
   const ready=authConfigured&&dataReady;
   return NextResponse.json(
-    {service:"takatak-academy",ready,identityBridge:authConfigured?"configured":"not_configured",
+    {service:"takatak-academy",ready,commit:await servedCommit(),identityBridge:authConfigured?"configured":"not_configured",
       learningStorage:dataReady?"ready":"not_ready",billingAuthority:"TAKATAK-V1"},
     {status:ready?200:503,headers:{"Cache-Control":"no-store"}}
   );
