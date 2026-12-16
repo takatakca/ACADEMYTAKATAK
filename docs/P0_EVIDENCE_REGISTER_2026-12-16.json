@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "project": "TAKATAK Academy",
+  "observation_date": "2026-12-16",
+  "timezone": "America/New_York",
+  "source": {
+    "main_sha": "a1c6193ff83abfd19449bcb65f7c310af73b3d5d",
+    "candidate_sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+    "integration_test_sha": "4537c1a5a1527baaed9eaa2ceb711e03e9411b57",
+    "ci_run": 49720650895,
+    "ci_job": 153163131035,
+    "tests": {
+      "passed": 112,
+      "failed": 0,
+      "skipped": 0
+    },
+    "v1_main_sha": "0521077a5609643780cc02f507a2da94230adfab",
+    "pr_stack": [
+      {
+        "pr": 8,
+        "sha": "a8bbc2a85c77406494657d88144dca604cc709a9",
+        "run": 48999708881,
+        "tests": 61
+      },
+      {
+        "pr": 9,
+        "sha": "e0d2568e0598c90a190faec84858e1e95624a298",
+        "run": 49469607739,
+        "tests": 79
+      },
+      {
+        "pr": 10,
+        "sha": "8bf99dbdf8111dba54c6419318df8fceac1f185e",
+        "run": 49470088853,
+        "tests": 92
+      },
+      {
+        "pr": 11,
+        "sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+        "run": 49720650895,
+        "tests": 112
+      }
+    ]
+  },
+  "observed": {
+    "public_origin": "https://academy.takatak.ca",
+    "window_est": "07:40:22–07:42:08",
+    "http_health": 200,
+    "http_ready": 200,
+    "public_sha": null,
+    "guest_manifest": {
+      "quality_passed": 35,
+      "total": 44,
+      "http_200": 42,
+      "expected_401": 1,
+      "expected_403": 1,
+      "initial_timeouts": 8,
+      "recovered": 8,
+      "program_duplicate_titles": 9
+    },
+    "coolify_login_redirect": 302,
+    "production_restore_verified": false,
+    "v1_source_claims": [
+      "academy_free"
+    ],
+    "main_push_ci_exact": null,
+    "main_branch_protected": false,
+    "rulesets": [],
+    "auto_deploy_enabled": null,
+    "native_auto_deploy_enabled": null
+  },
+  "gate_receipts": [
+    {
+      "id": "P0-1",
+      "name": "Coolify inventory and served release identity",
+      "status": "BLOCKED",
+      "reason": "Authorized read-only operator context unavailable; public commit absent",
+      "approval_ref": null,
+      "operator_attestation": null,
+      "evidence_private_ref": null,
+      "resource_match": null,
+      "current_git_sha": null,
+      "running_image_digest": null,
+      "verified_rollback_sha": null,
+      "observed_at_utc": null
+    },
+    {
+      "id": "P0-2",
+      "name": "Production backup and isolated restore",
+      "status": "BLOCKED",
+      "reason": "Actual backup/restore evidence unavailable; synthetic CI not production",
+      "approval_ref": null,
+      "operator_attestation": null,
+      "evidence_private_ref": null,
+      "source_target_identity_distinct": null,
+      "backup_artifact_sha256": null,
+      "backup_completed_at_utc": null,
+      "restore_completed_at_utc": null,
+      "rpo_target_minutes": null,
+      "rpo_actual_minutes": null,
+      "rto_target_minutes": null,
+      "rto_actual_minutes": null,
+      "integrity_match": null,
+      "acl_verified": null
+    },
+    {
+      "id": "P0-3",
+      "name": "Real V1 SSO and authorized paid-rights issuance",
+      "status": "BLOCKED",
+      "reason": "No approved authenticated fixtures; V1 current source free-only; unresolved product and staff scope",
+      "approval_ref": null,
+      "operator_attestation": null,
+      "evidence_private_ref": null,
+      "v1_deployed_sha": null,
+      "academy_deployed_sha": null,
+      "free_sso_pass": null,
+      "paid_lifecycle_pass": null,
+      "negative_access_pass": null,
+      "staff_scope_approved": null,
+      "content_policy_approved": null
+    },
+    {
+      "id": "P0-4",
+      "name": "Controlled publication and external acceptance",
+      "status": "BLOCKED",
+      "reason": "No exact main push CI, approved publication or signed P0 evidence; auto deploy flags unknown",
+      "approval_ref": null,
+      "operator_attestation": null,
+      "evidence_private_ref": null,
+      "release_main_sha": null,
+      "release_main_push_ci": null,
+      "rollback_sha": null,
+      "deploy_receipt": null,
+      "health_sha": null,
+      "ready_sha": null,
+      "post_release_acceptance": null
+    }
+  ],
+  "verdict": {
+    "candidate": "PASS",
+    "public_availability": "OBSERVED",
+    "public_quality": "FAIL_9_OF_44",
+    "p0_closed": 0,
+    "p0_total": 4,
+    "live_certification": "NO_GO"
+  },
+  "no_execution": [
+    "merge",
+    "deployment",
+    "visibility_change",
+    "payment",
+    "reset",
+    "logout",
+    "add_account",
+    "credential_or_code_entry",
+    "production_write_or_delete",
+    "email"
+  ]
+}
