@@ -35,3 +35,7 @@ Candidate: lockfile v3, npm ci, Next and ESLint configuration 16.5.2 (npm audit 
 ## Candidate path and rollback
 
 Stack #9 → #10 → this draft branch. Review in dependency order. Never merge, deploy, alter GitHub visibility, execute migrations, change provider/payment/DNS, or touch production data during audit. Candidate-only rollback is to close/revert the isolated draft with owner approval; source changes do not alter main or existing deployment. Release is NO-GO until all owner evidence and authorization are attached. Deployment workflow remains untouched.
+
+
+### Follow-on: recovered private regression patch
+The private audit patch was recovered from the Library and adapted onto this draft without changing #10: 15 additional focused tests including all route-specific caps, stalled cancellation and huge declared lengths; local 28/28 request-body tests passed. 98 built-server HTTP checks (14 operations × 7 cases) now execute in disposable PostgreSQL CI and remain pending until the exact run finishes. Includes known-length and chunked oversize, exact cap, malformed JSON, media type, cross-origin and guest checks.

@@ -188,3 +188,7 @@ Vérifier la cible protégée et le domaine avec Matt. Après le PLAN et l’app
 - [x] Author synthetic four-profile recovery rehearsal wired to CI on the candidate; validate shell syntax and refusal paths locally.
 - [ ] Confirm exact-head CI including four profile receipts and full application tests.
 - [ ] Authorized operator: prove real private backup, restore on segregated instance, roles/grants, migration profile, RPO/RTO and cleanup; no production access implied by synthetic CI.
+
+
+### Follow-on: recovered private regression patch
+The private audit patch was recovered from the Library and adapted onto this draft without changing #10: 15 additional focused tests including all route-specific caps, stalled cancellation and huge declared lengths; local 28/28 request-body tests passed. 98 built-server HTTP checks (14 operations × 7 cases) now execute in disposable PostgreSQL CI and remain pending until the exact run finishes. Includes known-length and chunked oversize, exact cap, malformed JSON, media type, cross-origin and guest checks.

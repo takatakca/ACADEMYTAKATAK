@@ -190,3 +190,7 @@ Prior evidence: PR #9 head 1e2d252f, CI 49304916205 succeeded; #8 base a8bbc2a8,
 
 ## 2026-12-15 — recovery follow-up
 Next independent step after SSO hardening: CI-only synthetic recovery via existing disposable PostgreSQL 16 service container. No production credentials, archives, deployment or schema changes. Read docs/DB_RESTORE_REHEARSAL.md, then inspect exact PR #9 head and the separate recovery step logs. Preserve NO-GO until operator verifies actual restore, resource identity and real V1 exchange.
+
+
+### Follow-on: recovered private regression patch
+The private audit patch was recovered from the Library and adapted onto this draft without changing #10: 15 additional focused tests including all route-specific caps, stalled cancellation and huge declared lengths; local 28/28 request-body tests passed. 98 built-server HTTP checks (14 operations × 7 cases) now execute in disposable PostgreSQL CI and remain pending until the exact run finishes. Includes known-length and chunked oversize, exact cap, malformed JSON, media type, cross-origin and guest checks.

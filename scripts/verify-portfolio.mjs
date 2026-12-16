@@ -18,7 +18,7 @@ let app;
 let exit;
 let origin;
 function cookie(sub, reviewer = false) {
-  const content = Buffer.from(JSON.stringify({sub, name:sub, exp:Math.floor(Date.now()/1000)+600, entitlements:reviewer ? ["academy_reviewer"] : []})).toString("base64url");
+  const content = Buffer.from(JSON.stringify({sub, name:sub, exp:Math.floor(Date.now()/1000)+600, entitlements:Array.isArray(reviewer) ? reviewer : reviewer ? ["academy_reviewer"] : []})).toString("base64url");
   return "takatak_academy_session=" + content + "." + createHmac("sha256",key).update(content).digest("base64url");
 }
 async function post(path, user, body) {
@@ -112,6 +112,51 @@ try {
     }
   }
   console.log("Metadata and catalog HTTP checks passed: "+publicMetadataRoutes.length+" public routes, exactly one brand suffix.");
+  // Synthetic, bounded requests only: never target a deployed Academy instance.
+  const staff = cookie("transport-test-staff", ["academy_editor","academy_reviewer","academy_awards_admin"]);
+  const bodyRoutes = [
+    ["POST","/api/progress",1024,owner], ["POST","/api/exams",4096,owner],
+    ["POST","/api/workbook",6000,owner], ["DELETE","/api/workbook",512,owner],
+    ["DELETE","/api/account/workbooks",200,owner], ["POST","/api/awards",1024,owner],
+    ["POST","/api/instructor/exams",110000,staff], ["POST","/api/instructor/exams/publish",1024,staff],
+    ["POST","/api/instructor/lessons",35000,staff], ["POST","/api/instructor/lessons/publish",1024,staff],
+    ["POST","/api/instructor/awards/revoke",1500,staff], ["POST","/api/portfolio",26000,owner],
+    ["POST","/api/portfolio/review",14000,staff], ["POST","/api/portfolio/share",1024,owner]
+  ];
+  for (const [method,path,limit,user] of bodyRoutes) {
+    const headers = {origin, cookie:user, "Content-Type":"application/json"};
+    const send = async (options) => {
+      const response=await fetch(origin+path,{...options,signal:AbortSignal.timeout(10000)});
+      await response.arrayBuffer(); // Consume small, synthetic error responses before the next request.
+      return response;
+    };
+    const known = await send({method,headers,body:"{}".padEnd(limit+1," ")});
+    assert.equal(known.status,413,method+" "+path+" declared over-limit");
+    assert.match(known.headers.get("cache-control")||"",/no-store/);
+    const chunked = new ReadableStream({
+      start(controller) {
+        const encoder = new TextEncoder();
+        controller.enqueue(encoder.encode("{}"));
+        controller.enqueue(encoder.encode(" ".repeat(limit-1)));
+        controller.close();
+      }
+    });
+    const streamed = await send({method,headers,body:chunked,duplex:"half"});
+    assert.equal(streamed.status,413,method+" "+path+" streamed over-limit");
+    assert.match(streamed.headers.get("cache-control")||"",/no-store/);
+    const exact = await send({method,headers,body:"{}".padEnd(limit," ")});
+    assert.equal(exact.status,400,method+" "+path+" exact limit reaches domain validation");
+    const malformed = await send({method,headers,body:"{"});
+    assert.equal(malformed.status,400,method+" "+path+" malformed JSON");
+    const media = await send({method,headers:{...headers,"Content-Type":"application/jsonp"},body:"{}"});
+    assert.equal(media.status,415,method+" "+path+" invalid media type");
+    const crossOrigin = await send({method,headers:{...headers,origin:"https://example.invalid"},body:"{}"});
+    assert.equal(crossOrigin.status,403,method+" "+path+" cross-origin write");
+    const guest = await send({method,headers:{origin,"Content-Type":"application/json"},body:"{}"});
+    assert.equal(guest.status,user===staff?403:401,method+" "+path+" unauthenticated write");
+    assert.match(guest.headers.get("cache-control")||"",/no-store/);
+  }
+  console.log("Request transport: 14 handlers x 7 HTTP checks passed against synthetic local identities.");
   // Synthetic entitlements and identity only, never a real provider or real learner.
   const accessCookie = (sub, entitlements) => {
     const payload=Buffer.from(JSON.stringify({sub,name:sub,exp:Math.floor(Date.now()/1000)+600,entitlements})).toString("base64url");
