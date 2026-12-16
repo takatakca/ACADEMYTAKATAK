@@ -2,20 +2,19 @@ import "server-only";
 import type { AcademyIdentity } from "./access";
 import { learningDb } from "./progress";
 import type { ReturnTypeGrade } from "./exam-types";
+import { examSummarySql } from "./mastery-query";
 
-export type CourseExamSummary={courseSlug:string;attempts:number;bestPoints:number;passed:boolean;lastAttempt:string};
+export type CourseExamSummary={courseSlug:string;attempts:number;bestPoints:number;passed:boolean;masteryPassed:boolean;masteryBestPoints:number;lastAttempt:string};
 export class ExamReplayError extends Error {constructor(){super("exam_ticket_already_used");}}
 export class ExamLimitError extends Error { constructor(){ super("exam_attempt_limit"); } }
 export async function readExamSummaries(identity:AcademyIdentity):Promise<CourseExamSummary[]>{
   const pool=learningDb(); if(!pool)return [];
-  const result=await pool.query<{course_slug:string;attempts:string;best_points:number;passed:boolean;last_attempt:string}>(
-    `SELECT course_slug, COUNT(*)::text AS attempts, MAX(points)::integer AS best_points,
-       BOOL_OR(passed) AS passed, MAX(submitted_at)::text AS last_attempt
-     FROM academy_exam_attempt WHERE master_identity_id=$1 GROUP BY course_slug ORDER BY course_slug`,
+  const result=await pool.query<{course_slug:string;attempts:string;best_points:number;passed:boolean;mastery_passed:boolean;mastery_best_points:number;last_attempt:string}>(
+    examSummarySql,
     [identity.sub]);
   return result.rows.map(r=>({
     courseSlug:r.course_slug,attempts:Number(r.attempts),bestPoints:r.best_points,
-    passed:r.passed,lastAttempt:r.last_attempt
+    passed:r.passed,masteryPassed:r.mastery_passed,masteryBestPoints:r.mastery_best_points,lastAttempt:r.last_attempt
   }));
 }
 export async function saveExamAttempt(identity:AcademyIdentity,slug:string,grade:ReturnTypeGrade,source:"public_practice"|"private_reviewed",version:number,nonce:string):Promise<number>{

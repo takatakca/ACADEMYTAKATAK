@@ -112,6 +112,63 @@ try {
     }
   }
   console.log("Metadata and catalog HTTP checks passed: "+publicMetadataRoutes.length+" public routes, exactly one brand suffix.");
+  // Synthetic entitlements and identity only, never a real provider or real learner.
+  const accessCookie = (sub, entitlements) => {
+    const payload=Buffer.from(JSON.stringify({sub,name:sub,exp:Math.floor(Date.now()/1000)+600,entitlements})).toString("base64url");
+    return "takatak_academy_session="+payload+"."+createHmac("sha256",key).update(payload).digest("base64url");
+  };
+  const paid=accessCookie("paid-probe",["academy_plus"]);
+  const protectedPath="/courses/shopify/checkout";
+  const marker="Make taxes, shipping, return windows and contact options visible before payment.";
+  for(const mode of [{}, {RSC:"1"}]){
+    for(const user of ["", other]){
+      const response=await fetch(origin+protectedPath,{headers:{...mode,...(user?{cookie:user}:{})}});
+      assert.equal(response.status,200);
+      assert.ok(!(await response.text()).includes(marker),"protected lesson leaked to guest/unentitled identity");
+    }
+    const permitted=await fetch(origin+protectedPath,{headers:{...mode,cookie:paid}});
+    assert.equal(permitted.status,200);
+    assert.ok((await permitted.text()).includes(marker),"entitled learner did not receive content");
+    assert.match(permitted.headers.get("cache-control"),/no-store/);
+  }
+  const homeHtml=await (await fetch(origin+"/")).text();
+  assert.match(homeHtml,/href="#main-content"/);
+  assert.match(homeHtml,/<main id="main-content"/);
+  const localized=await (await fetch(origin+"/portfolio?lang=fr",{headers:{cookie:owner}})).text();
+  assert.match(localized,/lang="fr-CA"/);
+  const deniedExam=await fetch(origin+"/api/instructor/exams?course=seo-aeo",{headers:{cookie:owner}});
+  assert.equal(deniedExam.status,403);
+  assert.match(deniedExam.headers.get("cache-control"),/no-store/);
+  // Seed a fictional, independently reviewed bank and learner progress in disposable schema.
+  const sample=Array.from({length:10},(_,i)=>({id:"synthetic"+i,prompt:"Synthetic reviewed question number "+i,choices:["Synthetic choice A","Synthetic choice B","Synthetic choice C","Synthetic choice D"],correctIndex:0,explanation:"PRIVATE_SYNTHETIC_EXPLANATION_"+i}));
+  await db.query("INSERT INTO academy_exam_version(course_slug,version,status,questions,created_by,reviewed_by,published_at) VALUES('seo-aeo',1,'published',$1::jsonb,'synthetic-editor','synthetic-reviewer',now())",[JSON.stringify(sample)]);
+  const learner="assessment-probe", learnerCookie=accessCookie(learner,[]);
+  for(const lesson of ["search-fundamentals","topic-research","technical-foundations","aeo-citations","content-clusters","authority-links","measurement"]){
+    await db.query("INSERT INTO academy_lesson_progress(master_identity_id,course_slug,lesson_slug) VALUES($1,'seo-aeo',$2)",[learner,lesson]);
+  }
+  const makeTicket=(source,version,questionIds)=>{
+    const payload=Buffer.from(JSON.stringify({sub:learner,course:"seo-aeo",version,source,questionIds,expiresAt:Math.floor(Date.now()/1000)+600,nonce:randomUUID()})).toString("base64url");
+    return payload+"."+createHmac("sha256",key).update("academy-exam-ticket:v1:").update(payload).digest("base64url");
+  };
+  const reviewedToken=makeTicket("private_reviewed",1,sample.slice(0,5).map(q=>q.id));
+  const examBody={course:"seo-aeo",answers:[0,0,0,0,0],ticket:reviewedToken};
+  assert.equal((await post("/api/exams",other,examBody)).status,403);
+  const gradeResponse=await post("/api/exams",learnerCookie,examBody);
+  assert.equal(gradeResponse.status,200,await gradeResponse.clone().text());
+  assert.match(gradeResponse.headers.get("cache-control"),/no-store/);
+  const gradeJson=await gradeResponse.json();
+  assert.equal(gradeJson.source,"private_reviewed");
+  assert.equal(gradeJson.grade.points,100);
+  assert.deepEqual(gradeJson.grade.review,[]);
+  assert.ok(!JSON.stringify(gradeJson).includes("PRIVATE_SYNTHETIC_EXPLANATION_"));
+  assert.equal((await post("/api/exams",learnerCookie,examBody)).status,409);
+  const practiceToken=makeTicket("public_practice",0,["q1","q2","q3","q4","q5"]);
+  const practice=await post("/api/exams",learnerCookie,{...examBody,ticket:practiceToken});
+  assert.equal(practice.status,200,await practice.clone().text());
+  const practiceJson=await practice.json();
+  assert.equal(practiceJson.source,"public_practice");
+  assert.equal(practiceJson.grade.review.length,5);
+  console.log("Extended HTTP checks passed: HTML/RSC paid denial & entitled access, skip navigation, FR-CA scope, instructor denial, reviewed aggregate only, cross-identity ticket denial, replay, practice feedback.");
   const api = "/api/portfolio";
   assert.equal((await fetch(origin+api)).status,401);
   const submit = (previous,submission) => post(api,owner,{lab,previous,submission,reviewer:"teacher"});

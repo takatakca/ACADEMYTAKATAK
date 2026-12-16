@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readdirSync, readFileSync} from "node:fs";
-import {join} from "node:path";
 import {BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body} from "../src/lib/request-body.ts";
 
 const encoder = new TextEncoder();

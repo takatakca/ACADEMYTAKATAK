@@ -45,6 +45,7 @@ export default async function ExamPage({params}:Props){
     </div>
     {allowed&&assessment?
       <><div className="notice">Your TAKATAK identity is connected. All {course.lessons.length} lessons are marked complete. {attempts>0?`${attempts} previous attempt(s) recorded.`:"Ready for your first attempt."}</div>
+      <p className="notice">{assessment.source==="public_practice"?"Practice assessment: no reviewed bank is available yet. This result does not certify mastery.":"Independently reviewed assessment: mastery requires a passing score and all lessons. The answer key is not returned."}</p>
       <ExamForm course={slug} questions={assessment.questions} ticket={assessment.ticket}/></>
       :<section className="panel assessment-locked"><h2>{!identity?"Sign in to take this exam":!progressConfigured()?"Exam storage not configured":!unlocked?"Full course access required":!finished?"Complete all lessons first":"Assessment temporarily unavailable"}</h2>
       <p>{!identity?"Your exam points belong to your centralized TAKATAK learner account.":!progressConfigured()?"Your learning database must be activated before graded exams can be saved.":!unlocked?"Advanced lessons must be unlocked by a verified TAKATAK-V1 entitlement before the final assessment.":`You completed ${completed.length} of ${course.lessons.length} lessons. Mark all lessons complete before starting the assessment.`}</p>

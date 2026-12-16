@@ -25,7 +25,7 @@ export default async function Portfolio({searchParams}: {searchParams: Promise<{
   try {
     [versions, assigned] = await Promise.all([readPortfolio(identity), canPublishLessons(identity) ? assignedReviews(identity) : []]);
   } catch {
-    return <section className="container inner-page" role="alert"><h1>Portfolio</h1><p>{label("Your portfolio is temporarily unavailable.", "Votre portfolio est temporairement indisponible.")}</p></section>;
+    return <section className="container inner-page" lang={french ? "fr-CA" : "en"} role="alert"><h1>Portfolio</h1><p>{label("Your portfolio is temporarily unavailable.", "Votre portfolio est temporairement indisponible.")}</p></section>;
   }
   return <div className="container inner-page" lang={french ? "fr-CA" : "en"}>
     <nav aria-label={label("Portfolio language","Langue du portfolio")}><Link href="?lang=fr" lang="fr">Français</Link> · <Link href="?lang=en" lang="en">English</Link></nav>
