@@ -145,3 +145,7 @@ Candidate exchange requires a successful, non-redirected application/json respon
 
 ## Synthetic restore qualification (candidate, 2026-12-15)
 Academy CI requires a separate logical dump/restore drill using the ephemeral PostgreSQL 16 service and no real backups. See docs/DB_RESTORE_REHEARSAL.md. Four profiles cover core 001–007 and optional 008/009 independently and combined. No ACL/ownership restore or production RPO/RTO proof is supplied by the drill. Historical first-provisioning instructions are not authorization to create duplicates: reconcile the existing Academy service and DB first.
+
+
+### Container verification follow-up (23:40 EST)
+CI 49719863998 (first source commit) passed build, test/restore and built-server HTTP; the Docker image built, image-user and exec UID guards passed, but the health check reset during startup (curl 56), then an empty JSON parse failed. Corrected the smoke harness to wait for readiness on refusal/reset with bounded retry and synthetic-container logs on exit; pinned the actual Node 22 Alpine image index digest observed from that successful image build. No production image was pushed. Exact-head CI required for the revised harness. GitHub Actions v4 runtime deprecation and ESLint 9 lifecycle remain follow-up dependency maintenance.

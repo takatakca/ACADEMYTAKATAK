@@ -62,7 +62,19 @@ jobs:
           test "$(docker image inspect --format '{{.Config.User}}' academy-ci:local)" = node
           id=$(docker run -d -p 127.0.0.1::3000 academy-ci:local)
           trap 'docker rm -f "$id" >/dev/null' EXIT
-          test "$(docker exec "$id" id -u)" != 0
+          uid=$(docker exec "$id" id -u)
+          test "$uid" != 0
+          echo "ACADEMY_NONROOT_UID=$uid"
           port=$(docker port "$id" 3000/tcp | sed -n 's/^127\.0\.0\.1://p')
           test -n "$port"
-          curl --fail --retry 20 --retry-connrefused --retry-delay 1 --max-time 10 "http://127.0.0.1:$port/api/health" | node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>{const x=JSON.parse(s);if(x.status!=="running"||x.commit!==process.env.GITHUB_SHA)process.exit(1)})'
+          # Connection refused AND reset are transient until Next reaches its listen socket.
+          body=""
+          for attempt in $(seq 1 45); do
+            if body=$(curl --fail --silent --show-error --max-time 3 "http://127.0.0.1:$port/api/health"); then break; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' "$id")" != true ]; then
+              docker logs --tail 30 "$id"; exit 1
+            fi
+            sleep 1
+          done
+          if [ -z "$body" ]; then docker logs --tail 30 "$id"; exit 1; fi
+          printf '%s' "$body" | node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>{const x=JSON.parse(s);if(x.status!=="running"||x.commit!==process.env.GITHUB_SHA)process.exit(1);console.log("ACADEMY_CONTAINER_HEALTH_PASS commit="+x.commit)})'
