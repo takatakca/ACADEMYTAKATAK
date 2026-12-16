@@ -54,6 +54,7 @@ jobs:
       - run: npm run build
         env:
           SOURCE_COMMIT: ${{ github.sha }}
+      - run: node --import tsx scripts/verify-static-content.mjs
       - run: node scripts/verify-portfolio.mjs
       - name: Verify non-root container (disposable local runner)
         timeout-minutes: 12

@@ -166,3 +166,7 @@ Public Academy returned HTTP 200 for homepage, health and ready on the 00:05 EST
 
 ## 2026-12-15 — synthetic recovery step
 PR #9 candidate adds a separate PostgreSQL recovery drill (four feature profiles) to Academy CI. No production backup or migration attempted; public served SHA, Coolify inventory, live V1 SSO and production recovery still uncertified. See docs/DB_RESTORE_REHEARSAL.md. Require exact-head CI and explicit operator proof separately.
+
+
+### Source confidentiality regression, 23:41 EST
+The second CI 49719944961 (head 9419a08a; PR merge-test ref 55318cde) verified 111/111 tests, 0 fail/skip, 4/4 synthetic restores, 0 npm audit vulnerabilities, typecheck/lint/build, 42 public routes, 98 transport cases, extended HTML/RSC paid/teacher/replay/private-grade checks and portfolio. Only the initial container health startup race failed; the next commit pin/wait correction is retained. In addition, scanned the actual local Next build: 30 courses / 151 lessons; all 82 restricted lessons (309 full text/activity samples), 150 practice answer explanations, 58 browser JS chunks, zero exact literal/JSON-escaped matches. An automated regression scanner is added to CI. This does not prove absence under arbitrary encoding, nor private-source confidentiality: public GitHub source still distributes these files, requiring owner policy. CI will run the same scanner on built browser JS/maps.
