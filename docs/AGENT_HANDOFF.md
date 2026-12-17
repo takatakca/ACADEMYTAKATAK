@@ -172,3 +172,8 @@ Partir du ticket #7 et de la branche codex/academy-finalisation-20261210. L’in
 ## 12 décembre 2026 — Vérification avant PLAN
 
 Le ticket nº 7 contient le dernier SHA vérifié de la PR nº 8 et le résultat CI. Utiliser la fiche de décision dans COOLIFY_FIRST_DEPLOYMENT.md. Les vérifications d’inventaire emploient des réponses simulées. Le domaine approuvé, le PLAN réel et l’accord APPLY restent à obtenir.
+
+
+## 2026-12-17 — ÉCRAN 2 successor, publication gate (candidate only)
+
+Main advanced independently to `ec3bf67e610e2247ca976d14d721c26050f980d8` when PR #8 was squash-merged 2026-12-16 15:57:35 EST. Head #8 and main contain 149 identical blobs/modes. Exact-main push CI 49903099498 failed before checkout in Initialize containers (Docker pull postgres:16-alpine returned authentication required three times); deployment 49903185925 was skipped. Do not rerun main CI while the actual deploy flag and native Coolify auto-deploy status are unknown. Existing deploy workflow does not distinguish push from manually dispatched successful main CI. Candidate-only code commit `4b1d3171067c580fe2d22261168528572064f092` requires completed, successful same-repository main push and explicit opt-in, plus independent event/SHA validation before contacting Coolify. Local 23/23 synthetic tests passed; no actual workflow dispatch, production invocation or CI qualification on this branch. Public Academy 3/3 HTTP 503 with TLS valid at 01:47:06 and 01:49:22 EST; second response says upstream connection timeout; no title or SHA. Panel timeouts, no inventory. P0 0/4, NO-GO LIVE. Preserve #9/#10/#11 and P0 evidence branch; see [release trigger and reconciliation record](RELEASE_TRIGGER_RECONCILIATION_2026-12-17.md) in docs.
