@@ -71,7 +71,17 @@
     "v1_main_sha": "1be31a64e8446fc1b06c5fd576c9b59aea17565e",
     "v1_source_claims": [
       "academy_free"
-    ]
+    ],
+    "parallel_release_trigger_candidate": {
+      "branch": "fleet/academy-release-trigger-20261217",
+      "code_sha": "4b1d3171067c580fe2d22261168528572064f092",
+      "documentation_sha": "c092692fb1170499c7a023d8763e1f95112ecf0b",
+      "targeted_tests_reported": 23,
+      "tests_reexecuted_by_this_pass": false,
+      "main_integrated": false,
+      "full_ci_verified": false,
+      "guard_on_main": false
+    }
   },
   "observed": {
     "public_origin": "https://academy.takatak.ca",
@@ -136,6 +146,14 @@
       "served_sha": null,
       "tls_verify_result": 0,
       "interpretation": "503 observed through this network path after prior 200; origin-wide or sustained outage not established"
+    },
+    "parallel_public_probe": {
+      "source": "parallel private journal and linked GitHub report",
+      "window_est": "01:47:06 and 01:49:22",
+      "core_routes_http": 503,
+      "coolify_at_est": "01:47:02 and 01:49:31",
+      "coolify_http": null,
+      "curl_exit": 28
     }
   },
   "receipts": {
