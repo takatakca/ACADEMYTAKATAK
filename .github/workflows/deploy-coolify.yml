@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && vars.ACADEMY_AUTODEPLOY_ENABLED == 'true' }}
+    if: ${{ github.event.action == 'completed' && github.event.workflow_run.event == 'push' && github.event.workflow_run.status == 'completed' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && vars.ACADEMY_AUTODEPLOY_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
@@ -27,6 +27,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Fail closed before checking configuration or contacting Coolify.
+          if [[ "${GITHUB_EVENT_NAME}" != workflow_run ]] || ! jq -e --arg repo "${GITHUB_REPOSITORY}" --arg sha "${VERIFIED_SHA}" '
+            .action == "completed" and
+            ($sha | test("^[0-9a-f]{40}$")) and
+            (.workflow_run | .name == "Academy CI" and .event == "push" and
+              .status == "completed" and .conclusion == "success" and
+              .head_branch == "main" and .head_repository.full_name == $repo and
+              .head_sha == $sha)
+          ' "${GITHUB_EVENT_PATH}" >/dev/null; then
+            echo "::error::Rejected Academy deployment trigger: exact successful same-repository main push CI required."
+            exit 1
+          fi
           if [[ -z "${COOLIFY_WEBHOOK}" || -z "${COOLIFY_TOKEN}" || -z "${ACADEMY_HEALTHCHECK_URL}" ]]; then
             echo "::error::Missing Coolify webhook/token or public Academy health URL."
             exit 1
