@@ -1,0 +1,267 @@
+{
+  "schema_version": 2,
+  "project": "TAKATAK Academy",
+  "observation_date": "2026-12-17",
+  "timezone": "America/New_York",
+  "source": {
+    "main_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+    "main_tree_sha": "5b9b0838c2a352aea415e448920384b538fe2a66",
+    "main_ci": {
+      "run_id": 49903099498,
+      "job_id": 153795371283,
+      "event": "push",
+      "branch": "main",
+      "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "conclusion": "failure",
+      "failure_step": "Initialize containers",
+      "error": "postgres:16-alpine Docker pull authentication required (three attempts); zero tests executed"
+    },
+    "main_protected": false,
+    "rulesets": [],
+    "previous_main_sha": "a1c6193ff83abfd19449bcb65f7c310af73b3d5d",
+    "merged_pr8": {
+      "source_sha": "a8bbc2a85c77406494657d88144dca604cc709a9",
+      "merged_at": "2026-12-16T20:57:35Z",
+      "merge_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "tree_equal": true
+    },
+    "candidate_sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+    "candidate_tree_sha": "5e0327d91b898a4559e54154720b8ad3f9304c8c",
+    "candidate_integration_test_sha": "4537c1a5a1527baaed9eaa2ceb711e03e9411b57",
+    "candidate_ci_run": 49720650895,
+    "candidate_tests": {
+      "passed": 112,
+      "failed": 0,
+      "skipped": 0
+    },
+    "approved_candidate_sha": null,
+    "candidate_included_verified": false,
+    "pr_stack": [
+      {
+        "pr": 9,
+        "sha": "e0d2568e0598c90a190faec84858e1e95624a298",
+        "base": "codex/academy-finalisation-20261210",
+        "run": 49469607739,
+        "tests": 79,
+        "draft": true
+      },
+      {
+        "pr": 10,
+        "sha": "8bf99dbdf8111dba54c6419318df8fceac1f185e",
+        "base": "fleet/academy-live-proof-20261214",
+        "run": 49470088853,
+        "tests": 92,
+        "draft": true
+      },
+      {
+        "pr": 11,
+        "sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+        "base": "fleet/academy-bounded-writes-20261215",
+        "run": 49720650895,
+        "tests": 112,
+        "draft": true
+      }
+    ],
+    "latest_github_deploy": {
+      "run_id": 49903185925,
+      "job_id": 153795693500,
+      "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "conclusion": "skipped"
+    },
+    "v1_main_sha": "1be31a64e8446fc1b06c5fd576c9b59aea17565e",
+    "v1_source_claims": [
+      "academy_free"
+    ]
+  },
+  "observed": {
+    "public_origin": "https://academy.takatak.ca",
+    "public_window_utc": "2026-12-17T05:44:42Z–2026-12-17T05:44:48Z",
+    "public_window_est": "00:44:42–00:44:48",
+    "homepage": {
+      "status": 200,
+      "title": "TAKATAK Academy | Learn. Build. Grow."
+    },
+    "tls_verified": true,
+    "health": {
+      "status": 200,
+      "service": "takatak-academy",
+      "running": true,
+      "commit": null,
+      "no_store": true
+    },
+    "ready": {
+      "status": 200,
+      "service": "takatak-academy",
+      "ready": true,
+      "commit": null,
+      "no_store": true
+    },
+    "guest_quality_previous_day": {
+      "passed": 35,
+      "total": 44,
+      "not_repeated_in_this_pass": true
+    },
+    "coolify": {
+      "browser_connected": true,
+      "existing_matching_tab": false,
+      "history_lookup": "timed out",
+      "authenticated_inventory": false,
+      "resource_identified": false,
+      "panel": "https://coolify.takatak.ca/",
+      "direct_navigation": "browser CDP Page.navigate timeout 10000ms; no matching tab afterwards",
+      "public_probe_started_at_utc": "2026-12-17T06:47:46Z",
+      "public_probe_http": null,
+      "curl_exit": 28,
+      "body_bytes": 0,
+      "certificate_verification_result": 0
+    },
+    "production_restore_verified": false,
+    "github_autodeploy_enabled": null,
+    "coolify_autodeploy_enabled": null,
+    "later_public_probe": {
+      "window_utc": "2026-12-17T06:48:12Z–2026-12-17T06:48:41Z",
+      "window_est": "01:48:12–01:48:41",
+      "routes": {
+        "/": 503,
+        "/api/health": 503,
+        "/api/ready": 503,
+        "/programs": 503
+      },
+      "individual_retries": {
+        "/api/health": 503,
+        "/api/ready": 503
+      },
+      "server": "envoy",
+      "body_summary": "upstream connect error or disconnect/reset before headers; connection timeout",
+      "served_sha": null,
+      "tls_verify_result": 0,
+      "interpretation": "503 observed through this network path after prior 200; origin-wide or sustained outage not established"
+    }
+  },
+  "receipts": {
+    "coolify": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "existing_resource_unique": null,
+      "domain": null,
+      "repository": null,
+      "resource_ref": null,
+      "deployment_ref": null,
+      "container_ref": null,
+      "running_git_sha": null,
+      "running_image_digest": null,
+      "running_image_provenance_verified": null,
+      "proxy_mapping_verified": null,
+      "rollback_git_sha": null,
+      "rollback_image_digest": null,
+      "rollback_schema_compatible": null
+    },
+    "postgres": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "approval_ref": null,
+      "evidence_type": null,
+      "source_db_ref": null,
+      "target_db_ref": null,
+      "target_isolated_empty_preflight": null,
+      "backup_artifact_ref": null,
+      "backup_digest": null,
+      "retrieved_digest": null,
+      "encrypted": null,
+      "retention_verified": null,
+      "trusted_archive": null,
+      "backup_completed_at": null,
+      "restore_started_at": null,
+      "restore_completed_at": null,
+      "rpo_target_minutes": null,
+      "rpo_actual_minutes": null,
+      "rto_target_minutes": null,
+      "rto_actual_minutes": null,
+      "same_snapshot_integrity_verified": null,
+      "schema_constraints_indexes_verified": null,
+      "acl_ownership_verified": null,
+      "application_smoke_verified": null,
+      "no_production_mutation_or_external_egress": null
+    },
+    "v1": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "approval_ref": null,
+      "product_policy_ref": null,
+      "staff_scope_policy_ref": null,
+      "content_policy_ref": null,
+      "mastery_policy_ref": null,
+      "revocation_policy_ref": null,
+      "evidence_type": null,
+      "real_provider_verified": null,
+      "v1_source_review_ref": null,
+      "v1_issuance_code_verified": null,
+      "v1_deployed_sha": null,
+      "academy_deployed_sha": null,
+      "v1_image_digest": null,
+      "academy_image_digest": null,
+      "free_sso_pass": null,
+      "isolation_negative_pass": null,
+      "replay_expiry_pass": null,
+      "paid_grant_authoritative": null,
+      "paid_positive_negative_pass": null,
+      "refund_revocation_pass": null,
+      "staff_org_scope_pass": null,
+      "no_live_purchase_or_unapproved_mutation": null
+    },
+    "publication": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "merge_approval_ref": null,
+      "deploy_approval_ref": null,
+      "final_acceptance_ref": null,
+      "pre_merge_github_autodeploy_off": null,
+      "pre_merge_coolify_autodeploy_off": null,
+      "branch_protection_and_reviewers_verified": null,
+      "release_freeze_verified": null,
+      "release_main_sha": null,
+      "approved_candidate_sha": null,
+      "release_tree_sha": null,
+      "release_integration_review_ref": null,
+      "ci_head_sha": null,
+      "ci_event": null,
+      "ci_branch": null,
+      "ci_conclusion": null,
+      "ci_run_id": null,
+      "migrations_reviewed_compatible": null,
+      "rollback_plan_verified": null,
+      "resource_ref": null,
+      "deployment_ref": null,
+      "deployment_status": null,
+      "deployed_git_sha": null,
+      "running_image_digest": null,
+      "health_status": null,
+      "ready_status": null,
+      "health_running": null,
+      "ready_true": null,
+      "health_sha": null,
+      "ready_sha": null,
+      "tls_verified": null,
+      "no_store_verified": null,
+      "repeated_matching_probes": null,
+      "deployment_finished_at": null,
+      "public_observed_at": null,
+      "guest_quality_passed": null,
+      "guest_quality_total": null,
+      "authenticated_acceptance_pass": null
+    }
+  },
+  "verdict": {
+    "candidate": "PASS_HISTORICAL_EXACT_HEAD",
+    "current_main_ci": "FAIL_INFRASTRUCTURE",
+    "public_availability": "INTERMITTENT_OR_NETWORK_PATH_FAILURE_LATEST_503",
+    "served_sha": null,
+    "p0_closed": 0,
+    "p0_total": 4,
+    "live_certification": "NO_GO"
+  }
+}
