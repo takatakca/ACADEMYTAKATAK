@@ -102,30 +102,91 @@ export function verifyEvidence(input) {
     actual_live_certified:false, gates};
 }
 
+/**
+ * Optional cross-check against separately collected, current observations.
+ * This still trusts locally supplied data; only human review authenticates it.
+ * The base receipt validator remains unchanged for historical reproducibility.
+ */
+export function verifyAgainstObservation(input, context) {
+  const result = verifyEvidence(input);
+  const all = Object.keys(result.gates);
+  const source = input?.source ?? {}, receipt = input?.receipts ?? {};
+  const c = object(context) ? context : {};
+  const check = (id, ok, code) => { if (!ok) result.gates[id].missing.push(code); };
+  const global = (ok, code) => { for (const id of all) check(id,ok,code); };
+  const matches = (a,b) => gitSha(a) && gitSha(b) && a === b;
+  const fresh = t => utc(c.as_of_utc) && utc(t) && before(t,c.as_of_utc);
+  global(c.schema_version === 1 && c.project === 'TAKATAK Academy' &&
+    ['observed','synthetic'].includes(c.mode) && utc(c.as_of_utc), 'independent_context_schema');
+  global(matches(source.main_sha,c.main_sha), 'independent_main_sha_drift');
+  global(matches(source.main_tree_sha,c.main_tree_sha), 'independent_main_tree_drift');
+  global(matches(source.candidate_sha,c.candidate_sha), 'independent_candidate_sha_drift');
+  global(matches(source.candidate_tree_sha,c.candidate_tree_sha), 'independent_candidate_tree_drift');
+  global(matches(source.v1_main_sha,c.v1_main_sha), 'independent_v1_main_sha_drift');
+  const keys = ['coolify','postgres','v1','publication'];
+  for (let i=0;i<all.length;i++) check(all[i],fresh(receipt[keys[i]]?.observed_at),'receipt_future_or_invalid_time');
+  const ci = c.main_push_ci ?? {}, recorded = source.main_ci ?? {};
+  check('P0-4', ci.workflow === 'Academy CI' && ci.event === 'push' && ci.branch === 'main' &&
+    matches(ci.head_sha,c.main_sha) && matches(ci.head_sha,recorded.head_sha) &&
+    ci.conclusion === 'success' && recorded.conclusion === 'success' && positive(ci.run_id) &&
+    ci.run_id === recorded.run_id && fresh(ci.completed_at_utc), 'independent_exact_academy_ci');
+  check('P0-3',c.v1_paid_issuer_qualified === true,'independent_paid_issuer_unqualified');
+  check('P0-3',matches(receipt.v1?.v1_deployed_sha,c.running_v1_sha),'independent_v1_runtime_sha');
+  check('P0-4',matches(receipt.publication?.deployed_git_sha,c.running_academy_sha),'independent_academy_runtime_sha');
+  check('P0-4',digest(c.running_image_digest) && receipt.publication?.running_image_digest === c.running_image_digest,'independent_academy_image_digest');
+  const probe = c.public_probe ?? {};
+  check('P0-4',probe.origin_confirmed === true && probe.tls_verified === true &&
+    probe.health_http === 200 && probe.ready_http === 200 && probe.health_running === true &&
+    probe.ready === true && matches(probe.health_sha,c.main_sha) &&
+    matches(probe.ready_sha,c.main_sha), 'independent_public_origin_and_sha');
+  // Proposed conservative audit freshness policy; caller provides observation anchor.
+  check('P0-4',fresh(probe.observed_at_utc) &&
+    Date.parse(c.as_of_utc)-Date.parse(probe.observed_at_utc)<=24*60*60*1000 &&
+    before(ci.completed_at_utc,probe.observed_at_utc) &&
+    before(receipt.publication?.deployment_finished_at,probe.observed_at_utc), 'independent_public_probe_freshness');
+  check('P0-4',probe.quality_passed===44 && probe.quality_total===44,'independent_guest_quality');
+  check('P0-4',c.github_autodeploy_disabled_before_release===true &&
+    c.coolify_autodeploy_disabled_before_release===true,'independent_autodeploy_controls');
+  for (const id of all.slice(0,3)) {
+    // Context checks can invalidate a prerequisite which was complete in the base pass.
+    if(result.gates[id].missing.length && !result.gates['P0-4'].missing.includes('prerequisite_'+id))
+      result.gates['P0-4'].missing.push('prerequisite_'+id);
+  }
+  for (const id of all) result.gates[id].status = result.gates[id].missing.length ? 'BLOCKED' : 'STRUCTURALLY_COMPLETE';
+  result.structurally_complete = all.filter(id=>result.gates[id].status==='STRUCTURALLY_COMPLETE').length;
+  result.verdict = result.structurally_complete===4 ? 'STRUCTURE_COMPLETE_REVIEW_REQUIRED' : 'NO_GO';
+  result.independent_context = c.mode === 'synthetic' ? 'SYNTHETIC' : 'SUPPLIED_NOT_AUTHENTICATED';
+  return result;
+}
+
+function readBoundedJSON(path) {
+  const fd = openSync(path, 'r');
+  try {
+    const stat = fstatSync(fd), limit = 1024*1024;
+    if (!stat.isFile() || stat.size > limit) throw new Error('size');
+    const buffer = Buffer.alloc(limit+1);
+    let total=0;
+    while (total < buffer.length) {
+      const n=readSync(fd,buffer,total,buffer.length-total,null);
+      if (!n) break;
+      total+=n;
+    }
+    if (total > limit) throw new Error('size');
+    return JSON.parse(buffer.subarray(0,total).toString('utf8'));
+  } finally { closeSync(fd); }
+}
 function cli() {
   try {
-    if (process.argv.length !== 3) throw new Error('usage');
-    const fd = openSync(process.argv[2], 'r');
-    let raw;
-    try {
-      const stat = fstatSync(fd), limit = 1024*1024;
-      if (!stat.isFile() || stat.size > limit) throw new Error('size');
-      const buffer = Buffer.alloc(limit+1);
-      let total=0;
-      while (total < buffer.length) {
-        const n=readSync(fd,buffer,total,buffer.length-total,null);
-        if (!n) break;
-        total+=n;
-      }
-      if (total > limit) throw new Error('size');
-      raw=buffer.subarray(0,total);
-    } finally { closeSync(fd); }
-    const result = verifyEvidence(JSON.parse(raw.toString('utf8')));
+    if (![3,4].includes(process.argv.length)) throw new Error('usage');
+    const input = readBoundedJSON(process.argv[2]);
+    const result = process.argv.length===4
+      ? verifyAgainstObservation(input,readBoundedJSON(process.argv[3]))
+      : verifyEvidence(input);
     console.log(JSON.stringify(result,null,2));
     process.exitCode = result.verdict === 'NO_GO' ? 2 : 0;
   } catch {
     // Do not echo raw input, file path, credential-like fields or exceptions.
-    console.error('INVALID_EVIDENCE_INPUT (expected one bounded JSON file)');
+    console.error('INVALID_EVIDENCE_INPUT (expected one or two bounded JSON files)');
     process.exitCode = 3;
   }
 }

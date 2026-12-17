@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { verifyEvidence } from '../scripts/verify-p0-evidence.mjs';
+import { verifyEvidence, verifyAgainstObservation } from '../scripts/verify-p0-evidence.mjs';
 
 const sha = c => c.repeat(40), digest = c => 'sha256:'+c.repeat(64);
 const at = n => '2026-12-17T06:'+String(n).padStart(2,'0')+':00.000Z';
@@ -96,3 +96,71 @@ deny('DB prerequisite propagates','P0-4','prerequisite_P0-2',f=>f.receipts.postg
 deny('unknown operator attestation fails','P0-3','operator_attestation_ref',f=>f.receipts.v1.attestation_ref='');
 test('cli rejects bad JSON without echoing data',()=>{const dir=mkdtempSync(join(tmpdir(),'academy-p0-'));try{const p=join(dir,'invalid.json');writeFileSync(p,'DO_NOT_ECHO_PRIVATE_CONTENT{');const r=spawnSync(process.execPath,['scripts/verify-p0-evidence.mjs',p],{encoding:'utf8'});assert.equal(r.status,3);assert.ok(!r.stderr.includes('DO_NOT_ECHO'));}finally{rmSync(dir,{recursive:true,force:true});}});
 test('cli returns exit 2 for blocked register',()=>{const dir=mkdtempSync(join(tmpdir(),'academy-p0-'));try{const p=join(dir,'blocked.json');writeFileSync(p,JSON.stringify({schema_version:2,project:'TAKATAK Academy'}));const r=spawnSync(process.execPath,['scripts/verify-p0-evidence.mjs',p],{encoding:'utf8'});assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).actual_live_certified,false);}finally{rmSync(dir,{recursive:true,force:true});}});
+
+
+// Additional independent context reconciliation; no second gate engine.
+function independentFixture(){
+  const f=fixture();
+  f.source.candidate_sha=sha('f');
+  f.source.candidate_tree_sha=sha('e');
+  f.source.v1_main_sha=sha('b');
+  const c={schema_version:1,project:'TAKATAK Academy',mode:'synthetic',as_of_utc:at(45),
+    main_sha:f.source.main_sha,main_tree_sha:f.source.main_tree_sha,candidate_sha:f.source.candidate_sha,
+    candidate_tree_sha:f.source.candidate_tree_sha,v1_main_sha:f.source.v1_main_sha,
+    main_push_ci:{...f.source.main_ci,workflow:'Academy CI',completed_at_utc:at(18)},
+    running_v1_sha:f.receipts.v1.v1_deployed_sha,running_academy_sha:f.receipts.publication.deployed_git_sha,
+    running_image_digest:f.receipts.publication.running_image_digest,v1_paid_issuer_qualified:true,
+    public_probe:{origin_confirmed:true,tls_verified:true,health_http:200,ready_http:200,
+      health_running:true,ready:true,health_sha:f.source.main_sha,ready_sha:f.source.main_sha,
+      observed_at_utc:at(25),quality_passed:44,quality_total:44},
+    github_autodeploy_disabled_before_release:true,coolify_autodeploy_disabled_before_release:true};
+  return [f,c];
+}
+test('independent complete synthetic context still never LIVE certifies',()=>{
+  const r=verifyAgainstObservation(...independentFixture());
+  assert.equal(r.structurally_complete,4);assert.equal(r.verdict,'STRUCTURE_COMPLETE_REVIEW_REQUIRED');
+  assert.equal(r.actual_live_certified,false);assert.equal(r.independent_context,'SYNTHETIC');
+});
+function denyContext(name,gate,code,change){
+  test(name,()=>{const [f,c]=independentFixture();change(f,c);const r=verifyAgainstObservation(f,c);
+    assert.equal(r.verdict,'NO_GO');assert.ok(r.gates[gate].missing.includes(code),r.gates[gate].missing.join(', '));
+    assert.equal(r.actual_live_certified,false);});
+}
+denyContext('context not authorized by shape','P0-1','independent_context_schema',(f,c)=>c.mode='certified');
+denyContext('stale main despite internally coherent PASS receipt','P0-1','independent_main_sha_drift',(f,c)=>c.main_sha=sha('0'));
+denyContext('stale main file tree','P0-2','independent_main_tree_drift',(f,c)=>c.main_tree_sha=sha('d'));
+denyContext('stale candidate ref','P0-3','independent_candidate_sha_drift',(f,c)=>c.candidate_sha=sha('d'));
+denyContext('stale candidate tree','P0-3','independent_candidate_tree_drift',(f,c)=>c.candidate_tree_sha=sha('d'));
+denyContext('stale V1 main','P0-3','independent_v1_main_sha_drift',(f,c)=>c.v1_main_sha=sha('d'));
+denyContext('future receipt relative to supplied observation','P0-2','receipt_future_or_invalid_time',(f,c)=>f.receipts.postgres.observed_at=at(49));
+denyContext('CI name mismatch','P0-4','independent_exact_academy_ci',(f,c)=>c.main_push_ci.workflow='Other CI');
+denyContext('independently failed exact main CI','P0-4','independent_exact_academy_ci',(f,c)=>c.main_push_ci.conclusion='failure');
+denyContext('dispatch substituted in independent context','P0-4','independent_exact_academy_ci',(f,c)=>c.main_push_ci.event='workflow_dispatch');
+denyContext('independent CI run mismatch','P0-4','independent_exact_academy_ci',(f,c)=>c.main_push_ci.run_id=12346);
+denyContext('independent future CI','P0-4','independent_exact_academy_ci',(f,c)=>c.main_push_ci.completed_at_utc=at(49));
+denyContext('current V1 issuer free-only','P0-3','independent_paid_issuer_unqualified',(f,c)=>c.v1_paid_issuer_qualified=false);
+denyContext('current V1 runtime unknown','P0-3','independent_v1_runtime_sha',(f,c)=>c.running_v1_sha=null);
+denyContext('current Academy runtime drift','P0-4','independent_academy_runtime_sha',(f,c)=>c.running_academy_sha=sha('d'));
+denyContext('current running image differs','P0-4','independent_academy_image_digest',(f,c)=>c.running_image_digest=digest('c'));
+denyContext('public gateway not confirmed origin','P0-4','independent_public_origin_and_sha',(f,c)=>c.public_probe.origin_confirmed=false);
+denyContext('independent gateway 503','P0-4','independent_public_origin_and_sha',(f,c)=>c.public_probe.ready_http=503);
+denyContext('independent public SHA missing','P0-4','independent_public_origin_and_sha',(f,c)=>c.public_probe.ready_sha=null);
+denyContext('independent public probe predates CI','P0-4','independent_public_probe_freshness',(f,c)=>c.public_probe.observed_at_utc=at(17));
+denyContext('independent public probe predates deployment','P0-4','independent_public_probe_freshness',(f,c)=>c.public_probe.observed_at_utc=at(19));
+denyContext('independent probe over 24 hours old','P0-4','independent_public_probe_freshness',(f,c)=>c.as_of_utc='2026-12-18T07:00:00.000Z');
+denyContext('independent quality 35/44','P0-4','independent_guest_quality',(f,c)=>c.public_probe.quality_passed=35);
+denyContext('independent premerge flag unknown','P0-4','independent_autodeploy_controls',(f,c)=>c.coolify_autodeploy_disabled_before_release=null);
+denyContext('context-only gate failure propagates','P0-4','prerequisite_P0-3',(f,c)=>c.v1_paid_issuer_qualified=false);
+test('actual supplied v2 context refuses earlier V1 reference and all gates',()=>{
+  const r=spawnSync(process.execPath,['scripts/verify-p0-evidence.mjs','docs/P0_EVIDENCE_REGISTER_2026-12-17.json','docs/P0_INDEPENDENT_OBSERVATION_2026-12-17.json'],{encoding:'utf8'});
+  assert.equal(r.status,2);const out=JSON.parse(r.stdout);assert.equal(out.structurally_complete,0);
+  assert.ok(out.gates['P0-3'].missing.includes('independent_v1_main_sha_drift'));assert.equal(out.actual_live_certified,false);
+});
+test('malformed independent context CLI fails without leaking input',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'academy-p0-context-'));
+  try {
+    const p=join(dir,'bad.json');writeFileSync(p,'PRIVATE_CONTEXT_CONTENT{');
+    const r=spawnSync(process.execPath,['scripts/verify-p0-evidence.mjs','docs/P0_EVIDENCE_REGISTER_2026-12-17.json',p],{encoding:'utf8'});
+    assert.equal(r.status,3);assert.ok(!r.stderr.includes('PRIVATE_CONTEXT_CONTENT'));
+  } finally {rmSync(dir,{recursive:true,force:true});}
+});

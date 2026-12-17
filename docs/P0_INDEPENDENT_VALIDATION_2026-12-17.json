@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "structurally_complete": 0,
+  "total": 4,
+  "verdict": "NO_GO",
+  "actual_live_certified": false,
+  "gates": {
+    "P0-1": {
+      "missing": [
+        "operator_attestation_ref",
+        "restricted_evidence_ref",
+        "observed_at_utc",
+        "unique_existing_resource",
+        "domain_repository_match",
+        "resource_deployment_container_refs",
+        "running_sha_and_digest",
+        "running_image_provenance",
+        "proxy_mapping",
+        "rollback_identity_compatibility",
+        "independent_v1_main_sha_drift",
+        "receipt_future_or_invalid_time"
+      ],
+      "status": "BLOCKED"
+    },
+    "P0-2": {
+      "missing": [
+        "operator_attestation_ref",
+        "restricted_evidence_ref",
+        "observed_at_utc",
+        "restore_approval",
+        "actual_production_backup_not_synthetic",
+        "distinct_isolated_target",
+        "backup_checksum_match",
+        "backup_security_retention",
+        "backup_restore_chronology",
+        "rpo_within_approved_target",
+        "rto_within_approved_target",
+        "integrity_schema_acl_smoke",
+        "isolated_no_prod_mutation",
+        "independent_v1_main_sha_drift",
+        "receipt_future_or_invalid_time"
+      ],
+      "status": "BLOCKED"
+    },
+    "P0-3": {
+      "missing": [
+        "operator_attestation_ref",
+        "restricted_evidence_ref",
+        "observed_at_utc",
+        "owner_policy_and_test_approval",
+        "real_provider_not_synthetic",
+        "exact_v1_issuer_source_review",
+        "both_provider_and_academy_provenance",
+        "free_sso_isolation_replay",
+        "paid_lifecycle_and_staff_scoping",
+        "no_live_payment_or_mutation",
+        "independent_v1_main_sha_drift",
+        "receipt_future_or_invalid_time",
+        "independent_paid_issuer_unqualified",
+        "independent_v1_runtime_sha"
+      ],
+      "status": "BLOCKED"
+    },
+    "P0-4": {
+      "missing": [
+        "operator_attestation_ref",
+        "restricted_evidence_ref",
+        "observed_at_utc",
+        "separate_merge_deploy_and_acceptance_approvals",
+        "premerge_safety_controls",
+        "successful_exact_main_push_ci",
+        "approved_candidate_in_release_tree",
+        "schema_rollback_review",
+        "exact_deployment_resource_commit_image",
+        "real_sso_exact_release_image",
+        "external_health_ready_exact_sha",
+        "chronological_receipts",
+        "full_public_and_authenticated_acceptance",
+        "prerequisite_P0-1",
+        "prerequisite_P0-2",
+        "prerequisite_P0-3",
+        "independent_v1_main_sha_drift",
+        "receipt_future_or_invalid_time",
+        "independent_exact_academy_ci",
+        "independent_academy_runtime_sha",
+        "independent_academy_image_digest",
+        "independent_public_origin_and_sha",
+        "independent_public_probe_freshness",
+        "independent_guest_quality",
+        "independent_autodeploy_controls"
+      ],
+      "status": "BLOCKED"
+    }
+  },
+  "independent_context": "SUPPLIED_NOT_AUTHENTICATED"
+}
