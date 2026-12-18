@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project": "TAKATAK Academy",
+  "mode": "observed",
+  "as_of_utc": "2026-12-18T04:38:01.000Z",
+  "main_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+  "main_tree_sha": "5b9b0838c2a352aea415e448920384b538fe2a66",
+  "candidate_sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+  "candidate_tree_sha": "5e0327d91b898a4559e54154720b8ad3f9304c8c",
+  "v1_main_sha": "86b5ad974537aa41fada3261f23a16cda3c8d39e",
+  "main_push_ci": {
+    "event": "push",
+    "workflow": "Academy CI",
+    "branch": "main",
+    "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+    "run_id": 49903099498,
+    "conclusion": "failure",
+    "completed_at_utc": "2026-12-16T20:58:03.000Z"
+  },
+  "running_academy_sha": "5d68ebadf68ffbf94716a357c565a7424669b810",
+  "running_image_digest": null,
+  "rollback_sha": null,
+  "running_v1_sha": null,
+  "v1_paid_issuer_qualified": false,
+  "public_probe": {
+    "health_http": 200,
+    "ready_http": 200,
+    "origin_confirmed": null,
+    "tls_verified": true,
+    "health_running": true,
+    "ready": true,
+    "health_sha": null,
+    "ready_sha": null,
+    "observed_at_utc": "2026-12-18T04:37:24.000Z",
+    "quality_passed": 35,
+    "quality_total": 44
+  },
+  "github_autodeploy_disabled_before_release": null,
+  "coolify_autodeploy_disabled_before_release": null
+}
