@@ -1,0 +1,45 @@
+name: Academy isolated PostgreSQL 16 qualification
+on:
+  push:
+    branches: ['fleet/academy-pg16-isolated-20261217']
+    paths: ['.github/workflows/academy-pg16-isolated.yml']
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'takatakca/ACADEMYTAKATAK' && github.ref == 'refs/heads/fleet/academy-pg16-isolated-20261217' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: academy_ci
+          POSTGRES_PASSWORD: academy_ci_local_only
+          POSTGRES_DB: academy_test
+        options: >-
+          --health-cmd "pg_isready -U academy_ci -d academy_test"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify disposable PostgreSQL service and record immutable image
+        env:
+          CID: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          [[ "$CID" =~ ^[a-f0-9]{64}$ ]]
+          test "$(docker inspect --format '{{.Config.Image}}' "$CID")" = postgres:16-alpine
+          docker inspect --format 'PG_STATUS={{.State.Health.Status}} IMAGE_ID={{.Image}}' "$CID"
+          docker image inspect --format 'PG_REPODIGESTS={{json .RepoDigests}}' postgres:16-alpine
+          docker exec "$CID" postgres --version
+      - name: Rehearse four synthetic restores by container socket
+        env:
+          RESTORE_CI_CONTAINER_ID: ${{ job.services.postgres.id }}
+        run: bash scripts/verify-db-restore.sh
+      - name: Run offline evidence tests
+        run: node --test tests/p0-evidence-register.test.mjs
