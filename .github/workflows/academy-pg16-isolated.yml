@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 8
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
         env:
           POSTGRES_USER: academy_ci
           POSTGRES_PASSWORD: academy_ci_local_only
@@ -33,13 +33,13 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$CID" =~ ^[a-f0-9]{64}$ ]]
-          test "$(docker inspect --format '{{.Config.Image}}' "$CID")" = postgres:16-alpine
+          test "$(docker inspect --format '{{.Config.Image}}' "$CID")" = postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
           docker inspect --format 'PG_STATUS={{.State.Health.Status}} IMAGE_ID={{.Image}}' "$CID"
-          docker image inspect --format 'PG_REPODIGESTS={{json .RepoDigests}}' postgres:16-alpine
+          docker image inspect --format 'PG_REPODIGESTS={{json .RepoDigests}}' postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
           docker exec "$CID" postgres --version
-      - name: Rehearse four synthetic restores by container socket
+      - name: Check archive integrity, ownership, grants and denials on nine synthetic migrations
         env:
-          RESTORE_CI_CONTAINER_ID: ${{ job.services.postgres.id }}
-        run: bash scripts/verify-db-restore.sh
+          CID: ${{ job.services.postgres.id }}
+        run: bash scripts/verify-pg16-acl-isolated.sh
       - name: Run offline evidence tests
         run: node --test tests/p0-evidence-register.test.mjs
