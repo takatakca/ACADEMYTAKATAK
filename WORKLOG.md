@@ -1,5 +1,24 @@
 # TAKATAK Academy work log
 
+### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
+
+**Done.** Read the previous records at 9d886af7 and the private continuity journal. Reused the [existing PR #9 public diagnostic](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446) on the same source (attempt 2, 155172950446). Only this read-only job was re-run. No main CI retry, deployment, restart, resource creation or draft change.
+
+| Verified | Result |
+|---|---|
+| Academy repository | main ec3bf67e unchanged. Drafts #9 e0d2568e, #10 8bf99dbd and #11 48eaa2f1 retain their successful checks. Exact main CI 49903099498 failed before checkout and deployment 49903185925 was skipped. |
+| Workspace, 08:31:56–08:38:40 EST | 17 GETs across the public host and www returned Envoy 503. The API responses report a connection timeout before headers. No application version or valid Ready result was received. |
+| Independent GitHub runner, 08:35:52–08:36:18 EST | Public DNS A records resolved. No HTTP status for home, Health, Ready or the management panel. Home connection timed out after 5002 ms. The panel passed TLS verification but returned zero bytes in 10002 ms. Test harness 5/5, guest suite skipped in full. |
+| Interpretation | A green diagnostic job proves execution only. Multiple origins behind the same public address were affected in two simultaneous checks. The failing component has not been identified. The earlier image label and 35/44 guest result remain historical. |
+| P0 | Local tests 76/76 after including both historical JSON fixtures. [Current register](docs/P0_VPS1_REGISTER_2026-12-18.json) and [independent context](docs/P0_VPS1_OBSERVATION_2026-12-18.json) return exit 2, 0/4, actual_live_certified=false. |
+
+**Blocked and next.** VPS1 operator to correlate the shared HTTPS entry point and Traefik logs with the incident window before inspecting the existing Academy container. The console could not be reached. No current image digest, rollback, real backup recovery, qualified paid SSO or authorization to publish. Preserve concurrent operator work. Restricted details in Drive.
+
+Signed Taktak · Écran 2 · Mission Matt
+
+TAKTAK_DONE::20261218T133620Z-ACA-155172950446::ecran2::coolify::https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446::verifier_entree_VPS1_et_digest_du_conteneur_existant
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](docs/P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 Reconciled two existing applications to one public route. Current Coolify label 5d68ebad is nine commits behind main ec3bf67e. Public 3 × 3 HTTP 200 with no commit, guest 35/44. Reread draft heads and job logs (79, 92, 112). Diagnostic runs 50224896930 and 50225411156 green, including four synthetic profiles, ownership and ACL, and 71/71 checker tests each. Local V1 simulation 11/11 and parallel guard 23/23. Production restore, real grants, runtime digest, rollback and release approvals remain outstanding. NO-GO 0/4. Keep main, drafts and parallel branches intact.

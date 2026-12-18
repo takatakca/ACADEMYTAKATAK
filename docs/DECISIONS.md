@@ -1,5 +1,12 @@
 # Academy architectural decisions
 
+### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
+
+A successful job with PUBLIC_ENDPOINTS_UNVERIFIED supplies incident evidence only. Record skipped guest checks as unevaluated, keep current image and served SHA unknown, and retain the earlier independent record intact. Main, PR heads, workflows and production were left unchanged.
+
+Signed Taktak · Écran 2 · [Work log](../WORKLOG.md)
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 Evidence decision — keep runtime and build digests separate. Do not credit a backup job as recovery, simulated claims as real issuance, or isolated successful runs as release CI. Preserve historical observations and use a new dated pair. No production action approved.

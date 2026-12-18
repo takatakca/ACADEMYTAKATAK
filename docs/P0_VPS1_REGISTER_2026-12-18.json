@@ -1,0 +1,407 @@
+{
+  "schema_version": 2,
+  "project": "TAKATAK Academy",
+  "observation_date": "2026-12-18",
+  "timezone": "America/New_York",
+  "source": {
+    "main_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+    "main_tree_sha": "5b9b0838c2a352aea415e448920384b538fe2a66",
+    "main_ci": {
+      "run_id": 49903099498,
+      "job_id": 153795371283,
+      "event": "push",
+      "branch": "main",
+      "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "conclusion": "failure",
+      "failure_step": "Initialize containers",
+      "error": "postgres:16-alpine Docker pull authentication required (three attempts); zero tests executed"
+    },
+    "main_protected": false,
+    "rulesets": [],
+    "previous_main_sha": "a1c6193ff83abfd19449bcb65f7c310af73b3d5d",
+    "merged_pr8": {
+      "source_sha": "a8bbc2a85c77406494657d88144dca604cc709a9",
+      "merged_at": "2026-12-16T20:57:35Z",
+      "merge_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "tree_equal": true
+    },
+    "candidate_sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+    "candidate_tree_sha": "5e0327d91b898a4559e54154720b8ad3f9304c8c",
+    "candidate_integration_test_sha": "4537c1a5a1527baaed9eaa2ceb711e03e9411b57",
+    "candidate_ci_run": 49720650895,
+    "candidate_tests": {
+      "passed": 112,
+      "failed": 0,
+      "skipped": 0
+    },
+    "approved_candidate_sha": null,
+    "candidate_included_verified": false,
+    "pr_stack": [
+      {
+        "pr": 9,
+        "sha": "e0d2568e0598c90a190faec84858e1e95624a298",
+        "base": "codex/academy-finalisation-20261210",
+        "run": 49469607739,
+        "tests": 79,
+        "draft": true
+      },
+      {
+        "pr": 10,
+        "sha": "8bf99dbdf8111dba54c6419318df8fceac1f185e",
+        "base": "fleet/academy-live-proof-20261214",
+        "run": 49470088853,
+        "tests": 92,
+        "draft": true
+      },
+      {
+        "pr": 11,
+        "sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+        "base": "fleet/academy-bounded-writes-20261215",
+        "run": 49720650895,
+        "tests": 112,
+        "draft": true
+      }
+    ],
+    "latest_github_deploy": {
+      "run_id": 49903185925,
+      "job_id": 153795693500,
+      "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "conclusion": "skipped"
+    },
+    "v1_main_sha": "2a2e6a10d25fbec3b495534f86cc464336afb3cd",
+    "v1_source_claims": [
+      "academy_free"
+    ],
+    "parallel_release_trigger_candidate": {
+      "branch": "fleet/academy-release-trigger-20261217",
+      "code_sha": "4b1d3171067c580fe2d22261168528572064f092",
+      "documentation_sha": "c092692fb1170499c7a023d8763e1f95112ecf0b",
+      "targeted_tests_reported": 23,
+      "tests_reexecuted_by_this_pass": false,
+      "main_integrated": false,
+      "full_ci_verified": false,
+      "guard_on_main": false
+    },
+    "isolated_pg_ci": {
+      "branch": "fleet/academy-pg16-isolated-20261217",
+      "postgres": "16.16",
+      "digest": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+      "tag_run": 50224896930,
+      "tag_head": "357d18bf94cc4e80f8e2378b848676eb47b97c94",
+      "pinned_run": 50225411156,
+      "pinned_head": "cd1f6d405891d7e08b480f3ce4a2fc858b7fc54e",
+      "synthetic_profiles": 4,
+      "pinned_tables": 11,
+      "acl_matches": true,
+      "denials": 2,
+      "alteration_detected": true,
+      "p0_tests_each": 71,
+      "main_ci_replaced": false
+    }
+  },
+  "observed": {
+    "public_origin": "https://academy.takatak.ca",
+    "workspace": [
+      {
+        "begin_utc": "2026-12-18T13:31:56Z",
+        "end_utc": "2026-12-18T13:32:07Z",
+        "target": "academy.takatak.ca/api/health",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 11.321435
+      },
+      {
+        "begin_utc": "2026-12-18T13:31:56Z",
+        "end_utc": "2026-12-18T13:32:07Z",
+        "target": "academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 11.321588
+      },
+      {
+        "begin_utc": "2026-12-18T13:31:56Z",
+        "end_utc": "2026-12-18T13:32:07Z",
+        "target": "academy.takatak.ca/",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 11.318833
+      },
+      {
+        "begin_utc": "2026-12-18T13:31:56Z",
+        "end_utc": "2026-12-18T13:32:08Z",
+        "target": "www.academy.takatak.ca/api/health",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 12.170601
+      },
+      {
+        "begin_utc": "2026-12-18T13:31:56Z",
+        "end_utc": "2026-12-18T13:32:08Z",
+        "target": "www.academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 12.212115
+      },
+      {
+        "begin_utc": "2026-12-18T13:31:56Z",
+        "end_utc": "2026-12-18T13:32:08Z",
+        "target": "www.academy.takatak.ca/",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 12.21215
+      },
+      {
+        "begin_utc": "2026-12-18T13:34:05Z",
+        "end_utc": "2026-12-18T13:34:16Z",
+        "target": "academy.takatak.ca/api/health",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 10.29843
+      },
+      {
+        "begin_utc": "2026-12-18T13:34:05Z",
+        "end_utc": "2026-12-18T13:34:16Z",
+        "target": "academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 10.342592
+      },
+      {
+        "begin_utc": "2026-12-18T13:35:57Z",
+        "end_utc": "2026-12-18T13:36:07Z",
+        "target": "www.academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.051768
+      },
+      {
+        "begin_utc": "2026-12-18T13:35:57Z",
+        "end_utc": "2026-12-18T13:36:07Z",
+        "target": "academy.takatak.ca/api/health",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.3398
+      },
+      {
+        "begin_utc": "2026-12-18T13:35:57Z",
+        "end_utc": "2026-12-18T13:36:07Z",
+        "target": "academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.334548
+      },
+      {
+        "begin_utc": "2026-12-18T13:37:18Z",
+        "end_utc": "2026-12-18T13:37:27Z",
+        "target": "academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.360952
+      },
+      {
+        "begin_utc": "2026-12-18T13:37:18Z",
+        "end_utc": "2026-12-18T13:37:27Z",
+        "target": "academy.takatak.ca/api/health",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.347058
+      },
+      {
+        "begin_utc": "2026-12-18T13:37:18Z",
+        "end_utc": "2026-12-18T13:37:27Z",
+        "target": "academy.takatak.ca/",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.355471
+      },
+      {
+        "begin_utc": "2026-12-18T13:38:30Z",
+        "end_utc": "2026-12-18T13:38:40Z",
+        "target": "academy.takatak.ca/api/health",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.302976
+      },
+      {
+        "begin_utc": "2026-12-18T13:38:30Z",
+        "end_utc": "2026-12-18T13:38:40Z",
+        "target": "academy.takatak.ca/api/ready",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.307057
+      },
+      {
+        "begin_utc": "2026-12-18T13:38:30Z",
+        "end_utc": "2026-12-18T13:38:40Z",
+        "target": "academy.takatak.ca/",
+        "http": 503,
+        "client_tls_result": 0,
+        "elapsed_s": 9.29481
+      }
+    ],
+    "workspace_note": "Envoy HTTP 503. Client TLS code 0 cannot attest the backend. No Academy JSON, page title or commit.",
+    "independent_runner": {
+      "url": "https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446",
+      "run": 49469607809,
+      "attempt": 2,
+      "job": 155172950446,
+      "read_only": true,
+      "head": "e0d2568e0598c90a190faec84858e1e95624a298",
+      "conclusion": "success",
+      "probe_tests": 5,
+      "observed_at_utc": "2026-12-18T13:35:52.526Z",
+      "public_dns_a_resolved": true,
+      "home_http": null,
+      "health_http": null,
+      "ready_http": null,
+      "home_curl_exit": 28,
+      "home_connection_timeout_ms": 5002,
+      "panel_http": null,
+      "panel_curl_exit": 28,
+      "panel_tls_result": 0,
+      "panel_body_bytes": 0,
+      "panel_total_timeout_ms": 10002,
+      "guest_checks_executed": 0,
+      "guest_checks_skipped": 44,
+      "verdict": "PUBLIC_ENDPOINTS_UNVERIFIED"
+    },
+    "coolify": {
+      "inventory_refreshed": false,
+      "running_image_verified": false,
+      "historical_only": {
+        "source": "P0_NIGHT_REGISTER_2026-12-17.json",
+        "label": "5d68ebadf68ffbf94716a357c565a7424669b810"
+      }
+    },
+    "production_restore_verified": false,
+    "issuer_source_identical_to_previous": true,
+    "github_autodeploy_enabled": null,
+    "coolify_autodeploy_enabled": null
+  },
+  "receipts": {
+    "coolify": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "existing_resource_unique": null,
+      "domain": "academy.takatak.ca",
+      "repository": "takatakca/ACADEMYTAKATAK",
+      "resource_ref": null,
+      "deployment_ref": null,
+      "container_ref": null,
+      "running_git_sha": null,
+      "running_image_digest": null,
+      "running_image_provenance_verified": null,
+      "proxy_mapping_verified": null,
+      "rollback_git_sha": null,
+      "rollback_image_digest": null,
+      "rollback_schema_compatible": null
+    },
+    "postgres": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "approval_ref": null,
+      "evidence_type": null,
+      "source_db_ref": null,
+      "target_db_ref": null,
+      "target_isolated_empty_preflight": null,
+      "backup_artifact_ref": null,
+      "backup_digest": null,
+      "retrieved_digest": null,
+      "encrypted": null,
+      "retention_verified": null,
+      "trusted_archive": null,
+      "backup_completed_at": null,
+      "restore_started_at": null,
+      "restore_completed_at": null,
+      "rpo_target_minutes": null,
+      "rpo_actual_minutes": null,
+      "rto_target_minutes": null,
+      "rto_actual_minutes": null,
+      "same_snapshot_integrity_verified": null,
+      "schema_constraints_indexes_verified": null,
+      "acl_ownership_verified": null,
+      "application_smoke_verified": null,
+      "no_production_mutation_or_external_egress": null
+    },
+    "v1": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "approval_ref": null,
+      "product_policy_ref": null,
+      "staff_scope_policy_ref": null,
+      "content_policy_ref": null,
+      "mastery_policy_ref": null,
+      "revocation_policy_ref": null,
+      "evidence_type": null,
+      "real_provider_verified": null,
+      "v1_source_review_ref": null,
+      "v1_issuance_code_verified": null,
+      "v1_deployed_sha": null,
+      "academy_deployed_sha": null,
+      "v1_image_digest": null,
+      "academy_image_digest": null,
+      "free_sso_pass": null,
+      "isolation_negative_pass": null,
+      "replay_expiry_pass": null,
+      "paid_grant_authoritative": null,
+      "paid_positive_negative_pass": null,
+      "refund_revocation_pass": null,
+      "staff_org_scope_pass": null,
+      "no_live_purchase_or_unapproved_mutation": null
+    },
+    "publication": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "merge_approval_ref": null,
+      "deploy_approval_ref": null,
+      "final_acceptance_ref": null,
+      "pre_merge_github_autodeploy_off": null,
+      "pre_merge_coolify_autodeploy_off": null,
+      "branch_protection_and_reviewers_verified": null,
+      "release_freeze_verified": null,
+      "release_main_sha": null,
+      "approved_candidate_sha": null,
+      "release_tree_sha": null,
+      "release_integration_review_ref": null,
+      "ci_head_sha": null,
+      "ci_event": null,
+      "ci_branch": null,
+      "ci_conclusion": null,
+      "ci_run_id": null,
+      "migrations_reviewed_compatible": null,
+      "rollback_plan_verified": null,
+      "resource_ref": null,
+      "deployment_ref": null,
+      "deployment_status": null,
+      "deployed_git_sha": null,
+      "running_image_digest": null,
+      "health_status": null,
+      "ready_status": null,
+      "health_running": null,
+      "ready_true": null,
+      "health_sha": null,
+      "ready_sha": null,
+      "tls_verified": null,
+      "no_store_verified": null,
+      "repeated_matching_probes": null,
+      "deployment_finished_at": null,
+      "public_observed_at": null,
+      "guest_quality_passed": null,
+      "guest_quality_total": null,
+      "authenticated_acceptance_pass": null
+    }
+  },
+  "verdict": {
+    "candidate": "PASS_HISTORICAL_EXACT_HEAD",
+    "current_main_ci": "FAIL_INFRASTRUCTURE",
+    "public_availability": "WORKSPACE_503_RUNNER_TIMEOUT_NO_ORIGIN_ATTESTATION",
+    "served_sha": null,
+    "p0_closed": 0,
+    "p0_total": 4,
+    "live_certification": "NO_GO"
+  }
+}

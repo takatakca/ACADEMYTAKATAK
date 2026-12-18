@@ -1,5 +1,12 @@
 # Academy TASK QUEUE
 
+### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
+
+First, VPS1 operator to check shared reachability and correlate edge logs from 13:31:56 to 13:38:50 UTC. Then inspect the existing application image and rollback, obtain approved DBA recovery evidence, qualify V1 issuance and require protected release acceptance. No new resource or automatic retry.
+
+Signed Taktak · Écran 2 · [Work log](../WORKLOG.md)
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 Done — read-only inventory, three public windows, 44-route check, two successful PG16 diagnostics including owner/ACL checks. Next — operator digest, historical timeout logs and rollback, approved private recovery, real issuer and paid lifecycle, protected release gates and nine title retests. Owners and stop conditions in the linked table.

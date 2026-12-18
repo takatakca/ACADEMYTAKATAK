@@ -1,5 +1,12 @@
 # TAKATAK Academy — PROJECT STATUS
 
+### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
+
+Public incident, 17/17 sampled GETs returned 503. [Independent runner](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446) resolved DNS but received no HTTP response. No current served SHA. Historical image label 5d68ebad remains unverified today. 0/4 P0 gates closed.
+
+Signed Taktak · Écran 2 · [Work log](../WORKLOG.md)
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 Latest 23:37 EST public core HTTP 200, service running, ready=true, commit absent. Running label 5d68ebad differs from main ec3bf67e and draft #11. Guest 35/44. Isolated PG16 diagnostics green, exact main CI still failed. Operational closure 0/4.

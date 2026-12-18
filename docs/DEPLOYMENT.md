@@ -1,5 +1,12 @@
 # TAKATAK Academy — Deployment runbook (Coolify)
 
+### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
+
+Two client paths failed differently. Envoy reported upstream timeouts while the runner returned no HTTP status. Check host availability, listener, proxy routing, then the routed container and daemon image. Compare like digest types and preserve any existing deployment receipt. No deployment or restart is a diagnostic step.
+
+Signed Taktak · Écran 2 · [Work log](../WORKLOG.md)
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 One existing route owner was identified in the inspected project. Coolify running tag 5d68ebad and build digests recorded. Current daemon identity, rollback and repeated public commit are still missing. No duplicate, restart, workflow retry on main or release action. Follow the restricted operator handoff.

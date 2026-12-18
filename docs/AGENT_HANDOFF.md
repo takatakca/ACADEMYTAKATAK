@@ -1,5 +1,12 @@
 # TAKATAK Academy — AGENT HANDOFF
 
+### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
+
+Resume from the [read-only diagnostic](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446), [register](P0_VPS1_REGISTER_2026-12-18.json) and [observation](P0_VPS1_OBSERVATION_2026-12-18.json). Guest probes skipped. Recheck both from two networks after recovery. Do not carry forward a historical running SHA or guest score as current. Read the restricted journal before any host operation.
+
+Signed Taktak · Écran 2 · [Work log](../WORKLOG.md)
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 Start with the restricted journal’s existing routed resource and compare the daemon image identity to the build. Preserve both resources. No provisioning or main rerun. Use the new observation and register together. Earlier 503 was not reproduced. Keep the parallel guard and evidence work distinct.
