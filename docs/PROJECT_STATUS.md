@@ -1,5 +1,10 @@
 # TAKATAK Academy — PROJECT STATUS
 
+### 2026-12-19 · Écran 10 · [Verified runtime](P0_RUNTIME_2026-12-19.md) · NO-GO
+
+Public recovery confirmed across two networks. The running image matches the 5d68ebad build. Published pages match the container by Next.js ID and CSS. No SHA in Health or Ready. 0/4 P0, 35/44 guest checks.
+
+
 ### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
 
 Public incident, 17/17 sampled GETs returned 503. [Independent runner](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446) resolved DNS but received no HTTP response. No current served SHA. Historical image label 5d68ebad remains unverified today. 0/4 P0 gates closed.

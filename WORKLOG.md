@@ -1,5 +1,12 @@
 # TAKATAK Academy work log
 
+### 2026-12-19 · Écran 10 · [Verified runtime](docs/P0_RUNTIME_2026-12-19.md) · NO-GO
+
+After ca8f8412, verified the VPS1 container, image ID, RepoDigest, Traefik host rules, local HTTPS, public build ID and CSS. Running 5d68ebad, main ec3bf67e unchanged. 18/18 public HTTPS 200, runner 3/3, guest 35/44, API SHA absent. Two PG jobs and 11 V1 simulations passed. The two remaining P0-1 checks are the operator attestation and compatible rollback. Real recovery, paid issuance and protected publication remain open. No deployment. Signed Taktak · Écran 10.
+
+TAKTAK_DONE::20261219T120600Z-ACA-155773234624::ecran2::coolify::https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155773234624::attester_repli_compatible_et_restauration_isolee
+
+
 ### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
 
 **Done.** Read the previous records at 9d886af7 and the private continuity journal. Reused the [existing PR #9 public diagnostic](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446) on the same source (attempt 2, 155172950446). Only this read-only job was re-run. No main CI retry, deployment, restart, resource creation or draft change.

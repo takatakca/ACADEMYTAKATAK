@@ -1,5 +1,10 @@
 # Academy architectural decisions
 
+### 2026-12-19 · Écran 10 · [Verified runtime](P0_RUNTIME_2026-12-19.md) · NO-GO
+
+Keep daemon image identity separate from the missing public API commit. Neither public fingerprints nor two isolated CI successes replace an approved rollback or passing main CI.
+
+
 ### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
 
 A successful job with PUBLIC_ENDPOINTS_UNVERIFIED supplies incident evidence only. Record skipped guest checks as unevaluated, keep current image and served SHA unknown, and retain the earlier independent record intact. Main, PR heads, workflows and production were left unchanged.

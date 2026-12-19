@@ -1,5 +1,10 @@
 # TAKATAK Academy — Deployment runbook (Coolify)
 
+### 2026-12-19 · Écran 10 · [Verified runtime](P0_RUNTIME_2026-12-19.md) · NO-GO
+
+Existing routed service verified using host labels, local TLS and daemon image identity. Only one image tag found for the application. No known-good rollback qualified. Keep release blocked.
+
+
 ### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
 
 Two client paths failed differently. Envoy reported upstream timeouts while the runner returned no HTTP status. Check host availability, listener, proxy routing, then the routed container and daemon image. Compare like digest types and preserve any existing deployment receipt. No deployment or restart is a diagnostic step.

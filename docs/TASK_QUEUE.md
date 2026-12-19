@@ -1,5 +1,10 @@
 # Academy TASK QUEUE
 
+### 2026-12-19 · Écran 10 · [Verified runtime](P0_RUNTIME_2026-12-19.md) · NO-GO
+
+Done — runtime digest, two-network recovery, tag and pinned PG16 reruns. Pending — signed attestation, rollback, missing backup date, real isolated recovery, paid lifecycle, reviewed protections, nine program titles and public SHA.
+
+
 ### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
 
 First, VPS1 operator to check shared reachability and correlate edge logs from 13:31:56 to 13:38:50 UTC. Then inspect the existing application image and rollback, obtain approved DBA recovery evidence, qualify V1 issuance and require protected release acceptance. No new resource or automatic retry.

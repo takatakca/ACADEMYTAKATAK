@@ -1,0 +1,891 @@
+{
+  "schema_version": 2,
+  "project": "TAKATAK Academy",
+  "observation_date": "2026-12-19",
+  "timezone": "America/New_York",
+  "source": {
+    "main_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+    "main_tree_sha": "5b9b0838c2a352aea415e448920384b538fe2a66",
+    "main_ci": {
+      "run_id": 49903099498,
+      "job_id": 153795371283,
+      "event": "push",
+      "branch": "main",
+      "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "conclusion": "failure",
+      "failure_step": "Initialize containers",
+      "error": "postgres:16-alpine Docker pull authentication required (three attempts); zero tests executed"
+    },
+    "main_protected": false,
+    "rulesets": [],
+    "previous_main_sha": "a1c6193ff83abfd19449bcb65f7c310af73b3d5d",
+    "merged_pr8": {
+      "source_sha": "a8bbc2a85c77406494657d88144dca604cc709a9",
+      "merged_at": "2026-12-16T20:57:35Z",
+      "merge_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "tree_equal": true
+    },
+    "candidate_sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+    "candidate_tree_sha": "5e0327d91b898a4559e54154720b8ad3f9304c8c",
+    "candidate_integration_test_sha": "4537c1a5a1527baaed9eaa2ceb711e03e9411b57",
+    "candidate_ci_run": 49720650895,
+    "candidate_tests": {
+      "passed": 112,
+      "failed": 0,
+      "skipped": 0
+    },
+    "approved_candidate_sha": null,
+    "candidate_included_verified": false,
+    "pr_stack": [
+      {
+        "pr": 9,
+        "sha": "e0d2568e0598c90a190faec84858e1e95624a298",
+        "base": "codex/academy-finalisation-20261210",
+        "run": 49469607739,
+        "tests": 79,
+        "draft": true
+      },
+      {
+        "pr": 10,
+        "sha": "8bf99dbdf8111dba54c6419318df8fceac1f185e",
+        "base": "fleet/academy-live-proof-20261214",
+        "run": 49470088853,
+        "tests": 92,
+        "draft": true
+      },
+      {
+        "pr": 11,
+        "sha": "48eaa2f145942b49ced03f27ffb1092956302fe6",
+        "base": "fleet/academy-bounded-writes-20261215",
+        "run": 49720650895,
+        "tests": 112,
+        "draft": true
+      }
+    ],
+    "latest_github_deploy": {
+      "run_id": 49903185925,
+      "job_id": 153795693500,
+      "head_sha": "ec3bf67e610e2247ca976d14d721c26050f980d8",
+      "conclusion": "skipped"
+    },
+    "v1_main_sha": "534c3e590c535383fba8b4c54f38ca5f8ccab101",
+    "v1_source_claims": [
+      "academy_free"
+    ],
+    "parallel_release_trigger_candidate": {
+      "branch": "fleet/academy-release-trigger-20261217",
+      "code_sha": "4b1d3171067c580fe2d22261168528572064f092",
+      "documentation_sha": "c092692fb1170499c7a023d8763e1f95112ecf0b",
+      "targeted_tests_reported": 23,
+      "tests_reexecuted_by_this_pass": true,
+      "main_integrated": false,
+      "full_ci_verified": false,
+      "guard_on_main": false
+    },
+    "isolated_pg_ci": {
+      "branch": "fleet/academy-pg16-isolated-20261217",
+      "postgres": "16.16",
+      "digest": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+      "tag_run": 50224896930,
+      "tag_head": "357d18bf94cc4e80f8e2378b848676eb47b97c94",
+      "pinned_run": 50225411156,
+      "pinned_head": "cd1f6d405891d7e08b480f3ce4a2fc858b7fc54e",
+      "synthetic_profiles": 4,
+      "pinned_tables": 11,
+      "acl_matches": true,
+      "denials": 2,
+      "alteration_detected": true,
+      "p0_tests_each": 71,
+      "main_ci_replaced": false,
+      "attempt": 2,
+      "tag_job": 155775455163,
+      "pinned_job": 155775464934
+    }
+  },
+  "observed": {
+    "public_origin": "https://academy.takatak.ca",
+    "samples": [
+      {
+        "begin": "2026-12-19T11:56:58Z",
+        "end": "2026-12-19T11:57:03Z",
+        "target": "www.academy.takatak.ca/api/health",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "running": true
+      },
+      {
+        "begin": "2026-12-19T11:56:58Z",
+        "end": "2026-12-19T11:57:03Z",
+        "target": "academy.takatak.ca/api/health",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "running": true
+      },
+      {
+        "begin": "2026-12-19T11:56:58Z",
+        "end": "2026-12-19T11:57:03Z",
+        "target": "www.academy.takatak.ca/",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "title": "TAKATAK Academy | Learn. Build. Grow."
+      },
+      {
+        "begin": "2026-12-19T11:56:58Z",
+        "end": "2026-12-19T11:57:03Z",
+        "target": "academy.takatak.ca/",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "title": "TAKATAK Academy | Learn. Build. Grow."
+      },
+      {
+        "begin": "2026-12-19T11:56:58Z",
+        "end": "2026-12-19T11:57:03Z",
+        "target": "www.academy.takatak.ca/api/ready",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "ready": true
+      },
+      {
+        "begin": "2026-12-19T11:56:58Z",
+        "end": "2026-12-19T11:57:03Z",
+        "target": "academy.takatak.ca/api/ready",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "ready": true
+      },
+      {
+        "begin": "2026-12-19T12:04:58Z",
+        "end": "2026-12-19T12:05:03Z",
+        "target": "www.academy.takatak.ca/api/health",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "running": true
+      },
+      {
+        "begin": "2026-12-19T12:04:58Z",
+        "end": "2026-12-19T12:05:03Z",
+        "target": "academy.takatak.ca/api/health",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "running": true
+      },
+      {
+        "begin": "2026-12-19T12:04:58Z",
+        "end": "2026-12-19T12:05:03Z",
+        "target": "academy.takatak.ca/",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "title": "TAKATAK Academy | Learn. Build. Grow."
+      },
+      {
+        "begin": "2026-12-19T12:04:58Z",
+        "end": "2026-12-19T12:05:03Z",
+        "target": "www.academy.takatak.ca/",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "title": "TAKATAK Academy | Learn. Build. Grow."
+      },
+      {
+        "begin": "2026-12-19T12:04:58Z",
+        "end": "2026-12-19T12:05:03Z",
+        "target": "www.academy.takatak.ca/api/ready",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "ready": true
+      },
+      {
+        "begin": "2026-12-19T12:04:58Z",
+        "end": "2026-12-19T12:05:03Z",
+        "target": "academy.takatak.ca/api/ready",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "ready": true
+      },
+      {
+        "begin": "2026-12-19T12:09:21Z",
+        "end": "2026-12-19T12:09:26Z",
+        "target": "www.academy.takatak.ca/api/health",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "running": true
+      },
+      {
+        "begin": "2026-12-19T12:09:21Z",
+        "end": "2026-12-19T12:09:26Z",
+        "target": "academy.takatak.ca/api/health",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "running": true
+      },
+      {
+        "begin": "2026-12-19T12:09:21Z",
+        "end": "2026-12-19T12:09:26Z",
+        "target": "academy.takatak.ca/",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "title": "TAKATAK Academy | Learn. Build. Grow."
+      },
+      {
+        "begin": "2026-12-19T12:09:21Z",
+        "end": "2026-12-19T12:09:26Z",
+        "target": "www.academy.takatak.ca/",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "title": "TAKATAK Academy | Learn. Build. Grow."
+      },
+      {
+        "begin": "2026-12-19T12:09:21Z",
+        "end": "2026-12-19T12:09:26Z",
+        "target": "www.academy.takatak.ca/api/ready",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "ready": true
+      },
+      {
+        "begin": "2026-12-19T12:09:21Z",
+        "end": "2026-12-19T12:09:26Z",
+        "target": "academy.takatak.ca/api/ready",
+        "status": 200,
+        "tls": true,
+        "no_store": true,
+        "ready": true
+      }
+    ],
+    "independent_runner": {
+      "run": 49469607809,
+      "attempt": 3,
+      "job": 155773234624,
+      "started_utc": "2026-12-19T11:57:20.969Z",
+      "tests": 5,
+      "core_http": [
+        200,
+        200,
+        200
+      ],
+      "public_commit": null,
+      "guest": {
+        "timestamp": "2026-12-19T11:57:24.699Z",
+        "origin": "https://academy.takatak.ca",
+        "skipped": false,
+        "skipReason": null,
+        "checks": [
+          {
+            "path": "/programs",
+            "kind": "directory",
+            "http": 200,
+            "pass": false,
+            "title": "Learning Programs | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "directory": true
+          },
+          {
+            "path": "/programs/digital-business",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Digital Business Foundation | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 5
+          },
+          {
+            "path": "/programs/marketing-ai",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Growth Marketing &amp; AI Professional | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 7
+          },
+          {
+            "path": "/programs/sales-success",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Sales, CRM &amp; Customer Success | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 5
+          },
+          {
+            "path": "/programs/it-infrastructure",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Web &amp; Infrastructure Specialist | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 6
+          },
+          {
+            "path": "/programs/business-intelligence",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Business Intelligence &amp; Automation | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 5
+          },
+          {
+            "path": "/programs/ecommerce",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "E-commerce Business Builder | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 5
+          },
+          {
+            "path": "/programs/travel-advisor",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Travel Advisor Career Path | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 4
+          },
+          {
+            "path": "/programs/service-operations",
+            "kind": "program-detail",
+            "http": 200,
+            "pass": false,
+            "title": "Service &amp; Event Operations | TAKATAK Academy | TAKATAK Academy",
+            "titleBrandCount": 2,
+            "roadmapItems": 5
+          },
+          {
+            "path": "/courses/seo-aeo",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "SEO + AEO Academy | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 7
+          },
+          {
+            "path": "/courses/shopify",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Shopify &amp; E-commerce | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/local-seo",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Local SEO &amp; QMAPS | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/websites",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Websites, Domains &amp; Hosting | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/social",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Social Media &amp; TAKATAK Marketing | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 4
+          },
+          {
+            "path": "/courses/ai-automation",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "AI Tools &amp; Business Automation | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 4
+          },
+          {
+            "path": "/courses/travel-agent",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Travel Advisor Professional | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 6
+          },
+          {
+            "path": "/courses/voip",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Business Phone &amp; Customer Experience | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 4
+          },
+          {
+            "path": "/courses/dashboard-essentials",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "TAKATAK-V1 Dashboard Essentials | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/crm-clients",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "CRM, Clients &amp; Customer Relationships | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/business-brands",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Brand &amp; Business Workspace Management | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/ads-manager",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "TAKATAK ADS &amp; Campaign Management | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/reputation-reviews",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Reputation, Reviews &amp; Customer Trust | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/lead-pipelines",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "FLEXS Lead Pipeline &amp; Sales Follow-up | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/ai-studio-creative",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "AI Studio: Content &amp; Campaign Creation | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/business-analytics",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Business Analytics &amp; Growth Hub | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/report-builder",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Reports, Dashboards &amp; Client Insights | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/retargeting-geo",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Audiences, Retargeting &amp; Geo Strategy | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/integrations-connectors",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Connectors, Integrations &amp; Secure APIs | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/domains-dns-security",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "DNS, Domains, SSL &amp; Website Security | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/hosting-operations",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Hosting, Servers &amp; Managed Infrastructure | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/business-email",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Business Email &amp; Communications | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/billing-invoices",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Customer Billing, Invoices &amp; Subscriptions | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/customer-support",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Support Desk, Tickets &amp; Service Recovery | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/teams-permissions",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Teams, Roles &amp; Account Security | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/automation-jobs",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Automation, Scheduled Jobs &amp; Notifications | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/rentauto-operations",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Rentauto Vehicle Rental Operations | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/ticketing-events",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Events, Ticketing &amp; Attendee Experience | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/content-moderation",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "Content Moderation &amp; Community Publishing | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 5
+          },
+          {
+            "path": "/courses/takatakstudio",
+            "kind": "course",
+            "http": 200,
+            "pass": true,
+            "title": "TAKATAKSTUDIO — From idea to production | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "courseOutline": true,
+            "lessonsListed": 6
+          },
+          {
+            "path": "/courses/seo-aeo/search-fundamentals",
+            "kind": "free",
+            "http": 200,
+            "pass": true,
+            "title": "How modern search works | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "lessonCopy": true,
+            "practice": true
+          },
+          {
+            "path": "/courses/shopify/store-model",
+            "kind": "free",
+            "http": 200,
+            "pass": true,
+            "title": "Choose the right storefront model | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "lessonCopy": true,
+            "practice": true
+          },
+          {
+            "path": "/courses/shopify/checkout",
+            "kind": "locked",
+            "http": 200,
+            "pass": true,
+            "title": "Build checkout trust | TAKATAK Academy",
+            "titleBrandCount": 1,
+            "locked": true,
+            "lessonCopy": false,
+            "protectedSampleVisible": false
+          },
+          {
+            "path": "/api/account/export",
+            "kind": "private-export",
+            "http": 401,
+            "pass": true,
+            "noStore": true
+          },
+          {
+            "path": "/api/instructor/exams?course=seo-aeo",
+            "kind": "private-instructor",
+            "http": 403,
+            "pass": true,
+            "noStore": true
+          }
+        ],
+        "passed": 35,
+        "total": 44,
+        "routeCoverage": {
+          "programs": 8,
+          "courses": 30
+        },
+        "verdict": "GUEST_SMOKE_INCOMPLETE",
+        "authenticatedFlowsVerified": false
+      }
+    },
+    "coolify": {
+      "authenticated_existing_session": true,
+      "branch": "main",
+      "deployment": "manual_success",
+      "build_digests": {
+        "index": "sha256:fb6dccfcdc5b6a5c4a525f844aa3f688dfc27b88942d9d36c0440502d972d5cc",
+        "manifest": "sha256:53d1df9eb4e9b9e8a0fe13e66e85539a76719265d44f3971831b1a9b1b21839c",
+        "config": "sha256:389c08843694047365f7cd07246061ded527d0a318da7aa3534baea119de2fa2"
+      },
+      "daemon_id": "sha256:fb6dccfcdc5b6a5c4a525f844aa3f688dfc27b88942d9d36c0440502d972d5cc",
+      "repository_digest": "sha256:fb6dccfcdc5b6a5c4a525f844aa3f688dfc27b88942d9d36c0440502d972d5cc",
+      "local_tag_count_for_repository": 1,
+      "proxy_local_tls_verified": true,
+      "proxy_loopback_health": 200,
+      "proxy_loopback_ready": 200,
+      "observed_build_id": "ytyDcTm7HM32eq9X-jJEp",
+      "asset": "/_next/static/css/652d7eec57c2d64c.css",
+      "asset_sha256": "176285e2be50ab51a45e4e79c552b33cfef2aef2f9fa6bfedbe09bd46e8251cd",
+      "matching_domains_and_container": true,
+      "prior_incident_cause": null
+    },
+    "backup": {
+      "recent_success": true,
+      "production_restore_verified": false
+    },
+    "v1": {
+      "public_release_sha": "1be31a64e8446fc1b06c5fd576c9b59aea17565e",
+      "issuer_and_two_handlers_identical_to_main": true,
+      "synthetic_candidate_contract_passes": 11,
+      "paid_issuance": false
+    },
+    "publication": {
+      "repository_variables_visible": 0,
+      "production_environment_visible": false,
+      "pre_release_controls_attested": false
+    }
+  },
+  "receipts": {
+    "coolify": {
+      "attestation_ref": null,
+      "evidence_ref": "EVID-ACA-20261219-120600",
+      "observed_at": "2026-12-19T12:06:00.000Z",
+      "existing_resource_unique": true,
+      "domain": "academy.takatak.ca",
+      "repository": "takatakca/ACADEMYTAKATAK",
+      "resource_ref": "EVID-ACA-20261219-120600-APP",
+      "deployment_ref": "EVID-ACA-20261219-120600-DEPLOY",
+      "container_ref": "EVID-ACA-20261219-120600-CTR",
+      "running_git_sha": "5d68ebadf68ffbf94716a357c565a7424669b810",
+      "running_image_digest": "sha256:fb6dccfcdc5b6a5c4a525f844aa3f688dfc27b88942d9d36c0440502d972d5cc",
+      "running_image_provenance_verified": true,
+      "proxy_mapping_verified": true,
+      "rollback_git_sha": null,
+      "rollback_image_digest": null,
+      "rollback_schema_compatible": null
+    },
+    "postgres": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "approval_ref": null,
+      "evidence_type": null,
+      "source_db_ref": null,
+      "target_db_ref": null,
+      "target_isolated_empty_preflight": null,
+      "backup_artifact_ref": null,
+      "backup_digest": null,
+      "retrieved_digest": null,
+      "encrypted": null,
+      "retention_verified": null,
+      "trusted_archive": null,
+      "backup_completed_at": "2026-12-19T00:00:24.000Z",
+      "restore_started_at": null,
+      "restore_completed_at": null,
+      "rpo_target_minutes": null,
+      "rpo_actual_minutes": null,
+      "rto_target_minutes": null,
+      "rto_actual_minutes": null,
+      "same_snapshot_integrity_verified": null,
+      "schema_constraints_indexes_verified": null,
+      "acl_ownership_verified": null,
+      "application_smoke_verified": null,
+      "no_production_mutation_or_external_egress": null
+    },
+    "v1": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "approval_ref": null,
+      "product_policy_ref": null,
+      "staff_scope_policy_ref": null,
+      "content_policy_ref": null,
+      "mastery_policy_ref": null,
+      "revocation_policy_ref": null,
+      "evidence_type": null,
+      "real_provider_verified": null,
+      "v1_source_review_ref": null,
+      "v1_issuance_code_verified": null,
+      "v1_deployed_sha": null,
+      "academy_deployed_sha": null,
+      "v1_image_digest": null,
+      "academy_image_digest": null,
+      "free_sso_pass": null,
+      "isolation_negative_pass": null,
+      "replay_expiry_pass": null,
+      "paid_grant_authoritative": null,
+      "paid_positive_negative_pass": null,
+      "refund_revocation_pass": null,
+      "staff_org_scope_pass": null,
+      "no_live_purchase_or_unapproved_mutation": null
+    },
+    "publication": {
+      "attestation_ref": null,
+      "evidence_ref": null,
+      "observed_at": null,
+      "merge_approval_ref": null,
+      "deploy_approval_ref": null,
+      "final_acceptance_ref": null,
+      "pre_merge_github_autodeploy_off": null,
+      "pre_merge_coolify_autodeploy_off": null,
+      "branch_protection_and_reviewers_verified": null,
+      "release_freeze_verified": null,
+      "release_main_sha": null,
+      "approved_candidate_sha": null,
+      "release_tree_sha": null,
+      "release_integration_review_ref": null,
+      "ci_head_sha": null,
+      "ci_event": null,
+      "ci_branch": null,
+      "ci_conclusion": null,
+      "ci_run_id": null,
+      "migrations_reviewed_compatible": null,
+      "rollback_plan_verified": null,
+      "resource_ref": null,
+      "deployment_ref": null,
+      "deployment_status": null,
+      "deployed_git_sha": null,
+      "running_image_digest": null,
+      "health_status": null,
+      "ready_status": null,
+      "health_running": null,
+      "ready_true": null,
+      "health_sha": null,
+      "ready_sha": null,
+      "tls_verified": null,
+      "no_store_verified": null,
+      "repeated_matching_probes": null,
+      "deployment_finished_at": null,
+      "public_observed_at": null,
+      "guest_quality_passed": null,
+      "guest_quality_total": null,
+      "authenticated_acceptance_pass": null
+    }
+  },
+  "verdict": {
+    "candidate": "PASS_HISTORICAL_EXACT_HEAD",
+    "current_main_ci": "FAIL_INFRASTRUCTURE",
+    "public_availability": "HTTP_200_RECOVERED_BUILD_MATCH_ENDPOINT_SHA_MISSING",
+    "served_sha": null,
+    "p0_closed": 0,
+    "p0_total": 4,
+    "live_certification": "NO_GO",
+    "runtime_git_sha": "5d68ebadf68ffbf94716a357c565a7424669b810",
+    "incident_cause": "UNRESOLVED"
+  }
+}

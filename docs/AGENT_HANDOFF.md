@@ -1,5 +1,10 @@
 # TAKATAK Academy — AGENT HANDOFF
 
+### 2026-12-19 · Écran 10 · [Verified runtime](P0_RUNTIME_2026-12-19.md) · NO-GO
+
+Start at the verified daemon digest and private journal receipt. Preserve both resources. Next secure an operator attestation and independent compatible fallback image. The earlier 503 is historical, cause unknown.
+
+
 ### 2026-12-18 · Écran 2 · Coolify / VPS1 · 08:39 EST · NO-GO
 
 Resume from the [read-only diagnostic](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49469607809/job/155172950446), [register](P0_VPS1_REGISTER_2026-12-18.json) and [observation](P0_VPS1_OBSERVATION_2026-12-18.json). Guest probes skipped. Recheck both from two networks after recovery. Do not carry forward a historical running SHA or guest score as current. Read the restricted journal before any host operation.

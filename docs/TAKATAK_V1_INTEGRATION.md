@@ -1,5 +1,10 @@
 # Academy ↔ TAKATAK-V1 integration contract
 
+### 2026-12-19 · Écran 10 · [Verified runtime](P0_RUNTIME_2026-12-19.md) · NO-GO
+
+The public V1 revision and upstream main differ by 11 commits. The three Academy integration files match. The issuer still grants academy_free alone. 11/11 offline cases passed. Paid lifecycle remains unverified.
+
+
 ### 2026-12-17 · Écran 10 · 23:38 EST · [P0 reconciliation](P0_NIGHT_RECONCILIATION_2026-12-17.md)
 
 Offline pairing of V1 86b5ad97 and #11 48eaa2f1 passed 11 synthetic assertions with fake persistence. Free-only issuance reconfirmed. Simulated course scope and expiry checks do not qualify provider issuance. Resolve identity status semantics with V1 before real non-billable fixture acceptance.
