@@ -113,3 +113,8 @@ Reject redirects in server-to-server identity exchange and accept only bounded J
 
 ## 2026-12-15 — recovery proof boundary
 Keep synthetic backup/restore validation separate from production backup ownership, privileges, encryption, restore isolation and RPO/RTO. The CI drill uses temporary databases and does not read any real dump, secrets, V1 or Coolify. Require four test profiles for optional-schema compatibility and independent operator evidence for release.
+
+
+## 2026-12-19 • Portfolio recovery candidate
+
+Separate the exact verification restore from the serving candidate. The latter must not restore earlier public link permissions. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).

@@ -123,3 +123,8 @@ Public 23:39:12–23:39:19 EST: three endpoints 200, commit absent, 35/44 guest 
 
 Additional residuals: review score/boolean consistency for historical/imported exam rows before accepting mastery policy; resource inventory and production backup outstanding. Maintain separate date-stamped approved educational/content-distribution decision and staff scope. Re-read final CI, then match deployed SHA, actual SSO, PostgreSQL backup/restore and release approval before LIVE certification.
 
+
+
+## 2026-12-19 • Portfolio recovery candidate
+
+Verified two synthetic recovery pairs and bilingual sharing controls. 123 tests passed locally. Production is unverified. [Recovery notes](docs/PORTFOLIO_RECOVERY_2026-12-19.md).

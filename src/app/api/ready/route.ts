@@ -1,3 +1,4 @@
+import { activeGeneration } from "@/lib/share-generation";
 import { identityBridgeConfigured } from "@/lib/bridge-config";
 import { servedCommit } from "@/lib/release";
 import { NextResponse } from "next/server";
@@ -34,9 +35,12 @@ export async function GET(){
       }
     } catch { dataReady=false; }
   }
-  const ready=authConfigured&&dataReady;
+  const requested = process.env.ACADEMY_LAB_SHARING_ENABLED === "true";
+  const sharingConfigured = Boolean(activeGeneration(process.env));
+  const ready=authConfigured && dataReady && (!requested || sharingConfigured);
   return NextResponse.json(
     {service:"takatak-academy",ready,commit:await servedCommit(),identityBridge:authConfigured?"configured":"not_configured",
+      portfolioSharing:!requested?"disabled":sharingConfigured?"configured":"not_configured",
       learningStorage:dataReady?"ready":"not_ready",billingAuthority:"TAKATAK-V1"},
     {status:ready?200:503,headers:{"Cache-Control":"no-store"}}
   );

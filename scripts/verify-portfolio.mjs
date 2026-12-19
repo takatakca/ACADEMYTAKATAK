@@ -14,6 +14,7 @@ const schema = "academy_portfolio_" + randomUUID().replaceAll("-", "");
 const db = new Client({connectionString: dbUrl.href});
 const key = randomBytes(32).toString("hex");
 const lab = "local-profile-audit";
+const generation = randomUUID();
 let app;
 let exit;
 let origin;
@@ -40,7 +41,7 @@ try {
   origin = "http://localhost:" + port;
   app = spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{
     env:{...process.env, DATABASE_URL:dbUrl.href, ACADEMY_SESSION_SECRET:key, ACADEMY_LABS_ENABLED:"true",
-      ACADEMY_LAB_SHARING_ENABLED:"true", TAKATAK_ACADEMY_SERVICE_TOKEN:key,
+      ACADEMY_LAB_SHARING_ENABLED:"true", ACADEMY_LAB_SHARE_GENERATION:generation, TAKATAK_ACADEMY_SERVICE_TOKEN:key,
       TAKATAK_ACADEMY_LAUNCH_URL:"https://example.invalid/launch", TAKATAK_ACADEMY_EXCHANGE_URL:"https://example.invalid/exchange"},
     stdio:["ignore","ignore","inherit"],
   });
@@ -242,7 +243,9 @@ try {
   assert.equal((await post(api+"/review",teacher,review)).status,200);
   assert.equal((await post(api+"/review",teacher,review)).status,409);
   assert.equal((await read(owner))[0].decision,"accepted");
-  const share = {lab,revision:2,action:"share",consent:true};
+  const share = {lab,revision:2,action:"share",consent:true,generation};
+  assert.equal((await post(api+"/share",owner,{...share,generation:undefined})).status,409);
+  assert.equal((await post(api+"/share",owner,{...share,generation:randomUUID()})).status,409);
   assert.equal((await post(api+"/share",other,share)).status,404);
   assert.equal((await post(api+"/share",owner,{...share,consent:false})).status,400);
   async function newLink() {
@@ -253,11 +256,12 @@ try {
   const first = await newLink();
   const second = await newLink();
   assert.equal((await fetch(first)).status,404);
+  assert.equal((await post(api+"/share",owner,{...share,generation:randomUUID()})).status,409);
   const shared = await fetch(second);
   assert.equal(shared.status,200);
   assert.match(shared.headers.get("cache-control"),/no-store/);
   assert.equal((await shared.text()).split("\n\n")[1],"Revised bakery audit");
-  assert.equal((await post(api+"/share",owner,{...share,action:"revoke"})).status,200);
+  assert.equal((await post(api+"/share",owner,{...share,action:"revoke",generation:undefined,consent:false})).status,200);
   assert.equal((await fetch(second)).status,404);
   const third = await newLink();
   await db.query("UPDATE academy_lab_share SET expires_at=now()-interval '1 second'");

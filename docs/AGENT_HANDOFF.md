@@ -213,3 +213,8 @@ CI 49719863998 (first source commit) passed build, test/restore and built-server
 
 ### Source confidentiality regression, 23:41 EST
 The second CI 49719944961 (head 9419a08a; PR merge-test ref 55318cde) verified 111/111 tests, 0 fail/skip, 4/4 synthetic restores, 0 npm audit vulnerabilities, typecheck/lint/build, 42 public routes, 98 transport cases, extended HTML/RSC paid/teacher/replay/private-grade checks and portfolio. Only the initial container health startup race failed; the next commit pin/wait correction is retained. In addition, scanned the actual local Next build: 30 courses / 151 lessons; all 82 restricted lessons (309 full text/activity samples), 150 practice answer explanations, 58 browser JS chunks, zero exact literal/JSON-escaped matches. An automated regression scanner is added to CI. This does not prove absence under arbitrary encoding, nor private-source confidentiality: public GitHub source still distributes these files, requiring owner policy. CI will run the same scanner on built browser JS/maps.
+
+
+## 2026-12-19 • Portfolio recovery candidate
+
+Keep both recovery branches separate. Obtain operator and DBA evidence before a real restore. No traffic or production configuration changed. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).

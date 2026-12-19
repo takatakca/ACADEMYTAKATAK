@@ -160,3 +160,8 @@ Academy CI requires a separate logical dump/restore drill using the ephemeral Po
 
 ### Container verification follow-up (23:40 EST)
 CI 49719863998 (first source commit) passed build, test/restore and built-server HTTP; the Docker image built, image-user and exec UID guards passed, but the health check reset during startup (curl 56), then an empty JSON parse failed. Corrected the smoke harness to wait for readiness on refusal/reset with bounded retry and synthetic-container logs on exit; pinned the actual Node 22 Alpine image index digest observed from that successful image build. No production image was pushed. Exact-head CI required for the revised harness. GitHub Actions v4 runtime deprecation and ESLint 9 lifecycle remain follow-up dependency maintenance.
+
+
+## 2026-12-19 • Portfolio recovery candidate
+
+Leave public sharing off across replicas until consent reconciliation, restore verification and owner approval. The sharing generation must be fresh after recovery. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
