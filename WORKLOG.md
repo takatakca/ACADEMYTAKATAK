@@ -128,3 +128,8 @@ Additional residuals: review score/boolean consistency for historical/imported e
 ## 2026-12-19 • Portfolio recovery candidate
 
 Verified two synthetic recovery pairs and bilingual sharing controls. 123 tests passed locally. Production is unverified. [Recovery notes](docs/PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Exercised the 25-lesson program, issuance, revocation and two isolated restores. The older reader ignored the hold. Both readers refused reissue on the reconciled copy. [Award recovery](docs/AWARD_RECOVERY_2026-12-19.md).

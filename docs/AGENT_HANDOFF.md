@@ -218,3 +218,8 @@ The second CI 49719944961 (head 9419a08a; PR merge-test ref 55318cde) verified 1
 ## 2026-12-19 • Portfolio recovery candidate
 
 Keep both recovery branches separate. Obtain operator and DBA evidence before a real restore. No traffic or production configuration changed. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Keep ingress closed until every revocation and sharing permission has been reconciled independently. Older readers must be isolated. [Award recovery](AWARD_RECOVERY_2026-12-19.md).

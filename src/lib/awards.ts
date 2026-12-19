@@ -1,4 +1,5 @@
 import "server-only";
+import { requireAvailableAwards } from "./award-recovery";
 import { randomUUID } from "node:crypto";
 import { learningDb } from "./progress";
 import { validAwardId } from "./award-policy";
@@ -20,6 +21,7 @@ export function canRevokeAwards(identity:AcademyIdentity|null):boolean {
  return !!identity && identity.exp>Date.now()/1000&&identity.entitlements.includes("academy_awards_admin");
 }
 export async function readMyAwards(identity:AcademyIdentity):Promise<AwardRecord[]>{
+ requireAvailableAwards();
  const db=learningDb();if(!db)return [];
  const result=await db.query<AwardRow>(
   `SELECT ${projection} FROM academy_program_award WHERE master_identity_id=$1 ORDER BY issued_at DESC`,
@@ -27,6 +29,7 @@ export async function readMyAwards(identity:AcademyIdentity):Promise<AwardRecord
  return result.rows.map(toAward);
 }
 export async function readPublicAward(awardId:string):Promise<AwardRecord|null>{
+ requireAvailableAwards();
  if(!validAwardId(awardId))return null;
  const db=learningDb();if(!db)return null;
  const result=await db.query<AwardRow>(
@@ -36,6 +39,7 @@ export async function readPublicAward(awardId:string):Promise<AwardRecord|null>{
 export async function issueProgramAward(
  identity:AcademyIdentity,programSlug:string,courseSlugs:string[],pointsEarned:number
 ):Promise<AwardRecord>{
+ requireAvailableAwards();
  if(!courseSlugs.length||courseSlugs.length>25||!Number.isInteger(pointsEarned)||
     pointsEarned<0||pointsEarned>courseSlugs.length*100)throw new Error("invalid_award_snapshot");
  const db=learningDb();if(!db)throw new Error("database_unavailable");

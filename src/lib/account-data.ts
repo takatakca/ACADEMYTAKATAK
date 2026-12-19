@@ -1,4 +1,5 @@
 import "server-only";
+import { requireAvailableAwards } from "./award-recovery";
 import type { AcademyIdentity } from "./access";
 import { learningDb } from "./progress";
 
@@ -18,20 +19,19 @@ export class LearningExportTooLarge extends Error {constructor(){super("learning
  * Does not export central TAKATAK account, other tenant data, secrets or test-bank answers.
  */
 export async function exportMyLearningData(identity:AcademyIdentity):Promise<StudentLearningExport>{
+  requireAvailableAwards();
   const db=learningDb();if(!db)throw new Error("database_unavailable");
   const client=await db.connect();
   try{
     await client.query("BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY");
-    const [progress,exams,workbooks,awards]=await Promise.all([
-      client.query<{course_slug:string;lesson_slug:string;completed_at:string}>(
-        "SELECT course_slug,lesson_slug,completed_at::text FROM academy_lesson_progress WHERE master_identity_id=$1 ORDER BY completed_at DESC LIMIT 10001",[identity.sub]),
-      client.query<{course_slug:string;correct_answers:number;question_count:number;points:number;passed:boolean;assessment_source:string;assessment_version:number|null;submitted_at:string}>(
-        "SELECT course_slug,correct_answers,question_count,points,passed,assessment_source,assessment_version,submitted_at::text FROM academy_exam_attempt WHERE master_identity_id=$1 ORDER BY submitted_at DESC LIMIT 10001",[identity.sub]),
-      client.query<{course_slug:string;lesson_slug:string;response_text:string;updated_at:string}>(
-        "SELECT course_slug,lesson_slug,response_text,updated_at::text FROM academy_activity_submission WHERE master_identity_id=$1 ORDER BY updated_at DESC LIMIT 10001",[identity.sub]),
-      client.query<{award_id:string;program_slug:string;course_slugs:string[];points_earned:number;issued_at:string;status:string;revoked_at:string|null}>(
-        "SELECT award_id::text,program_slug,course_slugs,points_earned,issued_at::text,status,revoked_at::text FROM academy_program_award WHERE master_identity_id=$1 ORDER BY issued_at DESC LIMIT 10001",[identity.sub])
-    ]);
+    const progress=await client.query<{course_slug:string;lesson_slug:string;completed_at:string}>(
+        "SELECT course_slug,lesson_slug,completed_at::text FROM academy_lesson_progress WHERE master_identity_id=$1 ORDER BY completed_at DESC LIMIT 10001",[identity.sub]);
+    const exams=await client.query<{course_slug:string;correct_answers:number;question_count:number;points:number;passed:boolean;assessment_source:string;assessment_version:number|null;submitted_at:string}>(
+        "SELECT course_slug,correct_answers,question_count,points,passed,assessment_source,assessment_version,submitted_at::text FROM academy_exam_attempt WHERE master_identity_id=$1 ORDER BY submitted_at DESC LIMIT 10001",[identity.sub]);
+    const workbooks=await client.query<{course_slug:string;lesson_slug:string;response_text:string;updated_at:string}>(
+        "SELECT course_slug,lesson_slug,response_text,updated_at::text FROM academy_activity_submission WHERE master_identity_id=$1 ORDER BY updated_at DESC LIMIT 10001",[identity.sub]);
+    const awards=await client.query<{award_id:string;program_slug:string;course_slugs:string[];points_earned:number;issued_at:string;status:string;revoked_at:string|null}>(
+        "SELECT award_id::text,program_slug,course_slugs,points_earned,issued_at::text,status,revoked_at::text FROM academy_program_award WHERE master_identity_id=$1 ORDER BY issued_at DESC LIMIT 10001",[identity.sub]);
     if([progress,exams,workbooks,awards].some(x=>x.rows.length>MAX_EXPORT_ROWS))
       throw new LearningExportTooLarge();
     await client.query("COMMIT");

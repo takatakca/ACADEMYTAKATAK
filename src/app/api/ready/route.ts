@@ -1,3 +1,4 @@
+import { awardsHeld } from "@/lib/award-recovery";
 import { activeGeneration } from "@/lib/share-generation";
 import { identityBridgeConfigured } from "@/lib/bridge-config";
 import { servedCommit } from "@/lib/release";
@@ -37,9 +38,11 @@ export async function GET(){
   }
   const requested = process.env.ACADEMY_LAB_SHARING_ENABLED === "true";
   const sharingConfigured = Boolean(activeGeneration(process.env));
-  const ready=authConfigured && dataReady && (!requested || sharingConfigured);
+  const held=awardsHeld(process.env.ACADEMY_AWARD_RECOVERY_HOLD);
+  const ready=!held && authConfigured && dataReady && (!requested || sharingConfigured);
   return NextResponse.json(
     {service:"takatak-academy",ready,commit:await servedCommit(),identityBridge:authConfigured?"configured":"not_configured",
+      awardRecovery:held?"held":"open",
       portfolioSharing:!requested?"disabled":sharingConfigured?"configured":"not_configured",
       learningStorage:dataReady?"ready":"not_ready",billingAuthority:"TAKATAK-V1"},
     {status:ready?200:503,headers:{"Cache-Control":"no-store"}}

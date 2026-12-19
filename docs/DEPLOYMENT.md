@@ -165,3 +165,8 @@ CI 49719863998 (first source commit) passed build, test/restore and built-server
 ## 2026-12-19 • Portfolio recovery candidate
 
 Leave public sharing off across replicas until consent reconciliation, restore verification and owner approval. The sharing generation must be fresh after recovery. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Set ACADEMY_AWARD_RECOVERY_HOLD=true before first start of an isolated recovery candidate. An unset value permits normal operation. Confirm readiness 503 and unavailable verification content. Older readers ignore the flag. [Award recovery](AWARD_RECOVERY_2026-12-19.md).

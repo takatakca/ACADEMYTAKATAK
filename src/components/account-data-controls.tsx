@@ -1,6 +1,6 @@
 "use client";
 import {useState} from "react";
-export default function AccountDataControls(){
+export default function AccountDataControls({exportUnavailable=false}:{exportUnavailable?:boolean}){
   const [open,setOpen]=useState(false);
   const [confirmation,setConfirmation]=useState("");
   const [busy,setBusy]=useState(false);
@@ -27,7 +27,7 @@ export default function AccountDataControls(){
     <span className="kicker">PRIVACY AND DATA CONTROL</span><h2>Your learning records</h2>
     <p>Export the learning progress, exam scores, personal workbook responses and Academy award records associated with your TAKATAK account. Your file contains personal data; store it securely.</p>
     <div className="assessment-actions">
-      <a className="btn btn-outline" href="/api/account/export" download="takatak-academy-learning.json">Export my Academy learning data (JSON) ↓</a>
+      {!exportUnavailable&&<a className="btn btn-outline" href="/api/account/export" download="takatak-academy-learning.json">Export my Academy learning data (JSON) ↓</a>}
       <button className="btn btn-outline" type="button" onClick={()=>{setOpen(!open);setConfirmation("");setError("");}}>
         {open?"Cancel deletion":"Erase my workbook answers"}</button>
     </div>

@@ -186,3 +186,8 @@ The second CI 49719944961 (head 9419a08a; PR merge-test ref 55318cde) verified 1
 ## 2026-12-19 • Portfolio recovery candidate
 
 Public requests timed out at 10:35 EST and the gateway returned 503 at 10:43 EST. Local portfolio recovery passed. Live certification remains blocked. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Production certification remains NO-GO. The public diagnostic skipped 44 guest checks. Local tests passed 126/126 with simulated identities and disposable PostgreSQL. [Award recovery](AWARD_RECOVERY_2026-12-19.md).

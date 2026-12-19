@@ -118,3 +118,8 @@ Keep synthetic backup/restore validation separate from production backup ownersh
 ## 2026-12-19 • Portfolio recovery candidate
 
 Separate the exact verification restore from the serving candidate. The latter must not restore earlier public link permissions. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Preserve inconsistent attempts for audit and retry limits. Exclude them from credited scores. Withhold completion records and export together during explicit recovery while allowing authorized revocations. [Award recovery](AWARD_RECOVERY_2026-12-19.md).

@@ -84,6 +84,25 @@ test("Academy migrations and security invariants on disposable PostgreSQL schema
      assert.equal((await client.query(examSummarySql,["mastery-probe"])).rows[0].mastery_passed,true);
      await client.query("UPDATE academy_exam_version SET status='published' WHERE course_slug='seo-aeo' AND version=1");
    });
+   await t.test("contradictory restored grades count as attempts but cannot earn points or awards",async()=>{
+     const insert=`INSERT INTO academy_exam_attempt(master_identity_id,course_slug,correct_answers,question_count,points,passed,assessment_source,assessment_version)
+       VALUES('restore-probe','seo-aeo',$1,5,$2,$3,'private_reviewed',1)`;
+     await client.query(insert,[0,0,true]);
+     await client.query(insert,[0,100,true]);
+     await client.query(insert,[5,100,false]);
+     const summary=async()=>(await client.query(examSummarySql,["restore-probe"])).rows[0];
+     const row=await summary();
+     assert.equal(row.attempts,"3");
+     assert.equal(row.mastery_passed,false);
+     assert.equal(row.mastery_best_points,0);
+     assert.equal(row.passed,false);
+     assert.equal(row.best_points,0);
+     await client.query(insert,[4,80,true]);
+     const valid=await summary();
+     assert.equal(valid.mastery_passed,true);
+     assert.equal(valid.mastery_best_points,80);
+     assert.equal(valid.best_points,80);
+   });
    await t.test("a draft author cannot be their own reviewer",async()=>{
      const q=Array.from({length:10},(_,i)=>({id:"sep"+i,prompt:"Review separation question "+i,
        choices:["Document","Invent","Ignore","Guess"],correctIndex:0,explanation:"Only evidence-based editorial review."}));

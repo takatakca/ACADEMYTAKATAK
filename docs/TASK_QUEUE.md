@@ -212,3 +212,8 @@ The second CI 49719944961 (head 9419a08a; PR merge-test ref 55318cde) verified 1
 ## 2026-12-19 • Portfolio recovery candidate
 
 Review legacy link invalidation, rehearse the separate filtered copy with the DBA and verify both readers before release. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Obtain independently retained award decisions and qualify each approved rollback reader against the working copy. Review historical grades and existing awards separately. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
