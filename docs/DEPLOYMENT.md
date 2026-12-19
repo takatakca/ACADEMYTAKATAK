@@ -1,5 +1,10 @@
 # TAKATAK Academy — Deployment runbook (Coolify)
 
+## 2026-12-15 — bounded JSON mutation candidate (separate review)
+
+Source-only hardening on a branch stacked on PR #9 at `e0d2568e0598c90a190faec84858e1e95624a298` (the concurrent restore rehearsal is retained). All 14 JSON write operations across 13 routes use an exact JSON media-type check and byte-bounded incremental UTF-8 body reads, preserving current endpoint-specific caps, authentication, origin rules and response shapes. 13/13 focused synthetic tests pass locally under Node 24; all 17 fetched API/helper TypeScript files parse after stripping types. Full Node 22/Next/PostgreSQL CI and real proxy behavior remain pending. This is not a production deployment or security certification. Infrastructure/SSO/restore/served SHA gates remain separate; no change to V1, billing, data or live service. See `docs/BOUNDED_JSON_MUTATIONS.md`.
+
+
 **Current status:** a Dockerfile and gated GitHub Actions workflow exist. No verified production deployment or service configuration is currently recorded.
 
 ## Correct service ownership

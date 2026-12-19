@@ -1,3 +1,4 @@
+import { BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body } from "@/lib/request-body";
 import { NextRequest, NextResponse } from "next/server";
 import { currentIdentity } from "@/lib/session";
 import { isSameWriteOrigin } from "@/lib/request-origin";
@@ -10,13 +11,12 @@ export async function POST(request: NextRequest) {
   if (!isSameWriteOrigin(request.headers.get("origin"), request.nextUrl.origin)) return reply(403);
   const identity = await currentIdentity();
   if (!identity) return reply(401);
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return reply(415);
+  if (!isJsonMediaType(request.headers.get("content-type"))) return reply(415);
   let input;
   try {
-    const raw = await request.text();
-    if (raw.length > 1024) return reply(413);
-    input = JSON.parse(raw);
-  } catch { return reply(400); }
+    const raw=await readBoundedUtf8Body(request,1024);
+    input=JSON.parse(raw);
+  }catch(error){if(error instanceof BodyTooLargeError)return reply(413); return reply(400); }
   if (!input || !getLab(input.lab) || !Number.isInteger(input.revision) || input.revision < 1 || input.revision > 100) return reply(400);
   try {
     if (input.action === "revoke") {

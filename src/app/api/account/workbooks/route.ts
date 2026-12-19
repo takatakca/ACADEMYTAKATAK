@@ -1,3 +1,4 @@
+import { BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body } from "@/lib/request-body";
 import {NextRequest,NextResponse} from "next/server";
 import {currentIdentity} from "@/lib/session";
 import {progressConfigured} from "@/lib/progress";
@@ -11,7 +12,7 @@ const json=(value:object,status:number)=>NextResponse.json(value,{
 export async function DELETE(request:NextRequest){
   if(!isSameWriteOrigin(request.headers.get("origin"),request.nextUrl.origin))
     return json({ok:false,error:"origin_not_allowed"},403);
-  if(!(request.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))
+  if(!isJsonMediaType(request.headers.get("content-type")))
     return json({ok:false,error:"json_required"},415);
   if(Number(request.headers.get("content-length")||0)>200)return json({ok:false,error:"too_large"},413);
   const identity=await currentIdentity();
@@ -19,9 +20,9 @@ export async function DELETE(request:NextRequest){
   if(!progressConfigured())return json({ok:false,error:"storage_unavailable"},503);
   let payload:unknown;
   try{
-    const raw=await request.text();if(raw.length>200)return json({ok:false,error:"too_large"},413);
+    const raw=await readBoundedUtf8Body(request,200);
     payload=JSON.parse(raw);
-  }catch{return json({ok:false,error:"invalid_json"},400);}
+  }catch(error){if(error instanceof BodyTooLargeError)return json({ok:false,error:"too_large"},413);return json({ok:false,error:"invalid_json"},400);}
   if(!payload||typeof payload!=="object"||Array.isArray(payload)||
      (payload as Record<string,unknown>).confirmation!=="DELETE MY WORKBOOKS")
     return json({ok:false,error:"explicit_confirmation_required"},400);

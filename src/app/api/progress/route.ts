@@ -1,3 +1,4 @@
+import { BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body } from "@/lib/request-body";
 import { isSameWriteOrigin } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { currentIdentity } from "@/lib/session";
@@ -10,17 +11,16 @@ export const dynamic="force-dynamic";
 const json=(data:object,status:number)=>NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(request:NextRequest){
   if(!isSameWriteOrigin(request.headers.get("origin"),request.nextUrl.origin))return json({ok:false,error:"origin_not_allowed"},403);
-  if(!(request.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return json({ok:false,error:"json_required"},415);
+  if(!isJsonMediaType(request.headers.get("content-type")))return json({ok:false,error:"json_required"},415);
   const length=Number(request.headers.get("content-length")||"0");
   if(!Number.isFinite(length) || length>1024)return json({ok:false,error:"request_too_large"},413);
   const identity=await currentIdentity();
   if(!identity)return json({ok:false,error:"sign_in_required"},401);
   let input:unknown;
   try{
-    const raw=await request.text();
-    if(raw.length>1024)return json({ok:false,error:"request_too_large"},413);
+    const raw=await readBoundedUtf8Body(request,1024);
     input=JSON.parse(raw);
-  }catch{return json({ok:false,error:"invalid_json"},400)}
+  }catch(error){if(error instanceof BodyTooLargeError)return json({ok:false,error:"request_too_large"},413);return json({ok:false,error:"invalid_json"},400)}
   if(!input || typeof input!=="object" || Array.isArray(input))return json({ok:false,error:"invalid_payload"},400);
   const {course:slug,lesson:lessonSlug}=input as Record<string,unknown>;
   if(typeof slug!=="string"||typeof lessonSlug!=="string")return json({ok:false,error:"invalid_payload"},400);
