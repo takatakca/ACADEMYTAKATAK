@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readdirSync, readFileSync} from "node:fs";
-import {join} from "node:path";
 import {BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body} from "../src/lib/request-body.ts";
 
 const encoder = new TextEncoder();
@@ -118,4 +117,40 @@ test("all 14 JSON write handlers use bounded streaming; no raw request.text/json
     for (const [,cap] of calls) assert.ok(Number(cap)>0 && Number(cap)<=110000,file);
   }
   assert.equal(count,14);
+});
+
+
+// Exact per-route caps protect against accidentally increasing a route's limit.
+const expectedCaps = {
+  "account/workbooks":[200], "awards":[1024], "exams":[4096],
+  "instructor/awards/revoke":[1500], "instructor/exams":[110000],
+  "instructor/exams/publish":[1024], "instructor/lessons":[35000],
+  "instructor/lessons/publish":[1024], "portfolio":[26000],
+  "portfolio/review":[14000], "portfolio/share":[1024], "progress":[1024],
+  "workbook":[6000,512]
+};
+for (const [route,caps] of Object.entries(expectedCaps)) {
+  test(route+" preserves per-handler byte limits and error mapping", () => {
+    const source = readFileSync(new URL("../src/app/api/"+route+"/route.ts",import.meta.url),"utf8");
+    const actual = [...source.matchAll(/readBoundedUtf8Body\(request,\s*(\d+)\)/g)].map(m=>Number(m[1]));
+    assert.deepEqual(actual,caps);
+    assert.equal((source.match(/instanceof BodyTooLargeError/g)||[]).length,caps.length);
+    assert.doesNotMatch(source,/request\.formData\s*\(/);
+    assert.doesNotMatch(source,/catch\s*\(error\)\s*\{[^}]*return error\(/,
+      "catch variable must not shadow a callable error-response helper");
+  });
+}
+
+test("oversize stream rejection does not await remote cancellation", async () => {
+  const request = new Request("http://localhost",{method:"POST",duplex:"half",
+    body:new ReadableStream({pull(c){c.enqueue(encoder.encode("too much"));},cancel(){return new Promise(()=>{});}},{highWaterMark:0})});
+  await assert.rejects(readBoundedUtf8Body(request,1),BodyTooLargeError);
+  assert.equal(request.body.locked,false);
+});
+
+test("huge declared length rejects before pulling a body", async () => {
+  const x=streaming([encoder.encode("a")],{"content-length":"9".repeat(100)});
+  await assert.rejects(readBoundedUtf8Body(x.request,4),BodyTooLargeError);
+  assert.equal(x.chunksRead(),0);
+  assert.equal(x.wasCancelled(),true);
 });

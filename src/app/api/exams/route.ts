@@ -42,11 +42,12 @@ export async function POST(request:NextRequest){
     if(!questions)return json({ok:false,error:"exam_version_unavailable"},409);
     const grade=gradeExam(questions,answers as number[]);
     const bestPoints=await saveExamAttempt(identity,slug,grade,ticket.source,ticket.version,ticket.nonce);
-    const review=questions.map((q,i)=>({
+    const review=ticket.source === "public_practice" ? questions.map((q,i)=>({
       id:q.id,prompt:q.prompt,correct:q.correctIndex===(answers as number[])[i],
       correctAnswer:q.choices[q.correctIndex],explanation:q.explanation
-    }));
-    return json({ok:true,grade:{...grade,review},bestPoints,attemptLimit:3,passingPercent:80},200);
+    })) : [];
+    // Reviewed answer banks are not distributed to learners; only aggregate grade is returned.
+    return json({ok:true,source:ticket.source,grade:{...grade,review},bestPoints,attemptLimit:3,passingPercent:80},200);
   }catch(e){
     if(e instanceof ExamLimitError)return json({ok:false,error:"exam_attempt_limit"},429);
     if(e instanceof ExamReplayError)return json({ok:false,error:"exam_ticket_already_used"},409);

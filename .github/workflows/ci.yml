@@ -30,7 +30,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - name: Generate dependency evidence (resolved tree)
+        run: |
+          npm sbom --sbom-format cyclonedx > academy-sbom.cdx.json
+          npm audit --json > academy-audit.json || test $? -eq 1
+          node -e 'const a=require("./academy-audit.json"); if(!a.metadata?.vulnerabilities) throw Error("Audit unavailable"); console.log(JSON.stringify(a.metadata.vulnerabilities));'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-dependency-evidence
+          path: |
+            academy-sbom.cdx.json
+            academy-audit.json
+      - run: npm audit --audit-level=high
       - run: npm run test
       - name: Rehearse synthetic PostgreSQL backup and restore
         timeout-minutes: 5
@@ -42,4 +54,28 @@ jobs:
       - run: npm run build
         env:
           SOURCE_COMMIT: ${{ github.sha }}
+      - run: node --import tsx scripts/verify-static-content.mjs
       - run: node scripts/verify-portfolio.mjs
+      - name: Verify non-root container (disposable local runner)
+        timeout-minutes: 12
+        run: |
+          docker build --build-arg SOURCE_COMMIT="${{ github.sha }}" -t academy-ci:local .
+          test "$(docker image inspect --format '{{.Config.User}}' academy-ci:local)" = node
+          id=$(docker run -d -p 127.0.0.1::3000 academy-ci:local)
+          trap 'docker rm -f "$id" >/dev/null' EXIT
+          uid=$(docker exec "$id" id -u)
+          test "$uid" != 0
+          echo "ACADEMY_NONROOT_UID=$uid"
+          port=$(docker port "$id" 3000/tcp | sed -n 's/^127\.0\.0\.1://p')
+          test -n "$port"
+          # Connection refused AND reset are transient until Next reaches its listen socket.
+          body=""
+          for attempt in $(seq 1 45); do
+            if body=$(curl --fail --silent --show-error --max-time 3 "http://127.0.0.1:$port/api/health"); then break; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' "$id")" != true ]; then
+              docker logs --tail 30 "$id"; exit 1
+            fi
+            sleep 1
+          done
+          if [ -z "$body" ]; then docker logs --tail 30 "$id"; exit 1; fi
+          printf '%s' "$body" | node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>{const x=JSON.parse(s);if(x.status!=="running"||x.commit!==process.env.GITHUB_SHA)process.exit(1);console.log("ACADEMY_CONTAINER_HEALTH_PASS commit="+x.commit)})'

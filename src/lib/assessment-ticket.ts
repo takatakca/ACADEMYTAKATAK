@@ -32,7 +32,7 @@ function validTicket(x:unknown):x is AssessmentTicket {
  return typeof d.sub==="string"&&d.sub.length>0&&d.sub.length<=150&&
  typeof d.course==="string"&&/^[a-z0-9-]{2,100}$/.test(d.course)&&
  Number.isInteger(d.version)&&(d.version as number)>=0&&(d.version as number)<=2147483647 &&
- (d.source==="public_practice"||d.source==="private_reviewed") &&
+ ((d.source==="public_practice"&&d.version===0)||(d.source==="private_reviewed"&&(d.version as number)>0)) &&
  Array.isArray(d.questionIds)&&d.questionIds.length===5&&
  d.questionIds.every(x=>typeof x==="string"&&/^[A-Za-z0-9_-]{1,45}$/.test(x))&&
  new Set(d.questionIds).size===5&&Number.isInteger(d.expiresAt)&&

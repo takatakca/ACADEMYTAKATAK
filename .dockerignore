@@ -5,3 +5,5 @@ node_modules
 coverage
 README.md
 WORKLOG.md
+academy-sbom.cdx.json
+academy-audit.json

@@ -35,7 +35,7 @@ export default async function LessonPage({params}:Props){
   return <div className="container inner-page">
     <div className="breadcrumbs"><Link href="/">Academies</Link><span>/</span><Link href={"/courses/"+slug}>{course.title}</Link><span>/</span><span>Lesson {position+1}</span></div>
     <div className="reader-grid"><aside className="reader-sidebar"><h3>Course outline</h3><Link className="reader-course" href={"/courses/"+slug}>← {course.title}</Link>
-      <div className="reader-nav">{course.lessons.map((item,i)=><Link key={item.slug} href={"/courses/"+slug+"/"+item.slug} className={item.slug===entry.slug?"reader-nav-item current":"reader-nav-item"}>
+      <div className="reader-nav">{course.lessons.map((item,i)=><Link key={item.slug} aria-current={item.slug===entry.slug?"page":undefined} href={"/courses/"+slug+"/"+item.slug} className={item.slug===entry.slug?"reader-nav-item current":"reader-nav-item"}>
         <span>{i+1}.</span><span>{item.title}</span>{!canReadLesson(course,item,identity)&&<span aria-label="Locked">🔒</span>}
       </Link>)}</div></aside>
     <article className="reader-content">

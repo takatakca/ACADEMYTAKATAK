@@ -43,7 +43,7 @@ export async function POST(request:NextRequest){
   const scores=new Map(attempts.map(x=>[x.courseSlug,x]));
   if(!eligibleForProgramAward(program,courses,progress,scores))
     return json({ok:false,error:"program_not_complete"},403);
-  const points=paths.reduce((sum,path)=>sum+(scores.get(path.slug)?.bestPoints||0),0);
+  const points=paths.reduce((sum,path)=>sum+(scores.get(path.slug)?.masteryBestPoints||0),0);
   const award=await issueProgramAward(identity,program.slug,program.courseSlugs,points);
   return json({ok:award.status==="active",award},award.status==="active"?200:409);
  }catch{return json({ok:false,error:"storage_unavailable"},503);}
