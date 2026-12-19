@@ -169,3 +169,8 @@ Public 23:39:12–23:39:19 EST: three endpoints 200, commit absent, 35/44 guest 
 
 Additional residuals: review score/boolean consistency for historical/imported exam rows before accepting mastery policy; resource inventory and production backup outstanding. Maintain separate date-stamped approved educational/content-distribution decision and staff scope. Re-read final CI, then match deployed SHA, actual SSO, PostgreSQL backup/restore and release approval before LIVE certification.
 
+
+
+## 2026-12-19 • Recovery qualification
+
+Rehearsed four logical restores and 28 application stages. Offline verifier extended, 98 tests passed. Production certification remains blocked. [Results and next steps](docs/RECOVERY_QUALIFICATION_2026-12-19.md).

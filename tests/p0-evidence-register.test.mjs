@@ -19,9 +19,12 @@ function fixture() {
       coolify:{...base('COOLIFY',10),existing_resource_unique:true,domain:'academy.takatak.ca',
         repository:'takatakca/ACADEMYTAKATAK',resource_ref:ref('RESOURCE'),deployment_ref:ref('OLD-DEPLOY'),
         container_ref:ref('OLD-CONTAINER'),running_git_sha:old,running_image_digest:digest('c'),
-        running_image_provenance_verified:true,proxy_mapping_verified:true,rollback_git_sha:old,
-        rollback_image_digest:digest('c'),rollback_schema_compatible:true},
+        running_image_provenance_verified:true,proxy_mapping_verified:true,rollback_git_sha:sha('9'),
+        rollback_image_available:true,rollback_test_ref:ref('ROLLBACK-DRILL'),
+        rollback_image_digest:digest('9'),rollback_schema_compatible:true},
       postgres:{...base('DB',15),approval_ref:ref('DB-APPROVAL'),evidence_type:'production_backup_isolated_restore',
+        application_binding_verified:true,independent_copy_verified:true,
+        recoverable_at:at(0),loss_reference_at:at(9),retrieval_started_at:at(1),validation_completed_at:at(11),
         source_db_ref:ref('PROD-DB'),target_db_ref:ref('RESTORE-DB'),target_isolated_empty_preflight:true,
         backup_artifact_ref:ref('BACKUP'),backup_digest:digest('d'),retrieved_digest:digest('d'),
         encrypted:true,retention_verified:true,trusted_archive:true,backup_completed_at:at(1),
@@ -108,6 +111,8 @@ function independentFixture(){
     main_sha:f.source.main_sha,main_tree_sha:f.source.main_tree_sha,candidate_sha:f.source.candidate_sha,
     candidate_tree_sha:f.source.candidate_tree_sha,v1_main_sha:f.source.v1_main_sha,
     main_push_ci:{...f.source.main_ci,workflow:'Academy CI',completed_at_utc:at(18)},
+    rollback_sha:f.receipts.coolify.rollback_git_sha,rollback_image_digest:f.receipts.coolify.rollback_image_digest,
+    source_db_ref:f.receipts.postgres.source_db_ref,backup_digest:f.receipts.postgres.backup_digest,
     running_v1_sha:f.receipts.v1.v1_deployed_sha,running_academy_sha:f.receipts.publication.deployed_git_sha,
     running_image_digest:f.receipts.publication.running_image_digest,v1_paid_issuer_qualified:true,
     public_probe:{origin_confirmed:true,tls_verified:true,health_http:200,ready_http:200,
@@ -164,3 +169,25 @@ test('malformed independent context CLI fails without leaking input',()=>{
     assert.equal(r.status,3);assert.ok(!r.stderr.includes('PRIVATE_CONTEXT_CONTENT'));
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
+deny('same running SHA cannot rescue the active service','P0-1','rollback_identity_compatibility',f=>f.receipts.coolify.rollback_git_sha=sha('c'));
+deny('same digest with a different tag','P0-1','rollback_identity_compatibility',f=>f.receipts.coolify.rollback_image_digest=digest('c'));
+deny('missing tested rollback reference','P0-1','rollback_identity_compatibility',f=>delete f.receipts.coolify.rollback_test_ref);
+deny('unverified local image availability','P0-1','rollback_identity_compatibility',f=>f.receipts.coolify.rollback_image_available=false);
+deny('unknown recovery point','P0-2','rpo_within_approved_target',f=>delete f.receipts.postgres.recoverable_at);
+deny('earlier data than declared RPO','P0-2','rpo_within_approved_target',f=>f.receipts.postgres.rpo_actual_minutes=0);
+deny('future data point','P0-2','rpo_within_approved_target',f=>f.receipts.postgres.recoverable_at=at(3));
+deny('RPO rounds up a partial minute','P0-2','rpo_within_approved_target',f=>f.receipts.postgres.loss_reference_at=at(9).replace('00.000Z','00.001Z'));
+deny('omitted retrieval time','P0-2','rto_within_approved_target',f=>delete f.receipts.postgres.retrieval_started_at);
+deny('retrieval after restore began','P0-2','rto_within_approved_target',f=>f.receipts.postgres.retrieval_started_at=at(4));
+deny('missing smoke completion','P0-2','rto_within_approved_target',f=>delete f.receipts.postgres.validation_completed_at);
+deny('validation before restore','P0-2','rto_within_approved_target',f=>f.receipts.postgres.validation_completed_at=at(6));
+deny('RTO excludes final verification','P0-2','rto_within_approved_target',f=>f.receipts.postgres.rto_actual_minutes=6);
+deny('archive storage not independent','P0-2','backup_security_retention',f=>f.receipts.postgres.independent_copy_verified=false);
+deny('no binding to Academy','P0-2','distinct_isolated_target',f=>f.receipts.postgres.application_binding_verified=false);
+denyContext('independent rollback SHA absent','P0-1','independent_rollback_identity',(f,c)=>delete c.rollback_sha);
+denyContext('independent rollback digest drift','P0-1','independent_rollback_identity',(f,c)=>c.rollback_image_digest=digest('d'));
+denyContext('rollback same as observed deployed release','P0-1','independent_rollback_identity',(f,c)=>c.running_academy_sha=c.rollback_sha);
+denyContext('rollback same image as deployed release','P0-1','independent_rollback_identity',(f,c)=>c.running_image_digest=c.rollback_image_digest);
+denyContext('rollback missing invalidates publication','P0-4','prerequisite_P0-1',(f,c)=>delete c.rollback_sha);
+denyContext('different source DB observed','P0-2','independent_backup_identity',(f,c)=>c.source_db_ref=ref('OTHER'));
+denyContext('observed artifact digest changed','P0-2','independent_backup_identity',(f,c)=>c.backup_digest=digest('b'));

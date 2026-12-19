@@ -12,6 +12,7 @@ const utc = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\
   Number.isFinite(Date.parse(v)) && new Date(v).toISOString() === v;
 const yes = v => v === true;
 const before = (a,b) => utc(a) && utc(b) && Date.parse(a) <= Date.parse(b);
+const minutes = (a,b) => Math.ceil((Date.parse(b)-Date.parse(a))/60000);
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 export function verifyEvidence(input) {
@@ -36,19 +37,25 @@ export function verifyEvidence(input) {
   check('P0-1', gitSha(a.running_git_sha) && digest(a.running_image_digest), 'running_sha_and_digest');
   check('P0-1', yes(a.running_image_provenance_verified), 'running_image_provenance');
   check('P0-1', yes(a.proxy_mapping_verified), 'proxy_mapping');
-  check('P0-1', gitSha(a.rollback_git_sha) && digest(a.rollback_image_digest) && yes(a.rollback_schema_compatible), 'rollback_identity_compatibility');
+  check('P0-1', gitSha(a.rollback_git_sha) && digest(a.rollback_image_digest) &&
+    a.running_git_sha !== a.rollback_git_sha && a.running_image_digest !== a.rollback_image_digest &&
+    ref(a.rollback_test_ref) && yes(a.rollback_image_available) && yes(a.rollback_schema_compatible), 'rollback_identity_compatibility');
 
   receipt('P0-2',b);
   check('P0-2', ref(b.approval_ref), 'restore_approval');
   check('P0-2', b.evidence_type === 'production_backup_isolated_restore', 'actual_production_backup_not_synthetic');
-  check('P0-2', ref(b.source_db_ref) && ref(b.target_db_ref) && b.source_db_ref !== b.target_db_ref && yes(b.target_isolated_empty_preflight), 'distinct_isolated_target');
+  check('P0-2', ref(b.source_db_ref) && ref(b.target_db_ref) && b.source_db_ref !== b.target_db_ref && yes(b.target_isolated_empty_preflight) && yes(b.application_binding_verified), 'distinct_isolated_target');
   check('P0-2', ref(b.backup_artifact_ref) && digest(b.backup_digest) && b.backup_digest === b.retrieved_digest, 'backup_checksum_match');
-  check('P0-2', yes(b.encrypted) && yes(b.retention_verified) && yes(b.trusted_archive), 'backup_security_retention');
+  check('P0-2', yes(b.encrypted) && yes(b.retention_verified) && yes(b.trusted_archive) && yes(b.independent_copy_verified), 'backup_security_retention');
   check('P0-2', utc(b.backup_completed_at) && before(b.backup_completed_at,b.restore_started_at) &&
     before(b.restore_started_at,b.restore_completed_at) && before(b.restore_completed_at,b.observed_at), 'backup_restore_chronology');
-  check('P0-2', positive(b.rpo_target_minutes) && nonnegative(b.rpo_actual_minutes) && b.rpo_actual_minutes <= b.rpo_target_minutes, 'rpo_within_approved_target');
+  check('P0-2', positive(b.rpo_target_minutes) && nonnegative(b.rpo_actual_minutes) && b.rpo_actual_minutes <= b.rpo_target_minutes &&
+    before(b.recoverable_at,b.backup_completed_at) && before(b.recoverable_at,b.loss_reference_at) &&
+    before(b.loss_reference_at,b.observed_at) && b.rpo_actual_minutes === minutes(b.recoverable_at,b.loss_reference_at), 'rpo_within_approved_target');
   check('P0-2', positive(b.rto_target_minutes) && nonnegative(b.rto_actual_minutes) && b.rto_actual_minutes <= b.rto_target_minutes &&
-    utc(b.restore_started_at) && utc(b.restore_completed_at) && b.rto_actual_minutes >= Math.ceil((Date.parse(b.restore_completed_at)-Date.parse(b.restore_started_at))/60000), 'rto_within_approved_target');
+    before(b.backup_completed_at,b.retrieval_started_at) && before(b.retrieval_started_at,b.restore_started_at) &&
+    before(b.restore_completed_at,b.validation_completed_at) && before(b.validation_completed_at,b.observed_at) &&
+    b.rto_actual_minutes >= minutes(b.retrieval_started_at,b.validation_completed_at), 'rto_within_approved_target');
   check('P0-2', yes(b.same_snapshot_integrity_verified) && yes(b.schema_constraints_indexes_verified) &&
     yes(b.acl_ownership_verified) && yes(b.application_smoke_verified), 'integrity_schema_acl_smoke');
   check('P0-2', yes(b.no_production_mutation_or_external_egress), 'isolated_no_prod_mutation');
@@ -125,6 +132,15 @@ export function verifyAgainstObservation(input, context) {
   global(matches(source.v1_main_sha,c.v1_main_sha), 'independent_v1_main_sha_drift');
   const keys = ['coolify','postgres','v1','publication'];
   for (let i=0;i<all.length;i++) check(all[i],fresh(receipt[keys[i]]?.observed_at),'receipt_future_or_invalid_time');
+  // A pre-release receipt may precede deployment. Compare the fallback with both observations.
+  const rollback = receipt.coolify ?? {}, database = receipt.postgres ?? {};
+  check('P0-1', matches(rollback.rollback_git_sha,c.rollback_sha) &&
+    digest(c.rollback_image_digest) && rollback.rollback_image_digest === c.rollback_image_digest &&
+    gitSha(c.running_academy_sha) && c.running_academy_sha !== c.rollback_sha &&
+    digest(c.running_image_digest) && c.running_image_digest !== c.rollback_image_digest,
+    'independent_rollback_identity');
+  check('P0-2', ref(c.source_db_ref) && c.source_db_ref === database.source_db_ref &&
+    digest(c.backup_digest) && c.backup_digest === database.backup_digest, 'independent_backup_identity');
   const ci = c.main_push_ci ?? {}, recorded = source.main_ci ?? {};
   check('P0-4', ci.workflow === 'Academy CI' && ci.event === 'push' && ci.branch === 'main' &&
     matches(ci.head_sha,c.main_sha) && matches(ci.head_sha,recorded.head_sha) &&
