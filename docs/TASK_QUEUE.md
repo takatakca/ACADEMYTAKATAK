@@ -163,3 +163,17 @@ Vérifier la cible protégée et le domaine avec Matt. Après le PLAN et l’app
 ## 12 décembre 2026 — Vérification avant PLAN
 
 [ ] Matt vérifie le domaine et la cible, examine la PR nº 8 et statue sur la fusion. Après CI push réussie sur le dernier main, suivre la fiche de décision de COOLIFY_FIRST_DEPLOYMENT.md. Le PLAN réel, l’accord APPLY, les preuves PostgreSQL, SSO et de livraison restent à consigner.
+
+
+## 2026-12-15 — successor release assurance
+- [x] Re-establish repository/PR baseline and repeat credential-free Academy endpoints.
+- [x] Add candidate exchange response/redirect/cookie validation and seven focused synthetic tests.
+- [ ] Obtain exact-head Academy CI and verify the real V1 response contract in an authorized isolated rehearsal; do not send codes or service tokens into chat/logs.
+- [ ] Reconcile existing Academy resource and database with protected Coolify inventory; do not create duplicates.
+- [ ] Review curriculum distribution and assessment assurance, reproducible dependency installation, Docker runtime privileges and branch/release protection before commercialization.
+- [ ] Preserve separate explicit release approvals for restoration/migrations, V1 entitlement lifecycle, portfolio sharing and commercial activation.
+
+## 2026-12-15 — recovery follow-up
+- [x] Author synthetic four-profile recovery rehearsal wired to CI on the candidate; validate shell syntax and refusal paths locally.
+- [ ] Confirm exact-head CI including four profile receipts and full application tests.
+- [ ] Authorized operator: prove real private backup, restore on segregated instance, roles/grants, migration profile, RPO/RTO and cleanup; no production access implied by synthetic CI.

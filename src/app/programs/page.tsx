@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { programs,getProgramCourses } from "@/lib/programs";
-export const metadata={title:"Learning Programs | TAKATAK Academy",description:"Explore structured multi-course learning paths across the GROUPE TAKATAK ecosystem."};
+export const metadata={title:"Learning Programs",description:"Explore structured multi-course learning paths across the GROUPE TAKATAK ecosystem."};
 export default function Programs(){
  return <div className="container inner-page">
    <div className="centered-heading"><span className="eyebrow">TAKATAK UNIVERSITY · PROGRAM DIRECTORY</span>

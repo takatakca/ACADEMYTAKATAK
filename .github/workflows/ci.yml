@@ -32,6 +32,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run test
+      - name: Rehearse synthetic PostgreSQL backup and restore
+        timeout-minutes: 5
+        env:
+          RESTORE_CI_CONTAINER_ID: ${{ job.services.postgres.id }}
+        run: bash scripts/verify-db-restore.sh
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
