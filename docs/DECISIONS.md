@@ -135,3 +135,8 @@ TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
 ## 2026-12-19 • Assessment recovery qualification
 
 Use both pre- and post-snapshot consumption controls. A healthy service can still issue superseded exams. Sequence gaps alone do not establish additional attempts. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery reconciliation
+
+A matching reference alone cannot authorize reopening. Keep attempt identity separate from sequence drift. Never replace a missing reference with the target. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).

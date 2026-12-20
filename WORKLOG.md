@@ -145,3 +145,8 @@ TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
 ## 2026-12-19 • Assessment recovery qualification
 
 Seven synthetic restores, 229 HTTP observations and 12 React submissions. Restoring old decisions reactivated retired assessment issuance, lost attempts and restored withdrawn sharing on an unchanged generation. Simulated provider consumption remained independent. [Signed evidence](docs/ASSESSMENT_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery reconciliation
+
+Built a read-only synthetic comparison command. All five single-table regressions detected. Local suite 149/149 and 26 verifier checks as expected. [Signed evidence](docs/RECOVERY_RECONCILIATION_2026-12-19.md).

@@ -182,3 +182,8 @@ TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
 ## 2026-12-19 • Assessment recovery qualification
 
 Verify publication, attempt, sharing and V1 decisions before opening a recovered copy. Hold every reader at the network boundary. Candidate-only controls do not protect older versions. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery reconciliation
+
+No deployment. VPS1 listed only the running 5d68ebad image. Public commit absent, final panel GET 503. Confirm a distinct rollback digest and actual database binding. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
