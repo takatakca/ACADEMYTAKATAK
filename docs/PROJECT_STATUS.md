@@ -218,3 +218,8 @@ Synthetic journal qualified. Live guest matrix 35/44. Independent production cus
 ## 2026-12-19 • Collector crash recovery
 
 Collector crash qualification passed in isolation. Two clean restores matched. Public checks 35/44. Real recovery remains NO-GO. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+Witness and confirmation crash cases passed locally. Real recovery remains NO-GO. Public matrix 35/44. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).

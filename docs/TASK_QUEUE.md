@@ -244,3 +244,8 @@ Qualify crash recovery across commit, receipt, flush and checkpoint boundaries. 
 ## 2026-12-19 • Collector crash recovery
 
 Test loss of witness receipts, restart of the checkpoint writer and an older witness restored against current or equally stale peers. Confirm separate custody. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+Qualify loss of the in-memory supervisor and separately retained cutoff. Test interruption before and after publication, independent custody and stale authority recovery. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).

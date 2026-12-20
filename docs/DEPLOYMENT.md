@@ -197,3 +197,8 @@ No release. Journal checks run in the isolated harness only. The panel showed a 
 ## 2026-12-19 • Collector crash recovery
 
 Lab-only fixtures. No operational installation. Both panel checks timed out with 503. No fresh image identity, served SHA or distinct fallback proof. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+No operational change. The refreshed panel showed only running tag 5d68ebad and no retention. Public SHA remains absent. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).

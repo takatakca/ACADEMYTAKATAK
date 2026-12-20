@@ -160,3 +160,8 @@ Recorded 24 synthetic receipts. All 27 journal checks met expectations. The repo
 ## 2026-12-19 • Collector crash recovery
 
 Eight process interruptions, 24 effects for 24 decisions, zero duplicates or omissions observed. All 198 tests passed locally. [Signed evidence](docs/COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+Nine process interruptions. All 24 decisions applied exactly once in this run. Local PostgreSQL suite 228/228. The held reader denied 192/192 protected requests. [Signed evidence](docs/WITNESS_RECOVERY_2026-12-19.md).

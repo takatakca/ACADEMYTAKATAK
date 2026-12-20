@@ -250,3 +250,8 @@ Resume with a separate synthetic collector and crash-window tests. The observed 
 ## 2026-12-19 • Collector crash recovery
 
 Next qualify failure of the observer and checkpoint writer. Preserve the current cutoff separately from both the source and the witness. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+Resume with supervisor loss before response capture and independent cutoff publication. A separate fourth cluster caught the common rollback, but all clusters still shared a host. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
