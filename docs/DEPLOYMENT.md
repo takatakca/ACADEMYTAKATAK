@@ -210,3 +210,7 @@ Public checks 12/12 HTTP 200. No public SHA, only running tag 5d68ebad visible i
 ## 2026-12-19 • Concurrent recovery and fencing
 
 No operational change. Coolify showed running tag 5d68ebad and disabled retention. No served commit or distinct fallback verified. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+No deployment. Both public hosts answered 200 on all three endpoints in both samples. No public commit or distinct rollback digest verified. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).

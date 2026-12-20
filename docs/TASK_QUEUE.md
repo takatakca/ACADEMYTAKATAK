@@ -257,3 +257,7 @@ Test expiring supervisor leases and a commit crossing the cutoff. Prove fresh of
 ## 2026-12-19 • Concurrent recovery and fencing
 
 Exercise a partitioned authority, competing leaders and a reused epoch after restore. Preserve the freeze and require off-host evidence before any release decision. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+Qualify independent generation custody and quorum with a missing or stale registry and a returning former majority. Keep every reader held during uncertainty. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).

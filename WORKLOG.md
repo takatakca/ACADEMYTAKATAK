@@ -173,3 +173,7 @@ Three supervisor failures and four fresh PostgreSQL clusters. Recovery matched 2
 ## 2026-12-19 • Concurrent recovery and fencing
 
 Two concurrent supervisors, expiry during publication, and one late HTTP erasure tested. All 26 synthetic decisions reconciled once. Local suite 289/289. [Signed evidence](docs/RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+Tested two authorities with identical local lease numbers, delayed requests, a restored registry and lost replies. Require independent generation evidence before publication. [Signed evidence](docs/AUTHORITY_FAILOVER_2026-12-19.md).

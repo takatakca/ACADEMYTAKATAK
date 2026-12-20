@@ -163,3 +163,7 @@ Reserve the next expected position before dispatch. Require independent proof of
 ## 2026-12-19 • Concurrent recovery and fencing
 
 Require a drained writer barrier and a current independent reference. Fence by database principal and epoch. Recheck expiry at commit after blocking writes. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+Bind the generation to the authorized role, cluster, local epoch, frozen position and ordered decision digest. An old database must not confer current authority. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).

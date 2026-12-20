@@ -263,3 +263,7 @@ Next, fence concurrent supervisors and late writes. Require a fresh independent 
 ## 2026-12-19 • Concurrent recovery and fencing
 
 Next test authority failover and stale leases across independent hosts. Reject a rolled-back authority even if local epoch numbers repeat. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+Next test loss of the registry and outside generation record together. Require separate custodians, quorum and continued refusal with no current proof. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).
