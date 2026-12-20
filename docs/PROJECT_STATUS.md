@@ -227,3 +227,7 @@ Witness and confirmation crash cases passed locally. Real recovery remains NO-GO
 ## 2026-12-19 • Supervisor loss and cold recovery
 
 Synthetic supervisor recovery passed with 21 new refusals and 126 protected HTTP denials. Same-host custody only. Public guest checks 35/44. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+Two-supervisor PostgreSQL drill passed with 17 blocked comparisons and 102 protected HTTP denials. Production recovery remains NO-GO. Guest checks 35/44. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).

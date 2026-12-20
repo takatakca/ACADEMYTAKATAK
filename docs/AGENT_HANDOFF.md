@@ -259,3 +259,7 @@ Resume with supervisor loss before response capture and independent cutoff publi
 ## 2026-12-19 • Supervisor loss and cold recovery
 
 Next, fence concurrent supervisors and late writes. Require a fresh independent reference even when all local stores match. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+Next test authority failover and stale leases across independent hosts. Reject a rolled-back authority even if local epoch numbers repeat. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).

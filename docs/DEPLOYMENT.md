@@ -206,3 +206,7 @@ No operational change. The refreshed panel showed only running tag 5d68ebad and 
 ## 2026-12-19 • Supervisor loss and cold recovery
 
 Public checks 12/12 HTTP 200. No public SHA, only running tag 5d68ebad visible in inventory. Production restoration and release remain NO-GO. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+No operational change. Coolify showed running tag 5d68ebad and disabled retention. No served commit or distinct fallback verified. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).

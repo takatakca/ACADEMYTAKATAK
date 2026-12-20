@@ -169,3 +169,7 @@ Nine process interruptions. All 24 decisions applied exactly once in this run. L
 ## 2026-12-19 • Supervisor loss and cold recovery
 
 Three supervisor failures and four fresh PostgreSQL clusters. Recovery matched 25 decisions and retry added zero effects. Local suite 264/264. [Signed evidence](docs/SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+Two concurrent supervisors, expiry during publication, and one late HTTP erasure tested. All 26 synthetic decisions reconciled once. Local suite 289/289. [Signed evidence](docs/RECOVERY_FENCING_2026-12-19.md).

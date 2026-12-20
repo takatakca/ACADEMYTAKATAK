@@ -159,3 +159,7 @@ Require both an authentic reference and the current independent position. Keep r
 ## 2026-12-19 • Supervisor loss and cold recovery
 
 Reserve the next expected position before dispatch. Require independent proof of commit and durable publication. A pending request alone cannot prove success. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+Require a drained writer barrier and a current independent reference. Fence by database principal and epoch. Recheck expiry at commit after blocking writes. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).

@@ -253,3 +253,7 @@ Qualify loss of the in-memory supervisor and separately retained cutoff. Test in
 ## 2026-12-19 • Supervisor loss and cold recovery
 
 Test expiring supervisor leases and a commit crossing the cutoff. Prove fresh off-host evidence and sustained refusal if that evidence is unavailable. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+Exercise a partitioned authority, competing leaders and a reused epoch after restore. Preserve the freeze and require off-host evidence before any release decision. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
