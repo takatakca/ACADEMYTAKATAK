@@ -165,3 +165,7 @@ Eight process interruptions, 24 effects for 24 decisions, zero duplicates or omi
 ## 2026-12-19 • Witness recovery
 
 Nine process interruptions. All 24 decisions applied exactly once in this run. Local PostgreSQL suite 228/228. The held reader denied 192/192 protected requests. [Signed evidence](docs/WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Three supervisor failures and four fresh PostgreSQL clusters. Recovery matched 25 decisions and retry added zero effects. Local suite 264/264. [Signed evidence](docs/SUPERVISOR_RECOVERY_2026-12-19.md).

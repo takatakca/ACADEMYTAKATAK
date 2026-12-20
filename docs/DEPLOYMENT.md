@@ -202,3 +202,7 @@ Lab-only fixtures. No operational installation. Both panel checks timed out with
 ## 2026-12-19 • Witness recovery
 
 No operational change. The refreshed panel showed only running tag 5d68ebad and no retention. Public SHA remains absent. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Public checks 12/12 HTTP 200. No public SHA, only running tag 5d68ebad visible in inventory. Production restoration and release remain NO-GO. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).

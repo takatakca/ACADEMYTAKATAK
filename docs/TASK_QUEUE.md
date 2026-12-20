@@ -249,3 +249,7 @@ Test loss of witness receipts, restart of the checkpoint writer and an older wit
 ## 2026-12-19 • Witness recovery
 
 Qualify loss of the in-memory supervisor and separately retained cutoff. Test interruption before and after publication, independent custody and stale authority recovery. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Test expiring supervisor leases and a commit crossing the cutoff. Prove fresh off-host evidence and sustained refusal if that evidence is unavailable. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).

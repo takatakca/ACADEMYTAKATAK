@@ -223,3 +223,7 @@ Collector crash qualification passed in isolation. Two clean restores matched. P
 ## 2026-12-19 • Witness recovery
 
 Witness and confirmation crash cases passed locally. Real recovery remains NO-GO. Public matrix 35/44. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Synthetic supervisor recovery passed with 21 new refusals and 126 protected HTTP denials. Same-host custody only. Public guest checks 35/44. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).

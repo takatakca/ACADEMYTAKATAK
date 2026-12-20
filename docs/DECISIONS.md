@@ -155,3 +155,7 @@ Keep receipts and applied effects atomic. Detect independent witness disagreemen
 ## 2026-12-19 • Witness recovery
 
 Require both an authentic reference and the current independent position. Keep readers held during receipt gaps or unconfirmed repair. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Reserve the next expected position before dispatch. Require independent proof of commit and durable publication. A pending request alone cannot prove success. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).

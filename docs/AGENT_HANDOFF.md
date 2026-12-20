@@ -255,3 +255,7 @@ Next qualify failure of the observer and checkpoint writer. Preserve the current
 ## 2026-12-19 • Witness recovery
 
 Resume with supervisor loss before response capture and independent cutoff publication. A separate fourth cluster caught the common rollback, but all clusters still shared a host. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Next, fence concurrent supervisors and late writes. Require a fresh independent reference even when all local stores match. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
