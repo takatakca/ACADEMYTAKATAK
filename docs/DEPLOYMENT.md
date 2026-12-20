@@ -187,3 +187,8 @@ Verify publication, attempt, sharing and V1 decisions before opening a recovered
 ## 2026-12-19 • Recovery reconciliation
 
 No deployment. VPS1 listed only the running 5d68ebad image. Public commit absent, final panel GET 503. Confirm a distinct rollback digest and actual database binding. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+No release. Journal checks run in the isolated harness only. The panel showed a single running VPS1 tag 5d68ebad and disabled retention. No served commit. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).

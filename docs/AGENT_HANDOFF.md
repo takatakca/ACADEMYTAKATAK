@@ -240,3 +240,8 @@ Keep ingress closed during restoration. Verify V1 rights independently and compa
 ## 2026-12-19 • Recovery reconciliation
 
 Resume with an independent synthetic journal and missing-interval tests. Preserve the frozen reference and keep every restored reader isolated. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+Resume with a separate synthetic collector and crash-window tests. The observed receipts and external cutoff currently share one lab controller. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).

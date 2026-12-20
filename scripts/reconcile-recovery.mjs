@@ -75,7 +75,7 @@ export function differences(expected, actual) {
   return reasons;
 }
 
-async function scan(role, port, database, run, password) {
+export async function scan(role, port, database, run, password) {
   requireValid(Number.isInteger(port) && port >= 1024 && port <= 65535 &&
     typeof database === "string" && /^[a-z][a-z_0-9]{0,50}$/.test(database) && /^[0-9a-f]{32}$/.test(run) && password);
   const db = new pg.Client({

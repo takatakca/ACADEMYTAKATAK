@@ -234,3 +234,8 @@ Require complete independent assessment and consent history, aggregate-only feed
 ## 2026-12-19 • Recovery reconciliation
 
 Prove cutoff completeness independently, including two equal stale copies. Require approved real restore evidence and V1 checks before any release. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+Qualify crash recovery across commit, receipt, flush and checkpoint boundaries. Test restart, deduplication and independent custody before any operational integration. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).

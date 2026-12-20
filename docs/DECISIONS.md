@@ -140,3 +140,8 @@ Use both pre- and post-snapshot consumption controls. A healthy service can stil
 ## 2026-12-19 • Recovery reconciliation
 
 A matching reference alone cannot authorize reopening. Keep attempt identity separate from sequence drift. Never replace a missing reference with the target. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+Require an independent current cutoff. Two identical stale copies and an internally consistent obsolete evidence package were each rejected. A synthetic match keeps the hold active. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).

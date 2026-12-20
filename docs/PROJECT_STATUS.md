@@ -208,3 +208,8 @@ Six production endpoints returned 200 twice without a commit. Coolify was unavai
 ## 2026-12-19 • Recovery reconciliation
 
 Synthetic qualification passed. Four old copies blocked, four current copies matched. Public guest checks 35/44. Production recovery remains NO-GO. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+Synthetic journal qualified. Live guest matrix 35/44. Independent production custody, fallback digest and authorized restore evidence remain open. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).

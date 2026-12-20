@@ -150,3 +150,8 @@ Seven synthetic restores, 229 HTTP observations and 12 React submissions. Restor
 ## 2026-12-19 • Recovery reconciliation
 
 Built a read-only synthetic comparison command. All five single-table regressions detected. Local suite 149/149 and 26 verifier checks as expected. [Signed evidence](docs/RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+Recorded 24 synthetic receipts. All 27 journal checks met expectations. The repository passed 174/174 and the held candidate denied 28/28 protected requests. [Signed evidence](docs/RECOVERY_JOURNAL_2026-12-19.md).
