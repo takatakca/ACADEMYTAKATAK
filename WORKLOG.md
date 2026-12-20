@@ -140,3 +140,8 @@ Exercised the 25-lesson program, issuance, revocation and two isolated restores.
 Completed the synthetic single and bulk erasure journey, independent publication and project review. All three readers showed stale data before reconciliation. Reference preserved. [Evidence](docs/LEARNING_RECOVERY_2026-12-19.md).
 
 TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Seven synthetic restores, 229 HTTP observations and 12 React submissions. Restoring old decisions reactivated retired assessment issuance, lost attempts and restored withdrawn sharing on an unchanged generation. Simulated provider consumption remained independent. [Signed evidence](docs/ASSESSMENT_RECOVERY_2026-12-19.md).

@@ -230,3 +230,8 @@ Keep ingress closed until every revocation and sharing permission has been recon
 Resume with the independent decision history, database binding, restore authorization and distinct fallback image. Do not start the exited resource or provision a duplicate. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
 
 TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Keep ingress closed during restoration. Verify V1 rights independently and compare persisted attempts with authoritative history. The source comparison is local only. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).

@@ -224,3 +224,8 @@ Obtain independently retained award decisions and qualify each approved rollback
 Verify retained erasures and instructor decisions across the recovery interval. Investigate 14 December UTC and independently attest an isolated restore. Confirm 44 guest checks on the approved version. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
 
 TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Require complete independent assessment and consent history, aggregate-only feedback on every reader and a policy for unexpired tickets after retirement. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).

@@ -177,3 +177,8 @@ Set ACADEMY_AWARD_RECOVERY_HOLD=true before first start of an isolated recovery 
 Before first start of an isolated restore, set ACADEMY_LEARNING_RECOVERY_HOLD=true. An absent setting allows normal traffic. Keep external isolation in place for every version, including older readers that ignore the hold. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
 
 TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Verify publication, attempt, sharing and V1 decisions before opening a recovered copy. Hold every reader at the network boundary. Candidate-only controls do not protect older versions. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).

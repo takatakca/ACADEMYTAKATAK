@@ -130,3 +130,8 @@ Preserve inconsistent attempts for audit and retry limits. Exclude them from cre
 Distinguish active workbook removal from retention in older copies. Block normal access on a held recovery process and hide the editor when reading the saved answer fails. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
 
 TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Use both pre- and post-snapshot consumption controls. A healthy service can still issue superseded exams. Sequence gaps alone do not establish additional attempts. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).
