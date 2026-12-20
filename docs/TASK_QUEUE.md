@@ -239,3 +239,8 @@ Prove cutoff completeness independently, including two equal stale copies. Requi
 ## 2026-12-19 • Recovery event journal
 
 Qualify crash recovery across commit, receipt, flush and checkpoint boundaries. Test restart, deduplication and independent custody before any operational integration. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Test loss of witness receipts, restart of the checkpoint writer and an older witness restored against current or equally stale peers. Confirm separate custody. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).

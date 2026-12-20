@@ -145,3 +145,8 @@ A matching reference alone cannot authorize reopening. Keep attempt identity sep
 ## 2026-12-19 • Recovery event journal
 
 Require an independent current cutoff. Two identical stale copies and an internally consistent obsolete evidence package were each rejected. A synthetic match keeps the hold active. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Keep receipts and applied effects atomic. Detect independent witness disagreements even after acknowledgement. All results retain the recovery hold. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).

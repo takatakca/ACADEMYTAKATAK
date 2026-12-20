@@ -245,3 +245,8 @@ Resume with an independent synthetic journal and missing-interval tests. Preserv
 ## 2026-12-19 • Recovery event journal
 
 Resume with a separate synthetic collector and crash-window tests. The observed receipts and external cutoff currently share one lab controller. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Next qualify failure of the observer and checkpoint writer. Preserve the current cutoff separately from both the source and the witness. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).

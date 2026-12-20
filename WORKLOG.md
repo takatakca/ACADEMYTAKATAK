@@ -155,3 +155,8 @@ Built a read-only synthetic comparison command. All five single-table regression
 ## 2026-12-19 • Recovery event journal
 
 Recorded 24 synthetic receipts. All 27 journal checks met expectations. The repository passed 174/174 and the held candidate denied 28/28 protected requests. [Signed evidence](docs/RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Eight process interruptions, 24 effects for 24 decisions, zero duplicates or omissions observed. All 198 tests passed locally. [Signed evidence](docs/COLLECTOR_RECOVERY_2026-12-19.md).

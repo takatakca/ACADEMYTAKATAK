@@ -192,3 +192,8 @@ No deployment. VPS1 listed only the running 5d68ebad image. Public commit absent
 ## 2026-12-19 • Recovery event journal
 
 No release. Journal checks run in the isolated harness only. The panel showed a single running VPS1 tag 5d68ebad and disabled retention. No served commit. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Lab-only fixtures. No operational installation. Both panel checks timed out with 503. No fresh image identity, served SHA or distinct fallback proof. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).

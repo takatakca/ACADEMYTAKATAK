@@ -213,3 +213,8 @@ Synthetic qualification passed. Four old copies blocked, four current copies mat
 ## 2026-12-19 • Recovery event journal
 
 Synthetic journal qualified. Live guest matrix 35/44. Independent production custody, fallback digest and authorized restore evidence remain open. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Collector crash qualification passed in isolation. Two clean restores matched. Public checks 35/44. Real recovery remains NO-GO. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
