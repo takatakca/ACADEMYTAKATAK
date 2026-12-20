@@ -133,3 +133,10 @@ Verified two synthetic recovery pairs and bilingual sharing controls. 123 tests 
 ## 2026-12-19 • Completion record recovery candidate
 
 Exercised the 25-lesson program, issuance, revocation and two isolated restores. The older reader ignored the hold. Both readers refused reissue on the reconciled copy. [Award recovery](docs/AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Completed the synthetic single and bulk erasure journey, independent publication and project review. All three readers showed stale data before reconciliation. Reference preserved. [Evidence](docs/LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST

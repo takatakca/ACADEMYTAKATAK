@@ -1,3 +1,4 @@
+import { learningRecoveryHeld } from "@/lib/recovery-hold";
 import { awardsHeld } from "@/lib/award-recovery";
 import { activeGeneration } from "@/lib/share-generation";
 import { identityBridgeConfigured } from "@/lib/bridge-config";
@@ -12,6 +13,12 @@ export const dynamic="force-dynamic";
  * No secrets or private learner data are returned.
  */
 export async function GET(){
+  if(learningRecoveryHeld(process.env.ACADEMY_LEARNING_RECOVERY_HOLD)){
+    return NextResponse.json(
+      {service:"takatak-academy",ready:false,commit:await servedCommit(),learningRecovery:"held"},
+      {status:503,headers:{"Cache-Control":"no-store"}}
+    );
+  }
   const authConfigured=identityBridgeConfigured(process.env);
   let dataReady=false;
   const db=learningDb();

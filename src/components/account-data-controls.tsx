@@ -18,7 +18,7 @@ export default function AccountDataControls({exportUnavailable=false}:{exportUna
       if(!response.ok||!data.ok)throw new Error(data.error==="origin_not_allowed"?
         "Secure request rejected. Check the Academy HTTPS address.":
         "Could not erase your workbook responses. No deletion has been confirmed.");
-      setMessage(String(data.removed??0)+" workbook response(s) erased. Course progress, exam scores, and Academy awards were not deleted.");
+      setMessage(String(data.removed??0)+" workbook response(s) removed from your account. Course progress, exam scores, and Academy awards were not deleted.");
       setConfirmation("");setOpen(false);
     }catch(err){setError(err instanceof Error?err.message:"Deletion could not be confirmed.");}
     finally{setBusy(false);}
@@ -32,12 +32,12 @@ export default function AccountDataControls({exportUnavailable=false}:{exportUna
         {open?"Cancel deletion":"Erase my workbook answers"}</button>
     </div>
     {open&&<div className="account-erase-form">
-      <p><strong>Permanent operation:</strong> delete only the text answers you saved in Academy workbooks. This does not delete your TAKATAK identity, progress, exam history, purchases, or educational awards.</p>
+      <p><strong>Remove all workbook answers?</strong> Older backups may still contain these answers. This does not delete your TAKATAK identity, progress, exam history, purchases, or educational awards.</p>
       <label className="instructor-label" htmlFor="workbook-delete-confirm">Type DELETE MY WORKBOOKS to confirm</label>
       <input className="instructor-select" id="workbook-delete-confirm" type="text" autoComplete="off"
         value={confirmation} onChange={e=>setConfirmation(e.target.value)} maxLength={50}/>
       <button className="btn btn-primary" type="button" disabled={busy||confirmation!=="DELETE MY WORKBOOKS"} onClick={()=>void removeWorkbooks()}>
-        {busy?"Erasing…":"Permanently erase my workbook answers"}</button>
+        {busy?"Erasing…":"Confirm removal of my workbook answers"}</button>
     </div>}
     {message&&<p className="workbook-success" role="status">{message}</p>}
     {error&&<p className="error-text" role="alert">{error}</p>}

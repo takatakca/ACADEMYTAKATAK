@@ -191,3 +191,10 @@ Public requests timed out at 10:35 EST and the gateway returned 503 at 10:43 EST
 ## 2026-12-19 • Completion record recovery candidate
 
 Production certification remains NO-GO. The public diagnostic skipped 44 guest checks. Local tests passed 126/126 with simulated identities and disposable PostgreSQL. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Public endpoints recovered. Guest checks passed 35/44 due to duplicated titles on the program pages. Live SHA, rollback digest and approved real restore remain unproven. Production certification NO-GO. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST

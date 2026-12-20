@@ -39,13 +39,16 @@ try {
   const port = reservation.address().port;
   await new Promise(resolve => reservation.close(resolve));
   origin = "http://localhost:" + port;
-  app = spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{
-    env:{...process.env, DATABASE_URL:dbUrl.href, ACADEMY_SESSION_SECRET:key, ACADEMY_LABS_ENABLED:"true",
-      ACADEMY_LAB_SHARING_ENABLED:"true", ACADEMY_LAB_SHARE_GENERATION:generation, TAKATAK_ACADEMY_SERVICE_TOKEN:key,
-      TAKATAK_ACADEMY_LAUNCH_URL:"https://example.invalid/launch", TAKATAK_ACADEMY_EXCHANGE_URL:"https://example.invalid/exchange"},
-    stdio:["ignore","ignore","inherit"],
-  });
-  exit = once(app,"exit");
+  function startCandidate(hold) {
+    app = spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{
+      env:{...process.env, ACADEMY_LEARNING_RECOVERY_HOLD:hold, DATABASE_URL:dbUrl.href, ACADEMY_SESSION_SECRET:key, ACADEMY_LABS_ENABLED:"true",
+        ACADEMY_LAB_SHARING_ENABLED:"true", ACADEMY_LAB_SHARE_GENERATION:generation, TAKATAK_ACADEMY_SERVICE_TOKEN:key,
+        TAKATAK_ACADEMY_LAUNCH_URL:"https://example.invalid/launch", TAKATAK_ACADEMY_EXCHANGE_URL:"https://example.invalid/exchange"},
+      stdio:["ignore","ignore","inherit"],
+    });
+    exit = once(app,"exit");
+  }
+  startCandidate("false");
   let ready;
   for (let i=0; i<100; i++) {
     if (app.exitCode !== null) throw new Error("Candidate server exited");
@@ -267,6 +270,37 @@ try {
   await db.query("UPDATE academy_lab_share SET expires_at=now()-interval '1 second'");
   assert.equal((await fetch(third)).status,404);
   console.log("Portfolio HTTP checks passed: private revisions, concurrent save, assigned review, export, consent, rotation, revocation, expiry and build identity.");
+
+  // An isolated recovery process must block pre-existing authenticated sessions too.
+  const entry = {course:"dashboard-essentials",lesson:"step-1",text:"Synthetic restored response"};
+  assert.equal((await post("/api/workbook",owner,entry)).status,200);
+  app.kill("SIGTERM");
+  await exit;
+  startCandidate("true");
+  let held;
+  for (let i=0; i<100; i++) {
+    if (app.exitCode !== null) throw new Error("Recovery process exited");
+    try {
+      const response = await fetch(origin+"/api/ready");
+      if (response.status === 503) { held = await response.json(); break; }
+    } catch { /* Wait for this local process to start listening. */ }
+    await wait(200);
+  }
+  assert.equal(held?.learningRecovery,"held");
+  assert.equal(held.ready,false);
+  assert.equal(held.commit,health.commit);
+  assert.equal((await fetch(origin+"/api/health")).status,200);
+  for (const path of ["/courses/dashboard-essentials/step-1","/api/account/export","/portfolio","/api/portfolio","/auth/start"]) {
+    const response = await fetch(origin+path,{headers:{cookie:owner},redirect:"manual"});
+    assert.equal(response.status,503,path);
+    assert.match(response.headers.get("cache-control") || "",/no-store/);
+    assert.equal(response.headers.get("set-cookie"),null);
+    assert.ok(!(await response.text()).includes(entry.text));
+  }
+  assert.equal((await post("/api/workbook",owner,{...entry,text:"Blocked update"})).status,503);
+  const result = await db.query("SELECT response_text FROM academy_activity_submission WHERE master_identity_id=$1 AND course_slug=$2 AND lesson_slug=$3",["learner",entry.course,entry.lesson]);
+  assert.equal(result.rows[0]?.response_text,entry.text);
+  console.log("Recovery isolation passed with an existing session, withheld reads and unchanged workbook.");
 } finally {
   if (app && app.exitCode === null) { app.kill("SIGTERM"); await exit; }
   await db.query("DROP SCHEMA " + schema + " CASCADE");

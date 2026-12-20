@@ -223,3 +223,10 @@ Keep both recovery branches separate. Obtain operator and DBA evidence before a 
 ## 2026-12-19 • Completion record recovery candidate
 
 Keep ingress closed until every revocation and sharing permission has been reconciled independently. Older readers must be isolated. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Resume with the independent decision history, database binding, restore authorization and distinct fallback image. Do not start the exited resource or provision a duplicate. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST

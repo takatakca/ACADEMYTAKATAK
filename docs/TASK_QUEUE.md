@@ -217,3 +217,10 @@ Review legacy link invalidation, rehearse the separate filtered copy with the DB
 ## 2026-12-19 • Completion record recovery candidate
 
 Obtain independently retained award decisions and qualify each approved rollback reader against the working copy. Review historical grades and existing awards separately. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Verify retained erasures and instructor decisions across the recovery interval. Investigate 14 December UTC and independently attest an isolated restore. Confirm 44 guest checks on the approved version. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST

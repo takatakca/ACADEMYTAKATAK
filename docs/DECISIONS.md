@@ -123,3 +123,10 @@ Separate the exact verification restore from the serving candidate. The latter m
 ## 2026-12-19 • Completion record recovery candidate
 
 Preserve inconsistent attempts for audit and retry limits. Exclude them from credited scores. Withhold completion records and export together during explicit recovery while allowing authorized revocations. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Distinguish active workbook removal from retention in older copies. Block normal access on a held recovery process and hide the editor when reading the saved answer fails. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
