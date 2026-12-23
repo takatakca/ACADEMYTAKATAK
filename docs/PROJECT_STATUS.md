@@ -231,3 +231,7 @@ Synthetic supervisor recovery passed with 21 new refusals and 126 protected HTTP
 ## 2026-12-19 • Concurrent recovery and fencing
 
 Two-supervisor PostgreSQL drill passed with 17 blocked comparisons and 102 protected HTTP denials. Production recovery remains NO-GO. Guest checks 35/44. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+Authority failover exercised in isolation. Single physical host and test-issued generations only. Production recovery NO-GO, public quality 35/44. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).
