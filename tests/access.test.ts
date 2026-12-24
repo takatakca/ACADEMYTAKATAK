@@ -53,3 +53,28 @@ test("progress is bounded and counts distinct lessons",()=>{
   assert.equal(courseProgress(["one"],0),0);
   assert.equal(courseProgress(["a","b","c"],2),100);
 });
+
+// Regression across every authored lesson: global staff is not a learning purchase.
+test("all catalog lessons enforce nine guest, entitlement, expiry and role cases",()=>{
+  let checks=0;
+  for(const c of courses)for(const lesson of c.lessons){
+    const free=c.access==="free"||lesson.access==="free";
+    const cases=[
+      {name:"guest",identity:null,expected:free},
+      {name:"free learner",identity:account(["academy_free"]),expected:free},
+      {name:"Plus",identity:account(["academy_plus"]),expected:free||(c.access!=="one_time"&&lesson.access==="plus")},
+      {name:"matching purchase",identity:account(["academy_course:"+c.slug]),expected:true},
+      {name:"different purchase",identity:account(["academy_course:unrelated"]),expected:free},
+      {name:"all-access",identity:account(["academy_all_access"]),expected:true},
+      {name:"expired all-access",identity:account(["academy_all_access"],1),expected:free},
+      {name:"staff-only",identity:account(["academy_editor","academy_reviewer"]),expected:free},
+      {name:"wrong case",identity:account(["Academy_Plus","academy_course:"+c.slug.toUpperCase()]),expected:free}
+    ];
+    for(const check of cases){
+      assert.equal(canReadLesson(c,lesson,check.identity),check.expected,c.slug+"/"+lesson.slug+" "+check.name);
+      checks++;
+    }
+  }
+  assert.equal(checks,courses.reduce((n,c)=>n+c.lessons.length,0)*9);
+  console.log("ACADEMY_ENTITLEMENT_MATRIX_PASS cases="+checks);
+});

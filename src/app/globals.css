@@ -357,3 +357,9 @@ p{color:#b3c0d6;line-height:1.8}
 .account-erase-form p,.workbook-erase-panel p{font-size:14px;line-height:1.6}
 .account-erase-form .btn,.workbook-erase-panel .btn{max-width:100%;white-space:normal;text-align:center}
 @media(max-width:580px){.account-erase-form,.workbook-erase-panel{padding:14px}.account-erase-form .btn,.workbook-erase-panel .btn{width:100%}}
+
+/* Keyboard-first navigation without a permanently visible overlay. */
+.skip-link{position:fixed;top:0;left:0;z-index:1000;transform:translateY(-150%);padding:12px 18px;background:#fff;color:#081226;font-weight:700}
+.skip-link:focus{transform:translateY(0);outline:3px solid #29c3ff;outline-offset:2px}
+#main-content{scroll-margin-top:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -7,7 +7,7 @@ import { labs, getLab } from "@/lib/labs";
 import { getCourse, getLesson } from "@/lib/catalog";
 import { canReadLesson } from "@/lib/access";
 import { canPublishLessons } from "@/lib/lesson-policy";
-import { assignedReviews, labsEnabled, readPortfolio, sharingEnabled } from "@/lib/portfolio";
+import { assignedReviews, labsEnabled, readPortfolio, sharingGeneration } from "@/lib/portfolio";
 import { currentIdentity } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -19,13 +19,14 @@ export default async function Portfolio({searchParams}: {searchParams: Promise<{
   const index = french ? 1 : 0;
   const label = (en: string, fr: string) => french ? fr : en;
   const identity = await currentIdentity();
+  const generation = sharingGeneration();
   if (!identity) return <section className="container inner-page" lang={french ? "fr-CA" : "en"}><h1>Portfolio</h1>
     <Link href="/auth/start?next=/portfolio">{label("Sign in with TAKATAK", "Se connecter avec TAKATAK")}</Link></section>;
   let versions, assigned;
   try {
     [versions, assigned] = await Promise.all([readPortfolio(identity), canPublishLessons(identity) ? assignedReviews(identity) : []]);
   } catch {
-    return <section className="container inner-page" role="alert"><h1>Portfolio</h1><p>{label("Your portfolio is temporarily unavailable.", "Votre portfolio est temporairement indisponible.")}</p></section>;
+    return <section className="container inner-page" lang={french ? "fr-CA" : "en"} role="alert"><h1>Portfolio</h1><p>{label("Your portfolio is temporarily unavailable.", "Votre portfolio est temporairement indisponible.")}</p></section>;
   }
   return <div className="container inner-page" lang={french ? "fr-CA" : "en"}>
     <nav aria-label={label("Portfolio language","Langue du portfolio")}><Link href="?lang=fr" lang="fr">Français</Link> · <Link href="?lang=en" lang="en">English</Link></nav>
@@ -48,7 +49,7 @@ export default async function Portfolio({searchParams}: {searchParams: Promise<{
         {history.map(row => <details key={row.revision}><summary>Version {row.revision} · {row.created_at}</summary>
           <p style={{whiteSpace:"pre-wrap"}}>{row.submission}</p>
           {row.decision && <p>{row.decision === "accepted" ? label("Accepted","Acceptée") : label("Revision requested","Révision demandée")} · {row.scores?.join(" / ")}<br/>{row.feedback}</p>}
-        {row.decision === "accepted" && sharingEnabled() && <LabSharing lab={lab.slug} revision={row.revision} french={french}/>}
+        {row.decision === "accepted" && <LabSharing key={generation ?? "paused"} generation={generation} lab={lab.slug} revision={row.revision} french={french}/>}
         </details>)}
       </section>;
     })}

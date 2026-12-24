@@ -5,7 +5,7 @@ import { programs } from "@/lib/programs";
 import styles from "./universe.module.css";
 
 export const metadata: Metadata = {
-  title: "AI Learning Universe | TAKATAK Academy",
+  title: "AI Learning Universe",
   description: "Explore an original AI-first vision for TAKATAK Academy, and start real courses and learning programs already available in the TAKATAK ecosystem.",
 };
 

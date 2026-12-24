@@ -1,5 +1,27 @@
 # TAKATAK Academy — Deployment runbook (Coolify)
 
+## Final source qualification — 2026-12-15 23:43 EST
+
+**PASS candidate source / NO-GO production certification.** PR #11 source head `e4fa78cd6c36e13a18b37cd89759ffb7c3391a9b`, integration test ref `34720c85bdc2ed990680f223094d226057f717d0`: [CI 49720307467](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49720307467/job/153162012853) SUCCESS, 111/111 tests (0 failed/skipped), four synthetic restore profiles, npm audit 0 reported vulnerabilities, TypeScript, ESLint, Next production build, 42 metadata/catalog routes, 98 transport HTTP checks, extended HTML/RSC, private-grade/replay/teacher/portfolio tests, static browser scan 82 restricted lessons/309 samples + 150 practice explanations/58 files/0 literal matches. Docker build and runtime `UID=1000` and HTTP health commit matched CI integration SHA. The previous container smoke failure (connection reset during startup) was corrected by bounded wait; no production release. Final handoff adds one test-only entitlement matrix (151 lessons × 9 identities = 1,359 synthetic assertions, 863 allows, 496 denies; local 8/8 access tests passed) plus documentation reconciliation; require this final head's own CI. No production mutation.
+
+Public 23:39:12–23:39:19 EST: three endpoints 200, commit absent, 35/44 guest quality (42 HTTP200, one 401, one 403), nine duplicate-brand titles; Coolify 302 /login. Direct DNS resolver failure also affected github.com: not proof of NXDOMAIN. Main `a1c6193ff83abfd19449bcb65f7c310af73b3d5d` unchanged, #9 and #10 preserved draft. Private local evidence bundle saved separately (audit, SBOM, tests, build, public probe). Owner gates remain as in the detailed audit.
+
+**V1 contradiction reconciled:** [V1 PR #183](https://github.com/takatakca/takatak-v1/pull/183) was merged at 2026-10-16T05:34:34Z, commit `1c349ce40ef36ed92d115fb675f0df7fa3d0d465`; no need to merge it again. Current upstream main `fcb2200d5112eb3af162470660c572984e3582e1`, read-only source inspection of launch/exchange and `src/lib/experiences/academy-experience-access.ts` confirms 43-character state/code, 90s code TTL, one-use updateMany, 10m session, JSON envelope compatible in normal case; still returns only `academy_free`. Six synthetic shape/access checks passed. Therefore paid Plus, single course, editor/reviewer and organization/admin grants require V1 owner implementation/approval and real deployment evidence; they cannot be qualified by Academy synthetic cookies. No actual provider code, login, password, account, payment or secret was used. No changes to V1 repository.
+
+Additional residuals: review score/boolean consistency for historical/imported exam rows before accepting mastery policy; resource inventory and production backup outstanding. Maintain separate date-stamped approved educational/content-distribution decision and staff scope. Re-read final CI, then match deployed SHA, actual SSO, PostgreSQL backup/restore and release approval before LIVE certification.
+
+
+## 2026-12-15 23:35–23:40 EST — successor audit / assessment and supply-chain candidate
+
+Main unchanged at `a1c6193ff83abfd19449bcb65f7c310af73b3d5d`. Draft #9 at `e0d2568e0598c90a190faec84858e1e95624a298` (CI 49469607739: 79/79 and 4/4 synthetic restore profiles), draft #10 at `8bf99dbdf8111dba54c6419318df8fceac1f185e` (CI 49470088853: 92/92, 4/4 synthetic restores, TypeScript/lint/build, 42 public-route checks and portfolio). New stacked draft keeps both existing review branches intact. See `docs/ACADEMY_AUDIT_SUCCESSOR_2026-12-15.md` for policy decisions, evidence and owner gates. Direct public HTTPS GET at 23:35:25 EST: home/health/ready 200, TLS verification zero, title TAKATAK Academy | Learn. Build. Grow.; ready true and service takatak-academy but both reported commit absent/null. Coolify panel 302 to /login; no sign-in or resource inventory. Availability confirmed at that instant; certification NO-GO. No production changes.
+
+Candidate: lockfile v3, npm ci, Next and ESLint configuration 16.5.2 (npm audit before 1 critical / 2 high, after 0 reported; 454 resolved entries with integrity; local CycloneDX 1.5 360 installed components); candidate-only mastery ledger distinguishes practice scores from independently reviewed bank versions, protects private feedback, retains historical awards, checks ticket source/version, adds synthetic HTTP and SQL regressions and non-root image verification. Local alternate Node24 invocation 81 passed/2 DB tests skipped, TypeScript pass, lint no errors (one prior warning); full Node22/PostgreSQL CI required. These are conservative candidate proposals, not approved product policy or deployed behavior. Teacher access scope, repository-source distribution, real provider claims, branch rules and production backup/restore are explicit owner gates.
+
+## 2026-12-15 — bounded JSON mutation candidate (separate review)
+
+Source-only hardening on a branch stacked on PR #9 at `e0d2568e0598c90a190faec84858e1e95624a298` (the concurrent restore rehearsal is retained). All 14 JSON write operations across 13 routes use an exact JSON media-type check and byte-bounded incremental UTF-8 body reads, preserving current endpoint-specific caps, authentication, origin rules and response shapes. 13/13 focused synthetic tests pass locally under Node 24; all 17 fetched API/helper TypeScript files parse after stripping types. Full Node 22/Next/PostgreSQL CI and real proxy behavior remain pending. This is not a production deployment or security certification. Infrastructure/SSO/restore/served SHA gates remain separate; no change to V1, billing, data or live service. See `docs/BOUNDED_JSON_MUTATIONS.md`.
+
+
 **Current status:** a Dockerfile and gated GitHub Actions workflow exist. No verified production deployment or service configuration is currently recorded.
 
 ## Correct service ownership
@@ -22,7 +44,7 @@
 6. Use a dedicated Academy subdomain over HTTPS; avoid exposing tokens to the browser.
 
 ## Source CI
-`.github/workflows/ci.yml` executes Node 22: `npm install --no-audit --no-fund`, `npm run test`, `npm run typecheck`, `npm run lint`, `npm run build`. Test/compile success does not imply runtime authentication or database readiness.
+On this candidate, `.github/workflows/ci.yml` executes Node 22: `npm ci --no-audit --no-fund`, resolved-tree SBOM/audit, `npm run test`, synthetic restore, typecheck, lint, build, static/HTTP regressions and non-root container smoke; main remains unchanged. Test/compile success does not imply runtime authentication or database readiness.
 
 ## Coolify automation
 `.github/workflows/deploy-coolify.yml` triggers only from a successful `Academy CI` run on the *current* `main` commit. Its production job is **disabled by default**. It requires:
@@ -127,3 +149,68 @@ Le partage public exige en plus ACADEMY_LAB_SHARING_ENABLED=true après approbat
 ## 12 décembre 2026 — Vérification avant PLAN
 
 Utiliser la [fiche de décision PLAN/APPLY](COOLIFY_FIRST_DEPLOYMENT.md) pour les contrôles préalables et les reçus à conserver. Le rapprochement exige les inventaires du projet en production, des ressources du serveur en cas de réutilisation et des destinations si une destination a été choisie.
+
+
+## 2026-12-15 — exchange contract and existing-resource reconciliation
+Candidate exchange requires a successful, non-redirected application/json response; it rejects bodies above 16 KiB (including streamed data), invalid identity fields and session tokens beyond the 3500-character budget. Validate the real V1 integration in a separately authorized environment with synthetic/approved learners. These limits guard a browser session; they do not prove that V1 is reachable or one-time codes are enforced. Never weaken the guard to force a successful exchange: reconcile the V1 contract first. Existing Academy public HTTP 200 prohibits assuming that provisioning is still from zero. Record actual application/database/deployment identity, image/commit, schema and isolated restore before any authorized change.
+
+## Synthetic restore qualification (candidate, 2026-12-15)
+Academy CI requires a separate logical dump/restore drill using the ephemeral PostgreSQL 16 service and no real backups. See docs/DB_RESTORE_REHEARSAL.md. Four profiles cover core 001–007 and optional 008/009 independently and combined. No ACL/ownership restore or production RPO/RTO proof is supplied by the drill. Historical first-provisioning instructions are not authorization to create duplicates: reconcile the existing Academy service and DB first.
+
+
+### Container verification follow-up (23:40 EST)
+CI 49719863998 (first source commit) passed build, test/restore and built-server HTTP; the Docker image built, image-user and exec UID guards passed, but the health check reset during startup (curl 56), then an empty JSON parse failed. Corrected the smoke harness to wait for readiness on refusal/reset with bounded retry and synthetic-container logs on exit; pinned the actual Node 22 Alpine image index digest observed from that successful image build. No production image was pushed. Exact-head CI required for the revised harness. GitHub Actions v4 runtime deprecation and ESLint 9 lifecycle remain follow-up dependency maintenance.
+
+
+## 2026-12-19 • Portfolio recovery candidate
+
+Leave public sharing off across replicas until consent reconciliation, restore verification and owner approval. The sharing generation must be fresh after recovery. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Set ACADEMY_AWARD_RECOVERY_HOLD=true before first start of an isolated recovery candidate. An unset value permits normal operation. Confirm readiness 503 and unavailable verification content. Older readers ignore the flag. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Before first start of an isolated restore, set ACADEMY_LEARNING_RECOVERY_HOLD=true. An absent setting allows normal traffic. Keep external isolation in place for every version, including older readers that ignore the hold. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Verify publication, attempt, sharing and V1 decisions before opening a recovered copy. Hold every reader at the network boundary. Candidate-only controls do not protect older versions. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery reconciliation
+
+No deployment. VPS1 listed only the running 5d68ebad image. Public commit absent, final panel GET 503. Confirm a distinct rollback digest and actual database binding. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+No release. Journal checks run in the isolated harness only. The panel showed a single running VPS1 tag 5d68ebad and disabled retention. No served commit. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Lab-only fixtures. No operational installation. Both panel checks timed out with 503. No fresh image identity, served SHA or distinct fallback proof. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+No operational change. The refreshed panel showed only running tag 5d68ebad and no retention. Public SHA remains absent. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Public checks 12/12 HTTP 200. No public SHA, only running tag 5d68ebad visible in inventory. Production restoration and release remain NO-GO. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+No operational change. Coolify showed running tag 5d68ebad and disabled retention. No served commit or distinct fallback verified. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+No deployment. Both public hosts answered 200 on all three endpoints in both samples. No public commit or distinct rollback digest verified. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).

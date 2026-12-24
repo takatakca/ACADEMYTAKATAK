@@ -12,3 +12,10 @@ test("signed exam ticket requires an unpredictable 128-bit nonce",()=>{
  assert.throws(()=>issueAssessmentTicket({...ticket,nonce:"not a UUID"},secret),/invalid_ticket/);
  assert.throws(()=>issueAssessmentTicket({...ticket,nonce:undefined} as never,secret),/invalid_ticket/);
 });
+
+test("practice and reviewed tickets cannot exchange their version namespaces",()=>{
+ const secret="x".repeat(48), ticket={sub:"student",course:"seo-aeo",source:"public_practice" as const,version:0,questionIds:["a","b","c","d","e"],expiresAt:Math.floor(Date.now()/1000)+600,nonce:randomUUID()};
+ assert.doesNotThrow(()=>issueAssessmentTicket(ticket,secret));
+ assert.throws(()=>issueAssessmentTicket({...ticket,version:1},secret),/invalid_ticket/);
+ assert.throws(()=>issueAssessmentTicket({...ticket,source:"private_reviewed"},secret),/invalid_ticket/);
+});

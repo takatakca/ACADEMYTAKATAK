@@ -1,3 +1,7 @@
+import { learningRecoveryHeld } from "@/lib/recovery-hold";
+import { awardsHeld } from "@/lib/award-recovery";
+import { activeGeneration } from "@/lib/share-generation";
+import { identityBridgeConfigured } from "@/lib/bridge-config";
 import { servedCommit } from "@/lib/release";
 import { NextResponse } from "next/server";
 import { learningDb } from "@/lib/progress";
@@ -9,12 +13,13 @@ export const dynamic="force-dynamic";
  * No secrets or private learner data are returned.
  */
 export async function GET(){
-  const authConfigured=Boolean(
-    process.env.TAKATAK_ACADEMY_LAUNCH_URL &&
-    process.env.TAKATAK_ACADEMY_EXCHANGE_URL &&
-    (process.env.TAKATAK_ACADEMY_SERVICE_TOKEN||"").length>=20 &&
-    (process.env.ACADEMY_SESSION_SECRET||"").length>=32
-  );
+  if(learningRecoveryHeld(process.env.ACADEMY_LEARNING_RECOVERY_HOLD)){
+    return NextResponse.json(
+      {service:"takatak-academy",ready:false,commit:await servedCommit(),learningRecovery:"held"},
+      {status:503,headers:{"Cache-Control":"no-store"}}
+    );
+  }
+  const authConfigured=identityBridgeConfigured(process.env);
   let dataReady=false;
   const db=learningDb();
   if(db){
@@ -38,9 +43,14 @@ export async function GET(){
       }
     } catch { dataReady=false; }
   }
-  const ready=authConfigured&&dataReady;
+  const requested = process.env.ACADEMY_LAB_SHARING_ENABLED === "true";
+  const sharingConfigured = Boolean(activeGeneration(process.env));
+  const held=awardsHeld(process.env.ACADEMY_AWARD_RECOVERY_HOLD);
+  const ready=!held && authConfigured && dataReady && (!requested || sharingConfigured);
   return NextResponse.json(
     {service:"takatak-academy",ready,commit:await servedCommit(),identityBridge:authConfigured?"configured":"not_configured",
+      awardRecovery:held?"held":"open",
+      portfolioSharing:!requested?"disabled":sharingConfigured?"configured":"not_configured",
       learningStorage:dataReady?"ready":"not_ready",billingAuthority:"TAKATAK-V1"},
     {status:ready?200:503,headers:{"Cache-Control":"no-store"}}
   );

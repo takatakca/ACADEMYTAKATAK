@@ -1,5 +1,27 @@
 # TAKATAK Academy — PROJECT STATUS
 
+## Final source qualification — 2026-12-15 23:43 EST
+
+**PASS candidate source / NO-GO production certification.** PR #11 source head `e4fa78cd6c36e13a18b37cd89759ffb7c3391a9b`, integration test ref `34720c85bdc2ed990680f223094d226057f717d0`: [CI 49720307467](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49720307467/job/153162012853) SUCCESS, 111/111 tests (0 failed/skipped), four synthetic restore profiles, npm audit 0 reported vulnerabilities, TypeScript, ESLint, Next production build, 42 metadata/catalog routes, 98 transport HTTP checks, extended HTML/RSC, private-grade/replay/teacher/portfolio tests, static browser scan 82 restricted lessons/309 samples + 150 practice explanations/58 files/0 literal matches. Docker build and runtime `UID=1000` and HTTP health commit matched CI integration SHA. The previous container smoke failure (connection reset during startup) was corrected by bounded wait; no production release. Final handoff adds one test-only entitlement matrix (151 lessons × 9 identities = 1,359 synthetic assertions, 863 allows, 496 denies; local 8/8 access tests passed) plus documentation reconciliation; require this final head's own CI. No production mutation.
+
+Public 23:39:12–23:39:19 EST: three endpoints 200, commit absent, 35/44 guest quality (42 HTTP200, one 401, one 403), nine duplicate-brand titles; Coolify 302 /login. Direct DNS resolver failure also affected github.com: not proof of NXDOMAIN. Main `a1c6193ff83abfd19449bcb65f7c310af73b3d5d` unchanged, #9 and #10 preserved draft. Private local evidence bundle saved separately (audit, SBOM, tests, build, public probe). Owner gates remain as in the detailed audit.
+
+**V1 contradiction reconciled:** [V1 PR #183](https://github.com/takatakca/takatak-v1/pull/183) was merged at 2026-10-16T05:34:34Z, commit `1c349ce40ef36ed92d115fb675f0df7fa3d0d465`; no need to merge it again. Current upstream main `fcb2200d5112eb3af162470660c572984e3582e1`, read-only source inspection of launch/exchange and `src/lib/experiences/academy-experience-access.ts` confirms 43-character state/code, 90s code TTL, one-use updateMany, 10m session, JSON envelope compatible in normal case; still returns only `academy_free`. Six synthetic shape/access checks passed. Therefore paid Plus, single course, editor/reviewer and organization/admin grants require V1 owner implementation/approval and real deployment evidence; they cannot be qualified by Academy synthetic cookies. No actual provider code, login, password, account, payment or secret was used. No changes to V1 repository.
+
+Additional residuals: review score/boolean consistency for historical/imported exam rows before accepting mastery policy; resource inventory and production backup outstanding. Maintain separate date-stamped approved educational/content-distribution decision and staff scope. Re-read final CI, then match deployed SHA, actual SSO, PostgreSQL backup/restore and release approval before LIVE certification.
+
+
+## 2026-12-15 23:35–23:40 EST — successor audit / assessment and supply-chain candidate
+
+Main unchanged at `a1c6193ff83abfd19449bcb65f7c310af73b3d5d`. Draft #9 at `e0d2568e0598c90a190faec84858e1e95624a298` (CI 49469607739: 79/79 and 4/4 synthetic restore profiles), draft #10 at `8bf99dbdf8111dba54c6419318df8fceac1f185e` (CI 49470088853: 92/92, 4/4 synthetic restores, TypeScript/lint/build, 42 public-route checks and portfolio). New stacked draft keeps both existing review branches intact. See `docs/ACADEMY_AUDIT_SUCCESSOR_2026-12-15.md` for policy decisions, evidence and owner gates. Direct public HTTPS GET at 23:35:25 EST: home/health/ready 200, TLS verification zero, title TAKATAK Academy | Learn. Build. Grow.; ready true and service takatak-academy but both reported commit absent/null. Coolify panel 302 to /login; no sign-in or resource inventory. Availability confirmed at that instant; certification NO-GO. No production changes.
+
+Candidate: lockfile v3, npm ci, Next and ESLint configuration 16.5.2 (npm audit before 1 critical / 2 high, after 0 reported; 454 resolved entries with integrity; local CycloneDX 1.5 360 installed components); candidate-only mastery ledger distinguishes practice scores from independently reviewed bank versions, protects private feedback, retains historical awards, checks ticket source/version, adds synthetic HTTP and SQL regressions and non-root image verification. Local alternate Node24 invocation 81 passed/2 DB tests skipped, TypeScript pass, lint no errors (one prior warning); full Node22/PostgreSQL CI required. These are conservative candidate proposals, not approved product policy or deployed behavior. Teacher access scope, repository-source distribution, real provider claims, branch rules and production backup/restore are explicit owner gates.
+
+## 2026-12-15 — bounded JSON mutation candidate (separate review)
+
+Source-only hardening on a branch stacked on PR #9 at `e0d2568e0598c90a190faec84858e1e95624a298` (the concurrent restore rehearsal is retained). All 14 JSON write operations across 13 routes use an exact JSON media-type check and byte-bounded incremental UTF-8 body reads, preserving current endpoint-specific caps, authentication, origin rules and response shapes. 13/13 focused synthetic tests pass locally under Node 24; all 17 fetched API/helper TypeScript files parse after stripping types. Full Node 22/Next/PostgreSQL CI and real proxy behavior remain pending. This is not a production deployment or security certification. Infrastructure/SSO/restore/served SHA gates remain separate; no change to V1, billing, data or live service. See `docs/BOUNDED_JSON_MUTATIONS.md`.
+
+
 Last reviewed: 2026-10-15 (GitHub main). Source of truth: https://github.com/takatakca/ACADEMYTAKATAK
 
 ## Confirmed status
@@ -15,8 +37,8 @@ Last reviewed: 2026-10-15 (GitHub main). Source of truth: https://github.com/tak
 - CI: Academy tests, typecheck, lint and Next.js build validated on GitHub. Latest commit-specific run must be checked again after every further push.
 
 ## Incomplete / not claimable as launched
-- Live Academy Coolify application, public Academy HTTPS URL and runtime secrets **not verified**.
-- TAKATAK-V1 Academy bridge PR #183 is still open/unmerged at last verification, V1 owns master identity and payment.
+- Public Academy HTTPS availability verified at 23:39 EST on 2026-12-15; Coolify inventory, running image/commit, actual runtime secrets and operational readiness remain unverified.
+- TAKATAK-V1 Academy bridge PR #183 merged 2026-10-16; current V1 source still issues free-only entitlement; production bridge and paid access are not qualified. V1 owns master identity and payment.
 - Subscription/one-time paid commerce and revocations are not provisioned in V1; Academy instructor and award-admin role entitlements are not issued by V1 yet.
 - Complete instructor-reviewed lesson videos, downloadable materials, bilingual delivery, CMS and external AI tutor are not finished.
 - Existing legacy exam answer keys remain in public GitHub and are **low-stakes practice**. A separately stored PostgreSQL private bank with author/reviewer separation, signed exam tickets and randomized 5-of-10+ questions is now implemented in source, but not activated/seeded in production. Not a regulated professional credential.
@@ -148,3 +170,68 @@ Production à vérifier. Le déploiement Coolify 43804406776 a été sauté. L�
 ## 12 décembre 2026 — Vérification avant PLAN
 
 Le contrôle du 12 décembre retrouve main à a1c6193f sans CI push associée. Le bootstrap attend cette preuve sur le dernier main. La PR nº 8 ajoute le rapprochement des ressources avec l’environnement et le serveur. Aucun reçu de production n’a été établi. Voir le ticket nº 7.
+
+
+## 2026-12-15 — successor audit
+Public Academy returned HTTP 200 for homepage, health and ready on the 00:05 EST retry; neither API exposed a commit field. The first homepage request timed out. This is a point-in-time availability check, not verified release identity or uptime. Coolify inventory, actual V1 SSO, migration state, PostgreSQL backup/restore and paid-flow authorization remain open. PR #9 remains a candidate; #8 is its base. Do not interpret the historic first-provisioning notes as authorization to create duplicate resources. The exact candidate CI must pass before review.
+
+## 2026-12-15 — synthetic recovery step
+PR #9 candidate adds a separate PostgreSQL recovery drill (four feature profiles) to Academy CI. No production backup or migration attempted; public served SHA, Coolify inventory, live V1 SSO and production recovery still uncertified. See docs/DB_RESTORE_REHEARSAL.md. Require exact-head CI and explicit operator proof separately.
+
+
+### Source confidentiality regression, 23:41 EST
+The second CI 49719944961 (head 9419a08a; PR merge-test ref 55318cde) verified 111/111 tests, 0 fail/skip, 4/4 synthetic restores, 0 npm audit vulnerabilities, typecheck/lint/build, 42 public routes, 98 transport cases, extended HTML/RSC paid/teacher/replay/private-grade checks and portfolio. Only the initial container health startup race failed; the next commit pin/wait correction is retained. In addition, scanned the actual local Next build: 30 courses / 151 lessons; all 82 restricted lessons (309 full text/activity samples), 150 practice answer explanations, 58 browser JS chunks, zero exact literal/JSON-escaped matches. An automated regression scanner is added to CI. This does not prove absence under arbitrary encoding, nor private-source confidentiality: public GitHub source still distributes these files, requiring owner policy. CI will run the same scanner on built browser JS/maps.
+
+
+## 2026-12-19 • Portfolio recovery candidate
+
+Public requests timed out at 10:35 EST and the gateway returned 503 at 10:43 EST. Local portfolio recovery passed. Live certification remains blocked. [Recovery notes](PORTFOLIO_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Completion record recovery candidate
+
+Production certification remains NO-GO. The public diagnostic skipped 44 guest checks. Local tests passed 126/126 with simulated identities and disposable PostgreSQL. [Award recovery](AWARD_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Workbook and review recovery
+
+Public endpoints recovered. Guest checks passed 35/44 due to duplicated titles on the program pages. Live SHA, rollback digest and approved real restore remain unproven. Production certification NO-GO. [Evidence](LEARNING_RECOVERY_2026-12-19.md).
+
+TAKTAK_DONE • Taktak / Academy • 2026-12-19 EST
+
+
+## 2026-12-19 • Assessment recovery qualification
+
+Six production endpoints returned 200 twice without a commit. Coolify was unavailable. Guest checks 35/44. Operational recovery remains NO-GO. [Signed evidence](ASSESSMENT_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery reconciliation
+
+Synthetic qualification passed. Four old copies blocked, four current copies matched. Public guest checks 35/44. Production recovery remains NO-GO. [Signed evidence](RECOVERY_RECONCILIATION_2026-12-19.md).
+
+
+## 2026-12-19 • Recovery event journal
+
+Synthetic journal qualified. Live guest matrix 35/44. Independent production custody, fallback digest and authorized restore evidence remain open. [Signed evidence](RECOVERY_JOURNAL_2026-12-19.md).
+
+
+## 2026-12-19 • Collector crash recovery
+
+Collector crash qualification passed in isolation. Two clean restores matched. Public checks 35/44. Real recovery remains NO-GO. [Signed evidence](COLLECTOR_RECOVERY_2026-12-19.md).
+
+
+## 2026-12-19 • Witness recovery
+
+Witness and confirmation crash cases passed locally. Real recovery remains NO-GO. Public matrix 35/44. [Signed evidence](WITNESS_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Supervisor loss and cold recovery
+
+Synthetic supervisor recovery passed with 21 new refusals and 126 protected HTTP denials. Same-host custody only. Public guest checks 35/44. [Signed evidence](SUPERVISOR_RECOVERY_2026-12-19.md).
+
+## 2026-12-19 • Concurrent recovery and fencing
+
+Two-supervisor PostgreSQL drill passed with 17 blocked comparisons and 102 protected HTTP denials. Production recovery remains NO-GO. Guest checks 35/44. [Signed evidence](RECOVERY_FENCING_2026-12-19.md).
+
+## 2026-12-19 • Authority failover and generation rollback
+
+Authority failover exercised in isolation. Single physical host and test-issued generations only. Production recovery NO-GO, public quality 35/44. [Signed evidence](AUTHORITY_FAILOVER_2026-12-19.md).
