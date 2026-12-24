@@ -34,7 +34,7 @@ export default function WorkbookForm({course,lesson,initialText}:{course:string;
      if(!response.ok||!result.ok)throw new Error(result.error==="sign_in_required"?
        "Please sign in to remove your saved response.":"Unable to confirm deletion of this response.");
      setSaved(false);setText("");setConfirmErase(false);
-     setMessage(result.deleted?"Your saved response has been permanently erased.":
+     setMessage(result.deleted?"Your response was removed from your workbook.":
        "No saved response remained for this lesson.");
    }catch(e){setError(e instanceof Error?e.message:"Unable to remove workbook response.");}
    finally{setBusy(false);}
@@ -52,9 +52,9 @@ export default function WorkbookForm({course,lesson,initialText}:{course:string;
        {confirmErase?"Keep this response":"Delete this response"}</button>}
    </div>
    {confirmErase&&<div className="workbook-erase-panel">
-     <p>Only this lesson&apos;s saved workbook text will be erased. Your other lessons, scores and TAKATAK account will remain unchanged.</p>
+     <p>Only this lesson&apos;s saved workbook text will be erased. Your other lessons, scores and TAKATAK account will remain unchanged. Older backups may still contain the response.</p>
      <button type="button" className="btn btn-primary" disabled={busy} onClick={()=>void erase()}>
-       {busy?"Erasing…":"Confirm permanent deletion of this response"}</button>
+       {busy?"Erasing…":"Confirm removal of this response"}</button>
    </div>}
    {message&&<p className="workbook-success" role="status">{message}</p>}
    {error&&<p className="error-text" role="alert">{error}</p>}

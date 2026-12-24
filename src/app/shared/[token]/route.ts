@@ -1,12 +1,12 @@
 import { getLab } from "@/lib/labs";
-import { readSharedRevision, sharingEnabled } from "@/lib/portfolio";
+import { readSharedRevision, sharingGeneration } from "@/lib/portfolio";
 
 export const dynamic = "force-dynamic";
 export async function GET(_: Request, context: {params: Promise<{token: string}>}) {
   const headers = {"Cache-Control":"private, no-store", "Referrer-Policy":"no-referrer",
     "X-Robots-Tag":"noindex, nofollow, noarchive", "X-Content-Type-Options":"nosniff", "Content-Type":"text/plain; charset=utf-8"};
   const missing = () => new Response(null, {status:404, headers});
-  if (!sharingEnabled()) return missing();
+  if (!sharingGeneration()) return missing();
   try {
     const shared = await readSharedRevision((await context.params).token);
     if (!shared) return missing();

@@ -12,7 +12,8 @@ export async function GET(request:NextRequest){
   const expected=request.cookies.get(STATE_COOKIE)?.value||"";
   const code=request.nextUrl.searchParams.get("code")||"";
   const responseError=()=>NextResponse.redirect(new URL("/account?auth=failed",request.url),303);
-  if(!supplied || !expected || supplied.length!==expected.length ||
+  if(supplied.length!==43 || expected.length!==43 ||
+    !/^[A-Za-z0-9_-]{43}$/.test(supplied) || !/^[A-Za-z0-9_-]{43}$/.test(expected) ||
     !timingSafeEqual(Buffer.from(supplied),Buffer.from(expected))) {
     const failure=responseError();failure.cookies.delete(STATE_COOKIE);failure.cookies.delete(RETURN_COOKIE);failure.headers.set("Cache-Control","no-store");return failure;
   }

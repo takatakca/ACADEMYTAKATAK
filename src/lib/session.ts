@@ -2,6 +2,7 @@ import "server-only";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import type { AcademyIdentity } from "./access";
+import { MAX_SESSION_TOKEN_LENGTH } from "./bridge-response";
 
 export const SESSION_COOKIE = "takatak_academy_session";
 export const STATE_COOKIE = "takatak_academy_state";
@@ -20,7 +21,9 @@ export function signSession(identity: AcademyIdentity): string {
   const exp = Math.min(identity.exp, Math.floor(Date.now() / 1000) + MAX_AGE);
   if (exp <= Math.floor(Date.now() / 1000)) throw new Error("Expired exchange identity");
   const payload = Buffer.from(JSON.stringify({ ...identity, exp })).toString("base64url");
-  return payload + "." + mac(payload, key).toString("base64url");
+  const token = payload + "." + mac(payload, key).toString("base64url");
+  if (token.length > MAX_SESSION_TOKEN_LENGTH) throw new Error("Academy session exceeds cookie budget");
+  return token;
 }
 export function verifySession(token: string | undefined): AcademyIdentity | null {
   const key = signingKey();

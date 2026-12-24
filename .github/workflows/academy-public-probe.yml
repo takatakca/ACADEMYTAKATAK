@@ -1,0 +1,39 @@
+name: Academy public evidence (read-only)
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe-academy-public.mjs'
+      - 'tests/public-probe.test.mjs'
+      - '.github/workflows/academy-public-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect-public-evidence:
+    name: Collect public evidence (diagnostic, not deployment)
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/public-probe.test.mjs
+      - name: Probe public DNS and HTTPS without credentials or redirects
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/probe-academy-public.mjs
+      - name: Confirm public TLS connectivity (GET only, no redirect or authentication)
+        shell: bash
+        run: |
+          set +e
+          for url in https://academy.takatak.ca/ https://coolify.takatak.ca/; do
+            echo "target=${url}"
+            curl --silent --show-error --connect-timeout 5 --max-time 10 --output /dev/null \
+              --write-out 'http=%{http_code} remote_ip=%{remote_ip} tls_verify=%{ssl_verify_result}\n' "${url}"
+            echo "curl_exit=$?"
+          done
+          exit 0

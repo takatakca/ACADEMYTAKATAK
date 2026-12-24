@@ -8,7 +8,7 @@ import { validAwardId } from "@/lib/award-policy";
 type Props={params:Promise<{id:string}>};
 export const dynamic="force-dynamic";
 export async function generateMetadata():Promise<Metadata>{
- return {title:"Verify educational completion | TAKATAK Academy",robots:{index:false,follow:false}};
+ return {title:"Verify educational completion",robots:{index:false,follow:false}};
 }
 export default async function VerifyAward({params}:Props){
  const {id}=await params;if(!validAwardId(id))notFound();

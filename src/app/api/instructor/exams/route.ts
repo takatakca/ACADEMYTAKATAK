@@ -1,3 +1,4 @@
+import { BodyTooLargeError, isJsonMediaType, readBoundedUtf8Body } from "@/lib/request-body";
 import { isSameWriteOrigin } from "@/lib/request-origin";
 import { NextRequest,NextResponse } from "next/server";
 import { currentIdentity } from "@/lib/session";
@@ -22,10 +23,12 @@ export async function POST(request:NextRequest){
  const identity=await currentIdentity();
  if(!identity||!canAuthorExams(identity))return json({ok:false,error:"editor_entitlement_required"},403);
  if(!isSameWriteOrigin(request.headers.get("origin"),request.nextUrl.origin))return json({ok:false,error:"origin_not_allowed"},403);
- if(!(request.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return json({ok:false,error:"json_required"},415);
+ if(!isJsonMediaType(request.headers.get("content-type")))return json({ok:false,error:"json_required"},415);
  if(Number(request.headers.get("content-length")||0)>110000)return json({ok:false,error:"too_large"},413);
  let input:unknown;
- try{const raw=await request.text();if(raw.length>110000)return json({ok:false,error:"too_large"},413);input=JSON.parse(raw);}catch{return json({ok:false,error:"invalid_json"},400);}
+ try{const raw=await readBoundedUtf8Body(request,110000);
+    input=JSON.parse(raw);
+  }catch(error){if(error instanceof BodyTooLargeError)return json({ok:false,error:"too_large"},413);return json({ok:false,error:"invalid_json"},400);}
  if(!input||typeof input!=="object"||Array.isArray(input))return json({ok:false,error:"invalid_payload"},400);
  const {course,questions}=input as Record<string,unknown>;
  if(typeof course!=="string"||!getCourse(course)||!validExamBank(questions))

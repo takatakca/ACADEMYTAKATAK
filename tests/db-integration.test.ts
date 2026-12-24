@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { Client } from "pg";
+import { examSummarySql } from "../src/lib/mastery-query";
 
 const url=process.env.ACADEMY_TEST_DATABASE_URL;
 
@@ -68,6 +69,39 @@ test("Academy migrations and security invariants on disposable PostgreSQL schema
      const rows=await client.query<{version:number}>(
        "SELECT version FROM academy_exam_version WHERE course_slug='seo-aeo' AND status='published'");
      assert.equal(rows.rowCount,1);
+   });
+   await t.test("mastery aggregate excludes public practice, unverifiable versions, and other learners",async()=>{
+     const insert=`INSERT INTO academy_exam_attempt(master_identity_id,course_slug,correct_answers,question_count,points,passed,assessment_source,assessment_version) VALUES($1,'seo-aeo',$2,5,$3,$4,$5,$6)`;
+     await client.query(insert,["mastery-probe",5,100,true,"public_practice",null]);
+     await client.query(insert,["mastery-probe",5,100,true,"private_reviewed",99]);
+     let row=(await client.query(examSummarySql,["mastery-probe"])).rows[0];
+     assert.equal(row.best_points,100); assert.equal(row.mastery_passed,false); assert.equal(row.mastery_best_points,0);
+     await client.query(insert,["other-mastery-probe",5,100,true,"private_reviewed",1]);
+     await client.query(insert,["mastery-probe",4,80,true,"private_reviewed",1]);
+     row=(await client.query(examSummarySql,["mastery-probe"])).rows[0];
+     assert.equal(row.mastery_passed,true); assert.equal(row.mastery_best_points,80);
+     await client.query("UPDATE academy_exam_version SET status='retired' WHERE course_slug='seo-aeo' AND version=1");
+     assert.equal((await client.query(examSummarySql,["mastery-probe"])).rows[0].mastery_passed,true);
+     await client.query("UPDATE academy_exam_version SET status='published' WHERE course_slug='seo-aeo' AND version=1");
+   });
+   await t.test("contradictory restored grades count as attempts but cannot earn points or awards",async()=>{
+     const insert=`INSERT INTO academy_exam_attempt(master_identity_id,course_slug,correct_answers,question_count,points,passed,assessment_source,assessment_version)
+       VALUES('restore-probe','seo-aeo',$1,5,$2,$3,'private_reviewed',1)`;
+     await client.query(insert,[0,0,true]);
+     await client.query(insert,[0,100,true]);
+     await client.query(insert,[5,100,false]);
+     const summary=async()=>(await client.query(examSummarySql,["restore-probe"])).rows[0];
+     const row=await summary();
+     assert.equal(row.attempts,"3");
+     assert.equal(row.mastery_passed,false);
+     assert.equal(row.mastery_best_points,0);
+     assert.equal(row.passed,false);
+     assert.equal(row.best_points,0);
+     await client.query(insert,[4,80,true]);
+     const valid=await summary();
+     assert.equal(valid.mastery_passed,true);
+     assert.equal(valid.mastery_best_points,80);
+     assert.equal(valid.best_points,80);
    });
    await t.test("a draft author cannot be their own reviewer",async()=>{
      const q=Array.from({length:10},(_,i)=>({id:"sep"+i,prompt:"Review separation question "+i,
