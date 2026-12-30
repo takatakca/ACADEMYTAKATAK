@@ -1,5 +1,13 @@
 # Academy TASK QUEUE
 
+## 2026-12-29 23:07 EST — audit #17 : en-têtes de sécurité, robots.txt, sitemap.xml (source seulement)
+
+- Base main `51f403d9`; branche `claude/audit17-headers-sitemap-20261229`. Ni fusionné ni déployé.
+- Fait : 4 en-têtes de base sur toutes les réponses; `/robots.txt` et `/sitemap.xml` (pages d'aperçu seulement).
+- Vérifié en local : tests 318/318 (PostgreSQL jetable), typecheck, lint, build, contenu statique, portfolio.
+- Restant : preuves LIVE #7 (le site servi est antérieur à `ec3bf67e`, sans SHA), paiement (oui de Matt requis), schema Course et FR/EN/ES (visuel/contenu, oui par item).
+- — signé : Claude @ cloud · 2026-12-29 23:07
+
 ## Final source qualification — 2026-12-15 23:43 EST
 
 **PASS candidate source / NO-GO production certification.** PR #11 source head `e4fa78cd6c36e13a18b37cd89759ffb7c3391a9b`, integration test ref `34720c85bdc2ed990680f223094d226057f717d0`: [CI 49720307467](https://github.com/takatakca/ACADEMYTAKATAK/actions/runs/49720307467/job/153162012853) SUCCESS, 111/111 tests (0 failed/skipped), four synthetic restore profiles, npm audit 0 reported vulnerabilities, TypeScript, ESLint, Next production build, 42 metadata/catalog routes, 98 transport HTTP checks, extended HTML/RSC, private-grade/replay/teacher/portfolio tests, static browser scan 82 restricted lessons/309 samples + 150 practice explanations/58 files/0 literal matches. Docker build and runtime `UID=1000` and HTTP health commit matched CI integration SHA. The previous container smoke failure (connection reset during startup) was corrected by bounded wait; no production release. Final handoff adds one test-only entitlement matrix (151 lessons × 9 identities = 1,359 synthetic assertions, 863 allows, 496 denies; local 8/8 access tests passed) plus documentation reconciliation; require this final head's own CI. No production mutation.
