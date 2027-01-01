@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 import { releaseCommit } from "./src/lib/release";
-import { securityHeaders } from "./src/lib/security-headers";
+import { headerRules } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  headers: async () => headerRules,
   generateBuildId: async () => {
     const source = process.env.SOURCE_COMMIT;
     if (!source) return null;

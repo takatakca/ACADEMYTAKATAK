@@ -1,5 +1,7 @@
 # TAKATAK Academy — AGENT HANDOFF
 
+**PR #19 · 2027-01-01 · Codex** — Le test `tests/referrer-policy.test.ts` exerce la configuration Next.js et les redirections en mémoire. Vérifier le run Academy CI associé au head du brouillon. La production reste non vérifiée.
+
 ## 2026-12-29 23:07 EST — audit #17 : en-têtes de sécurité, robots.txt, sitemap.xml (source seulement)
 
 - Base main `51f403d9`; branche `claude/audit17-headers-sitemap-20261229`. Ni fusionné ni déployé.

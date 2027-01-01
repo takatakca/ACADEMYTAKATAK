@@ -1,5 +1,13 @@
 # TAKATAK Academy work log
 
+## 2027-01-01 18 h 23 HNE — PR #19 en brouillon · Codex
+
+Les trois routes sensibles partagent la valeur `no-referrer`. Les redirections du callback la posent aussi si l’état est invalide ou si l’échange échoue. Avant les règles Next.js, quatre cas d’erreur sur quinze scénarios simulés perdaient l’en-tête à `9ac220ae`. Les quinze passent après correction avec les dépendances simulées. Les tests de la PR couvrent la configuration Next.js et les réponses de redirection en mémoire. HOLD maintenu, aucune fusion, aucune mise en ligne ni vérification de production.
+
+## 2026-12-31 — Referrer-Policy on token routes (Claude, cloud)
+
+PR #18 was merged and its global `Referrer-Policy` overrode `no-referrer` on `/shared/[token]`, `/auth/callback` and `/api/account/export` (reproduced with `next start`). Fixed with per-route rules after the global one, plus a test. Draft PR; not merged, not deployed, live not checked.
+
 ## 2026-12-15 — bounded JSON mutation candidate (separate review)
 
 Source-only hardening on a branch stacked on PR #9 at `e0d2568e0598c90a190faec84858e1e95624a298` (the concurrent restore rehearsal is retained). All 14 JSON write operations across 13 routes use an exact JSON media-type check and byte-bounded incremental UTF-8 body reads, preserving current endpoint-specific caps, authentication, origin rules and response shapes. 13/13 focused synthetic tests pass locally under Node 24; all 17 fetched API/helper TypeScript files parse after stripping types. Full Node 22/Next/PostgreSQL CI and real proxy behavior remain pending. This is not a production deployment or security certification. Infrastructure/SSO/restore/served SHA gates remain separate; no change to V1, billing, data or live service. See `docs/BOUNDED_JSON_MUTATIONS.md`.

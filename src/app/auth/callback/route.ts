@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import { exchangeAcademyCode } from "@/lib/bridge";
 import { SESSION_COOKIE, STATE_COOKIE, sessionCookieOptions, signSession } from "@/lib/session";
-import { safeLearningReturnPath } from "@/lib/return-path";
+import { callbackRedirect, type CallbackResult } from "@/lib/callback-redirect";
 import { timingSafeEqual } from "node:crypto";
 
 const RETURN_COOKIE="takatak_academy_return";
@@ -11,27 +11,24 @@ export async function GET(request:NextRequest){
   const supplied=request.nextUrl.searchParams.get("state")||"";
   const expected=request.cookies.get(STATE_COOKIE)?.value||"";
   const code=request.nextUrl.searchParams.get("code")||"";
-  const responseError=()=>NextResponse.redirect(new URL("/account?auth=failed",request.url),303);
+  // Clear the one-time cookies on every exit, including a failed exchange.
+  const redirect = (result: CallbackResult) => {
+    const response = callbackRedirect(request.url, result);
+    response.cookies.delete(STATE_COOKIE);
+    response.cookies.delete(RETURN_COOKIE);
+    return response;
+  };
   if(supplied.length!==43 || expected.length!==43 ||
     !/^[A-Za-z0-9_-]{43}$/.test(supplied) || !/^[A-Za-z0-9_-]{43}$/.test(expected) ||
     !timingSafeEqual(Buffer.from(supplied),Buffer.from(expected))) {
-    const failure=responseError();failure.cookies.delete(STATE_COOKIE);failure.cookies.delete(RETURN_COOKIE);failure.headers.set("Cache-Control","no-store");return failure;
+    return redirect({ ok: false });
   }
   try{
     const identity=await exchangeAcademyCode(code);
-    const path=safeLearningReturnPath(request.cookies.get(RETURN_COOKIE)?.value);
-    const response=NextResponse.redirect(new URL(path,request.url),303);
-    response.cookies.delete(RETURN_COOKIE);
+    const response = redirect({ ok: true, returnPath: request.cookies.get(RETURN_COOKIE)?.value });
     response.cookies.set(SESSION_COOKIE,signSession(identity),sessionCookieOptions);
-    response.cookies.delete(STATE_COOKIE);
-    response.headers.set("Cache-Control","no-store");
-    response.headers.set("Referrer-Policy","no-referrer");
     return response;
   }catch{
-    const failure=responseError();
-    failure.cookies.delete(STATE_COOKIE);
-    failure.cookies.delete(RETURN_COOKIE);
-    failure.headers.set("Cache-Control","no-store");
-    return failure;
+    return redirect({ ok: false });
   }
 }

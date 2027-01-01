@@ -1,5 +1,7 @@
 # TAKATAK Academy — PROJECT STATUS
 
+**2027-01-01 · PR #19** — Correctif `Referrer-Policy` en brouillon, y compris sur les erreurs du callback. Aucun changement de production ni de schéma.
+
 ## 2026-12-29 23:07 EST — audit #17 : en-têtes de sécurité, robots.txt, sitemap.xml (source seulement)
 
 - Base main `51f403d9`; branche `claude/audit17-headers-sitemap-20261229`. Ni fusionné ni déployé.
