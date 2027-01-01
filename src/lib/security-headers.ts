@@ -1,8 +1,11 @@
-// Baseline headers for every response. Routes that need stricter values set their own.
+// Keep the route handlers and the Next.js override on the same policy.
+const referrerPolicy = "Referrer-Policy";
+export const noReferrerHeaders = { [referrerPolicy]: "no-referrer" } as const;
+
 export const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: referrerPolicy, value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
@@ -15,6 +18,6 @@ export const headerRules = [
   { source: "/:path*", headers: securityHeaders },
   ...noReferrerSources.map((source) => ({
     source,
-    headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+    headers: [{ key: referrerPolicy, value: noReferrerHeaders[referrerPolicy] }],
   })),
 ];

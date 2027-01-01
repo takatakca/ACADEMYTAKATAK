@@ -1,5 +1,9 @@
 # TAKATAK Academy work log
 
+## 2027-01-01 18 h 23 HNE — PR #19 en brouillon · Codex
+
+Les trois routes sensibles partagent la valeur `no-referrer`. Les redirections du callback la posent aussi si l’état est invalide ou si l’échange échoue. Avant les règles Next.js, quatre cas d’erreur sur quinze scénarios simulés perdaient l’en-tête à `9ac220ae`. Les quinze passent après correction avec les dépendances simulées. Les tests de la PR couvrent la configuration Next.js et les réponses de redirection en mémoire. HOLD maintenu, aucune fusion, aucune mise en ligne ni vérification de production.
+
 ## 2026-12-31 — Referrer-Policy on token routes (Claude, cloud)
 
 PR #18 was merged and its global `Referrer-Policy` overrode `no-referrer` on `/shared/[token]`, `/auth/callback` and `/api/account/export` (reproduced with `next start`). Fixed with per-route rules after the global one, plus a test. Draft PR; not merged, not deployed, live not checked.
